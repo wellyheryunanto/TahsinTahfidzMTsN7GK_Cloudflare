@@ -48,8 +48,8 @@ body.app-aktif .nav-admin{display:none!important}
 
 /* Tabel Guru & Siswa Admin */
 .tabel-data{width:100%;border-collapse:collapse;margin-top:14px}
-.tabel-data th{padding:11px 12px;border-bottom:2px solid var(--garis);background:#F8FAFC;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;font-weight:700;color:var(--redup)}
-.tabel-data td{padding:12px;border-bottom:1px solid var(--garis);vertical-align:middle;font-size:.95rem}
+.tabel-data th{padding:11px 14px;border-bottom:2px solid var(--garis);background:#F8FAFC;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;font-weight:700;color:var(--redup);white-space:nowrap}
+.tabel-data td{padding:11px 14px;border-bottom:1px solid var(--garis);vertical-align:middle;font-size:.88rem;line-height:1.45}
 .tabel-data tr:hover{background:var(--biru-50)}
 
 /* Grafik Sebaran Batang */
@@ -138,13 +138,13 @@ body.app-aktif .nav-admin{display:none!important}
 .baris-paginasi{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--biru-50);border-top:1px solid var(--garis);border-radius:0 0 12px 12px;font-size:.85rem}
 .paginasi-info{color:var(--redup);font-weight:600}
 .paginasi-btn-grup{display:flex;align-items:center;gap:6px}
-.paginasi-btn{min-height:32px;padding:0 12px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--putih);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer}
+.paginasi-btn{min-height:36px;padding:0 12px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--putih);color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .paginasi-btn:hover:not(:disabled){background:var(--biru-100);border-color:var(--biru)}
 .paginasi-btn:disabled{opacity:.4;cursor:not-allowed}
-.sel-ukuran-hal{min-height:36px;padding:2px 8px;border-radius:8px;border:1.5px solid var(--garis-kuat);font-size:.85rem;font-weight:600;background:var(--putih)}
+.sel-ukuran-hal{min-height:36px;padding:4px 10px;border-radius:8px;border:1.5px solid var(--garis-kuat);font-family:inherit;font-size:.84rem;font-weight:600;background:var(--putih)}
 
 /* Matriks Progres Iqro 32 Kotak & Tracker Ayat */
-.matriks-wrap{margin-top:18px;background:var(--putih);border:1.5px solid var(--garis);border-radius:16px;padding:16px}
+.matriks-wrap{margin-top:18px;background:var(--putih);border:1.5px solid var(--garis);border-radius:12px;padding:16px}
 .matriks-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .matriks-header h3{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--biru-tua)}
 .matriks-tab-grup{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
@@ -919,7 +919,20 @@ body.app-aktif {
   #bottom-nav .bn-label { font-size: .62rem; font-weight: 700; line-height: 1.2; }
 
   /* Padding bawah konten agar tidak ketutup bottom nav + gesture */
-  .app-scroll main { padding-bottom: calc(var(--bottom-nav-h) + 16px); }
+  .app-scroll main { padding: 16px 14px calc(var(--bottom-nav-h) + 20px); }
+
+  /* Target sentuh nyaman (>= 44px) & anti-zoom iOS di mobile */
+  .tombol, .tombol.kecil, .tombol.wa-sm, .pill-btn, .paginasi-btn, #btn-hamburger {
+    min-height: 44px;
+  }
+  input[type=text], input[type=password], input[type=search], input[type=number], input[type=date], select, textarea,
+  .filter-bar select, .filter-bar input, .binaan-search-input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .siswa-hero-nama, .guru-hero-nama, .admin-hero-nama {
+    font-size: 1.3rem;
+  }
 }
 
 /* Desktop: sembunyikan bottom nav */
@@ -1055,7 +1068,7 @@ body:not(.app-aktif) #bottom-nav {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: .9rem;
+  font-size: .88rem;
 }
 .tabel-modern thead tr {
   background: #F8FAFC;
@@ -1076,9 +1089,11 @@ body:not(.app-aktif) #bottom-nav {
   z-index: 1;
 }
 .tabel-modern td {
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--garis);
   vertical-align: middle;
+  font-size: .88rem;
+  line-height: 1.45;
 }
 .tabel-modern tbody tr:hover {
   background: var(--biru-50);
@@ -1167,10 +1182,10 @@ body:not(.app-aktif) #bottom-nav {
 }
 .filter-bar select,
 .filter-bar input {
-  min-height: 38px;
-  padding: 5px 12px;
-  border-radius: 9px;
-  font-size: .875rem;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: .88rem;
   border: 1.5px solid var(--garis-kuat);
   background: var(--putih);
 }
@@ -1184,11 +1199,11 @@ body:not(.app-aktif) #bottom-nav {
 }
 .kartu-cetak {
   border: 1.5px solid var(--garis);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 18px;
   background: var(--putih);
   cursor: pointer;
-  transition: border-color .2s, box-shadow .2s, transform .15s;
+  transition: border-color 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1354,18 +1369,19 @@ body:not(.app-aktif) #bottom-nav {
   padding: 12px 16px;
   background: var(--putih);
   border: 1.5px solid var(--garis);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 .binaan-search-input {
   flex: 1;
   min-width: 220px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--garis);
-  font-size: .85rem;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--garis-kuat);
+  font-size: .88rem;
   outline: none;
-  background: #F8FAFC;
-  transition: border-color .15s, background .15s;
+  background: var(--putih);
+  transition: border-color 150ms ease;
 }
 .binaan-search-input:focus {
   border-color: var(--biru);
@@ -1398,7 +1414,7 @@ body:not(.app-aktif) #bottom-nav {
   position: relative;
 }
 .siswa-hero-nama {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 800;
   margin: 0 0 6px 0;
   letter-spacing: -.02em;
