@@ -40,12 +40,18 @@ async function handleApi(request, env) {
 
   // Health check sederhana: buka /api di browser.
   if (request.method === 'GET') {
+    const detected = Object.keys(env || {})
+      .filter(k => k === 'GAS_URL' || k.startsWith('SUPABASE_'))
+      .sort();
+
     return json({
       ok: true,
       data: {
         service: 'tahsin-tahfidz-api',
         bridge: env.GAS_URL ? 'gas' : 'BELUM DISET',
-        supabase: (env.SUPABASE_URL && env.SUPABASE_KEY) ? 'ok' : 'BELUM DISET'
+        supabase: (env.SUPABASE_URL && env.SUPABASE_KEY) ? 'ok' : 'BELUM DISET',
+        variabelTerbaca: detected,
+        panjangGasUrl: env.GAS_URL ? String(env.GAS_URL).length : 0
       }
     });
   }
