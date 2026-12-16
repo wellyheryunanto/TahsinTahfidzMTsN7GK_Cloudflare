@@ -6,13 +6,18 @@
  *   2. Menangani semua panggilan frontend lewat POST /api.
  *
  * Environment variables (Settings -> Variables and Secrets):
- *   SUPABASE_URL  : https://xxxx.supabase.co        (untuk /ping dan port bertahap)
- *   SUPABASE_KEY  : secret/service_role key         (JANGAN pernah ditaruh di repo)
- *   GAS_URL       : URL Web App Apps Script         (jembatan sementara ke backend lama)
+ *   SUPABASE_URL  : https://xxxx.supabase.co
+ *   SUPABASE_KEY  : secret / service_role key      (JANGAN pernah ditaruh di repo)
+ *   GAS_URL       : URL Web App Apps Script        (jembatan sementara)
  *
- * Kalau GAS_URL diisi, semua fungsi yang belum dipindahkan akan diteruskan
- * ke Apps Script. Setelah porting selesai, hapus GAS_URL.
+ * Alur permintaan:
+ *   - Fungsi yang sudah ada di `src/lib/api.js`  -> dihitung di Worker (cepat).
+ *   - Selain itu                                 -> diteruskan ke Apps Script.
+ * Setelah semua fungsi dipindahkan, GAS_URL bisa dihapus.
  */
+
+import { PORTED, PORTED_NAMES } from './lib/api.js';
+import { createDb } from './lib/db.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -50,8 +55,8 @@ async function handleApi(request, env) {
         service: 'tahsin-tahfidz-api',
         bridge: env.GAS_URL ? 'gas' : 'BELUM DISET',
         supabase: (env.SUPABASE_URL && env.SUPABASE_KEY) ? 'ok' : 'BELUM DISET',
-        variabelTerbaca: detected,
-        panjangGasUrl: env.GAS_URL ? String(env.GAS_URL).length : 0
+        modulLokal: PORTED_NAMES,
+        variabelTerbaca: detected
       }
     });
   }
@@ -75,18 +80,27 @@ async function handleApi(request, env) {
 
   try {
     if (fn === 'ping') return await ping(env);
+
+    const lokal = PORTED[fn];
+    if (lokal) {
+      const db = createDb(env);
+      const data = await lokal({ db, args });
+      return json({ ok: true, data });
+    }
+
     if (env.GAS_URL) return await gasForward(env, fn, args);
+
     return json({
       ok: false,
-      error: 'Backend belum tersambung: GAS_URL kosong. Isi di Cloudflare -> Worker -> Settings -> ' +
-        'Variables and Secrets (bagian Production), lalu Deploy ulang. Fungsi yang diminta: ' + fn
+      error: 'Fungsi "' + fn + '" belum dipindahkan ke server baru dan GAS_URL kosong. ' +
+        'Isi GAS_URL di Cloudflare -> Worker -> Settings -> Variables and Secrets.'
     }, 501);
   } catch (e) {
     return json({ ok: false, error: e && e.message ? e.message : String(e) }, 500);
   }
 }
 
-/** Cek koneksi Supabase. Hapus setelah porting selesai kalau tidak diperlukan. */
+/** Cek koneksi Supabase. */
 async function ping(env) {
   if (!env.SUPABASE_URL || !env.SUPABASE_KEY) {
     return json({ ok: false, error: 'SUPABASE_URL / SUPABASE_KEY belum diisi' }, 500);
