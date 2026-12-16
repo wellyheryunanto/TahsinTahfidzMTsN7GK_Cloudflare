@@ -423,12 +423,13 @@ function renderTahfidzAdmin(el, p) {
   let filterKelas = state.adminTahfidzKelas || '';
   const kelasUnik = [...new Set(siswa.map(s => s.kelas).filter(Boolean))].sort();
 
-  const opsiKelasAdm = [{ value:'', label:'Semua Kelas', search:'semua kelas' }].concat(
-    kelasUnik.map(k => ({ value: k, label: k, search: k }))
+  const selKelas = h('select', {class:'sel-ukuran-hal', style:'max-width:180px'},
+    h('option', {value:''}, 'Semua Kelas'),
+    kelasUnik.map(k => h('option', {value:k, text:k}))
   );
-  const selKelas = buatSearchSelect(opsiKelasAdm, filterKelas, 'Cari kelas...', null, 'max-width:180px');
+  selKelas.value = filterKelas;
 
-  const selStatus = h('select', {class:'input', style:'max-width:260px'},
+  const selStatus = h('select', {class:'sel-ukuran-hal', style:'max-width:260px'},
     h('option', {value:'belum'}, 'Perlu Percepatan (Belum Lulus)'),
     h('option', {value:'lulus'}, 'Memenuhi Syarat Kelulusan'),
     h('option', {value:'semua'}, 'Semua Siswa (' + total + ')')
@@ -1854,18 +1855,22 @@ function renderMonitoringAdminTahfidz(el, p) {
   const maksDist = Math.max(1, ...dist);
 
   // 1. Bar Filter Kelas (identik Tahsin)
-  const opsiKelasTf = [{ value:'', label:'Semua Kelas (' + (p.siswa || []).length + ' Siswa)', search:'semua kelas' }].concat(
+  const selFilterKelas = h('select', {
+    class:'sel-ukuran-hal',
+    style:'width:auto;cursor:pointer',
+    onchange: () => {
+      state.filterKelasGrafik = selFilterKelas.value;
+      state.batangTahfidzTerpilih = null;
+      state.kartuTahfidzAktif = null;
+      renderMonitoringAdminTahfidz(el, p);
+    }
+  },
+    h('option', {value:'', text:'Semua Kelas (' + (p.siswa || []).length + ' Siswa)', selected: !klsFilter}),
     daftarKelasSiswa.map(k => {
       const jmlK = (p.siswa || []).filter(s => s.kelas === k).length;
-      return { value: k, label: 'Kelas ' + k + ' (' + jmlK + ' siswa)', search: 'kelas ' + k };
+      return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: klsFilter === k});
     })
   );
-  const selFilterKelas = buatSearchSelect(opsiKelasTf, klsFilter || '', 'Cari kelas...', (val) => {
-    state.filterKelasGrafik = val;
-    state.batangTahfidzTerpilih = null;
-    state.kartuTahfidzAktif = null;
-    renderMonitoringAdminTahfidz(el, p);
-  }, 'max-width:240px');
 
   const barFilterKelas = h('div', {
     style:'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:8px 14px;background:#F8FAFC;border:1.5px solid var(--garis);border-radius:12px'

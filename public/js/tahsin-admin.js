@@ -343,18 +343,22 @@ function renderMonitoringAdmin(el, p) {
   const maksDist = Math.max(1, ...dist);
 
   // --- Bar Filter Kelas (dipindah ke paling atas) ---
-  const opsiKelasGrafik = [{ value:'', label:'Semua Kelas (' + p.siswa.length + ' Siswa)', search:'semua kelas' }].concat(
+  const selFilterKelasGrafik = h('select', {
+    class: 'sel-ukuran-hal',
+    style: 'width:auto;cursor:pointer',
+    onchange: () => {
+      state.filterKelasGrafik = selFilterKelasGrafik.value;
+      state.batangGrafikTerpilih = null;
+      state.kartuDashboardAktif = null;
+      renderMonitoringAdmin(el, p);
+    }
+  },
+    h('option', {value:'', text:'Semua Kelas (' + p.siswa.length + ' Siswa)', selected: !state.filterKelasGrafik}),
     daftarKelasSiswa.map(k => {
       const jmlK = p.siswa.filter(s => s.kelas === k).length;
-      return { value: k, label: 'Kelas ' + k + ' (' + jmlK + ' siswa)', search: 'kelas ' + k };
+      return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: state.filterKelasGrafik === k});
     })
   );
-  const selFilterKelasGrafik = buatSearchSelect(opsiKelasGrafik, state.filterKelasGrafik || '', 'Cari kelas...', (val) => {
-    state.filterKelasGrafik = val;
-    state.batangGrafikTerpilih = null;
-    state.kartuDashboardAktif = null;
-    renderMonitoringAdmin(el, p);
-  }, 'max-width:240px');
 
   // Bar Filter Kelas — ditampilkan di atas kartu (paling atas dashboard)
   const barFilterKelas = h('div', {
@@ -1465,10 +1469,8 @@ function renderKelolaAdmin(el, p) {
   });
 
   const daftarKelasUnik = Array.from(new Set(p.siswa.map(s => s.kelas).filter(Boolean))).sort(bandingKelas);
-  const opsiKelasSiswa = opsiDropdownKelas(daftarKelasUnik, state.filterKelasAdmin).map(o => ({
-    value: o.value, label: o.textContent, search: o.textContent
-  }));
-  const selFilterKelas = buatSearchSelect(opsiKelasSiswa, state.filterKelasAdmin || '', 'Cari kelas...', null, 'max-width:190px');
+  const selFilterKelas = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
+    ...opsiDropdownKelas(daftarKelasUnik, state.filterKelasAdmin));
 
   const selFilterPembimbing = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
     h('option', {value:'', text:'-- Semua Status Pembimbing --'}),
@@ -1788,19 +1790,16 @@ function renderCetakAdmin(el, p) {
     ? Array.from(new Set(p.siswa.map(s => s.kelas).filter(Boolean))).sort(bandingKelas)
     : [];
 
-  const opsiKelasLap = opsiDropdownKelas(daftarKelasLaporan, '').map(o => ({
-    value: o.value, label: o.textContent, search: o.textContent
-  }));
-  const selKelas = buatSearchSelect(opsiKelasLap, '', 'Cari kelas...');
+  const selKelas = h('select', {class:'sel-ukuran-hal'}, ...opsiDropdownKelas(daftarKelasLaporan, ''));
 
   const selJenjang = isTahfidz
-    ? h('select', null,
+    ? h('select', {class:'sel-ukuran-hal'},
         h('option', {value:'', text:'-- Semua Capaian Tahfidz --'}),
         h('option', {value:'belum', text:'Belum Mulai (0 Surah)'}),
         h('option', {value:'proses', text:'Proses (1–24 Surah)'}),
         h('option', {value:'lulus_balad', text:'Lulus Al-Balad (25–36 Surah)'}),
         h('option', {value:'khatam_juz30', text:'Khatam Juz 30 (37/37 • Juz 1 Terbuka)'}))
-    : h('select', null,
+    : h('select', {class:'sel-ukuran-hal'},
         h('option', {value:'', text:'-- Semua Jenjang Bacaan --'}),
         h('option', {value:'iqro_semua', text:'Kelompok Iqro\' (Jilid 1 s.d 6)'}),
         h('option', {value:'iqro_1', text:'Iqro\' 1'}),
@@ -1812,7 +1811,7 @@ function renderCetakAdmin(el, p) {
         h('option', {value:'quran', text:'Al-Qur\'an (Tahap Lanjutan)'}),
         h('option', {value:'khatam_quran', text:'Sudah Khatam Al-Qur\'an (30 Juz)'}));
 
-  const selStatusKelulusan = h('select', null,
+  const selStatusKelulusan = h('select', {class:'sel-ukuran-hal'},
     h('option', {value:'', text:'-- Semua Status Kelulusan --'}),
     h('option', {value:'belum', text:'Perlu Percepatan (Belum Lulus)'}),
     h('option', {value:'lulus', text:'Memenuhi Syarat Kelulusan'})
