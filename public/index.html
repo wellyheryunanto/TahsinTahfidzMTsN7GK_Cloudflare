@@ -97,13 +97,15 @@ textarea{min-height:84px;resize:vertical}
 .pill-btn.aktif{background:var(--biru);color:#FFF;border-color:var(--biru)}
 
 /* ============================================================
-   LOGIN — Split Screen Modern
+   LOGIN — Editorial Split Screen (Anti-Slop)
    ============================================================ */
 :root {
-  --emerald: #059669;
+  --emerald: #047857;
+  --emerald-hover: #065F46;
   --emerald-50: #ECFDF5;
   --emerald-100: #D1FAE5;
-  --navy: #0F172A;
+  --navy: #0F2547;
+  --navy-deep: #091933;
   --navy-mid: #1E3A8A;
 }
 
@@ -118,51 +120,34 @@ textarea{min-height:84px;resize:vertical}
 }
 #v-login[hidden] { display: none !important; }
 
-/* Panel Kiri — Branding */
+/* Panel Kiri — Branding Editorial */
 .login-panel-kiri {
   flex: 0 0 42%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 40px;
-  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 48px 44px;
+  background: var(--navy);
   color: #fff;
   position: relative;
-  overflow: hidden;
-  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.08);
+  text-align: left;
 }
-.login-panel-kiri::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 80%, rgba(255,255,255,.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
-  pointer-events: none;
-}
-.login-panel-kiri::after {
-  content: '';
-  position: absolute;
-  bottom: -80px;
-  right: -80px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.06);
-  pointer-events: none;
+.lk-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 .lk-logo-wrap {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.95);
-  border: 3px solid rgba(255,255,255,.35);
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 18px;
-  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  flex: none;
   overflow: hidden;
   padding: 5px;
 }
@@ -172,59 +157,45 @@ textarea{min-height:84px;resize:vertical}
   object-fit: contain;
   display: block;
 }
+.lk-instansi {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72);
+  line-height: 1.35;
+}
+.lk-hero-copy {
+  max-width: 360px;
+}
 .lk-bismillah {
   font-family: Amiri, serif;
-  font-size: 1.55rem;
-  line-height: 1.8;
-  color: rgba(255,255,255,.88);
-  margin-bottom: 16px;
+  font-size: 1.65rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,.92);
+  margin-bottom: 14px;
 }
 .lk-judul {
-  font-size: 1.4rem;
+  font-size: 2rem;
   font-weight: 800;
+  letter-spacing: -.025em;
   color: #fff;
-  line-height: 1.3;
-  margin-bottom: 6px;
+  line-height: 1.15;
+  margin-bottom: 10px;
 }
 .lk-sub {
-  font-size: .9rem;
-  color: rgba(255,255,255,.65);
-  margin-bottom: 28px;
+  font-size: .95rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.6;
+  margin-bottom: 0;
 }
-.lk-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.login-footer-kiri {
+  font-size: .78rem;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .02em;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.1);
   width: 100%;
-  max-width: 240px;
-  margin: 0 auto;
-}
-.lk-stat-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 12px;
-  padding: 10px 14px;
-}
-.lk-stat-icon {
-  font-size: 1.2rem;
-  flex: none;
-}
-.lk-stat-teks {
-  text-align: left;
-}
-.lk-stat-angka {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-}
-.lk-stat-label {
-  font-size: .73rem;
-  color: rgba(255,255,255,.55);
-  margin-top: 2px;
 }
 
 /* Panel Kanan — Form */
@@ -235,71 +206,84 @@ textarea{min-height:84px;resize:vertical}
   align-items: center;
   justify-content: center;
   padding: 48px 40px;
+  background: #FFFFFF;
   overflow-y: auto;
 }
 .login-form-wrap {
   width: 100%;
-  max-width: 380px;
+  max-width: 384px;
 }
 .login-salam {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 800;
+  letter-spacing: -.02em;
   color: var(--ink);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .login-sub {
   color: var(--redup);
-  font-size: .9rem;
-  margin-bottom: 22px;
+  font-size: .92rem;
+  margin-bottom: 24px;
+  line-height: 1.45;
 }
 
 /* Segmented Tab Control */
 .seg-ctrl {
   display: flex;
-  background: #F1F5F9;
-  border-radius: 12px;
-  padding: 4px;
-  gap: 4px;
-  margin-bottom: 28px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 24px;
 }
 .seg-ctrl button {
   flex: 1;
-  border: 0;
-  padding: 10px 12px;
-  border-radius: 9px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  border-radius: 7px;
   font-family: inherit;
   font-size: .875rem;
   font-weight: 700;
-  color: #64748B;
+  color: #475569;
   background: transparent;
   cursor: pointer;
-  transition: all .2s ease;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
+}
+.seg-ctrl button:hover:not(.aktif) {
+  color: var(--ink);
+  background: rgba(255,255,255,.6);
 }
 .seg-ctrl button.aktif {
   background: var(--putih);
   color: var(--biru-tua);
-  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  border-color: #CBD5E1;
 }
 .seg-ctrl.emerald button.aktif {
   color: var(--emerald);
 }
+.seg-ctrl button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
 
-/* Input dengan Icon */
+/* Input dengan Icon SVG */
 .input-grup {
   position: relative;
   margin-bottom: 16px;
 }
 .input-grup label {
   display: block;
-  font-size: .82rem;
+  font-size: .84rem;
   font-weight: 700;
-  color: var(--redup);
+  color: var(--ink);
   margin-bottom: 6px;
-  letter-spacing: .01em;
 }
 .input-wrap {
   position: relative;
@@ -311,53 +295,73 @@ textarea{min-height:84px;resize:vertical}
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1rem;
+  color: #64748B;
   pointer-events: none;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.input-icon-kiri svg {
+  width: 18px;
+  height: 18px;
 }
 .input-wrap input {
   width: 100%;
-  min-height: 50px;
-  padding: 10px 44px 10px 42px;
+  min-height: 48px;
+  padding: 10px 46px 10px 42px;
   border: 1.5px solid #CBD5E1;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--putih);
   color: var(--ink);
   font-family: inherit;
   font-size: 1rem;
-  transition: border-color .2s, box-shadow .2s;
+  transition: border-color .15s ease;
+}
+.input-wrap input::placeholder {
+  color: #94A3B8;
 }
 .input-wrap input:focus {
   outline: none;
   border-color: var(--biru);
-  box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+  box-shadow: 0 0 0 2px rgba(29,78,216,.15);
 }
 .input-wrap.emerald input:focus {
   border-color: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(5,150,105,.12);
+  box-shadow: 0 0 0 2px rgba(4,120,87,.15);
 }
 .input-eye {
   position: absolute;
-  right: 12px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
-  border: none;
+  border: 0;
+  border-radius: 8px;
   cursor: pointer;
-  padding: 4px;
-  color: #94A3B8;
-  font-size: 1rem;
-  line-height: 1;
-  transition: color .15s;
+  color: #64748B;
+  transition: color .15s ease, background .15s ease;
 }
-.input-eye:hover { color: var(--ink); }
+.input-eye:hover {
+  color: var(--ink);
+  background: #F1F5F9;
+}
+.input-eye svg {
+  width: 18px;
+  height: 18px;
+}
 
 /* Tombol Login Utama */
 .tombol-login {
   width: 100%;
-  min-height: 50px;
+  min-height: 48px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--biru-tua);
   color: #fff;
   font-family: inherit;
@@ -368,66 +372,59 @@ textarea{min-height:84px;resize:vertical}
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 8px;
-  transition: background .2s, transform .1s, box-shadow .2s;
-  box-shadow: 0 4px 14px rgba(30,58,138,.25);
+  margin-top: 10px;
+  transition: background .15s ease, transform .1s ease;
 }
-.tombol-login:hover { background: var(--navy); box-shadow: 0 6px 20px rgba(30,58,138,.35); transform: translateY(-1px); }
-.tombol-login:active { transform: translateY(0); }
+.tombol-login:hover { background: var(--navy-deep); }
+.tombol-login:active { transform: translateY(1px); }
 .tombol-login:disabled { opacity: .6; cursor: progress; transform: none; }
 .tombol-login.emerald-btn {
   background: var(--emerald);
-  box-shadow: 0 4px 14px rgba(5,150,105,.25);
 }
-.tombol-login.emerald-btn:hover { background: #047857; box-shadow: 0 6px 20px rgba(5,150,105,.35); }
+.tombol-login.emerald-btn:hover { background: var(--emerald-hover); }
 
 /* Error Card Login */
 .login-err-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   background: #FEF2F2;
   border: 1px solid #FECACA;
   border-radius: 10px;
   padding: 12px 14px;
-  margin-top: 14px;
+  margin-top: 16px;
   color: #991B1B;
   font-size: .875rem;
   font-weight: 600;
-  animation: guncang .35s ease;
+  line-height: 1.45;
+  animation: fadeIn .2s ease;
+}
+.login-err-card svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
 }
 .login-err-card[hidden] { display: none !important; }
-@keyframes guncang {
-  0%,100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
 
 /* Petunjuk bawah form */
 .login-hint {
-  margin-top: 12px;
+  margin-top: 14px;
   text-align: center;
-  font-size: .78rem;
-  color: #94A3B8;
+  font-size: .82rem;
+  color: #64748B;
   line-height: 1.5;
-}
-.login-footer-kiri {
-  margin-top: 8px;
-  font-size: .75rem;
-  color: rgba(255,255,255,.4);
 }
 
 /* Transisi fade */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-in-main { animation: fadeIn .4s ease; }
+.fade-in-main { animation: fadeIn .3s ease; }
 
-/* Responsive Mobile â€” Opsi C: compact header + form */
-@media (max-width: 700px) {
+/* Responsive Mobile */
+@media (max-width: 768px) {
   #v-login {
     flex-direction: column;
     overflow-y: auto;
@@ -435,28 +432,26 @@ textarea{min-height:84px;resize:vertical}
   .login-panel-kiri {
     display: none;
   }
-  /* Mini header navy di atas form untuk mobile */
   .login-mobile-header {
     display: flex !important;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
-    padding-top: max(12px, env(safe-area-inset-top, 0px));
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 14px 20px;
+    padding-top: max(14px, env(safe-area-inset-top, 0px));
+    background: var(--navy);
     color: #fff;
     flex-shrink: 0;
   }
   .lmh-logo {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.92);
-    border: 2px solid rgba(255,255,255,.35);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 3px;
+    padding: 4px;
     overflow: hidden;
   }
   .lmh-logo img {
@@ -470,36 +465,37 @@ textarea{min-height:84px;resize:vertical}
     gap: 1px;
   }
   .lmh-nama {
-    font-size: .9rem;
+    font-size: .95rem;
     font-weight: 800;
     color: #fff;
     line-height: 1.25;
   }
   .lmh-sub {
-    font-size: .72rem;
-    color: rgba(255,255,255,.6);
+    font-size: .75rem;
+    color: rgba(255,255,255,.72);
   }
   .login-panel-kanan {
-    padding: 20px 20px max(28px, env(safe-area-inset-bottom, 0px));
+    padding: 28px 20px max(32px, env(safe-area-inset-bottom, 0px));
     flex: 1;
+    justify-content: flex-start;
   }
   .login-salam {
-    font-size: 1.25rem;
-    margin-bottom: 2px;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
   }
   .login-sub {
-    font-size: .85rem;
-    margin-bottom: 18px;
+    font-size: .88rem;
+    margin-bottom: 20px;
   }
   .login-form-wrap {
     max-width: 100%;
   }
-  .seg-ctrl { margin-bottom: 20px; }
+  .seg-ctrl { margin-bottom: 18px; }
   .input-grup { margin-bottom: 14px; }
 }
 
 /* Desktop: sembunyikan mobile header */
-@media (min-width: 701px) {
+@media (min-width: 769px) {
   .login-mobile-header { display: none; }
 }
 
@@ -2486,12 +2482,17 @@ body:not(.app-aktif) #bottom-nav {
     </div>
   </div>
 
-  <!-- Panel Kiri: Branding ringkas (desktop) -->
+  <!-- Panel Kiri: Branding editorial (desktop) -->
   <div class="login-panel-kiri">
-    <div class="lk-logo-wrap"><img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="64" height="64"></div>
-    <p class="lk-bismillah" lang="ar" dir="rtl">&#x200F;&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x627;&#x644;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x670;&#x646;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</p>
-    <h2 class="lk-judul">Tahsin Al-Qur'an</h2>
-    <p class="lk-sub">MTsN 7 Gunungkidul</p>
+    <div class="lk-brand-top">
+      <div class="lk-logo-wrap"><img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="42" height="42"></div>
+      <div class="lk-instansi">MTsN 7 Gunungkidul<br>Kementerian Agama RI</div>
+    </div>
+    <div class="lk-hero-copy">
+      <p class="lk-bismillah" lang="ar" dir="rtl">&#x200F;&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x627;&#x644;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x670;&#x646;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</p>
+      <h1 class="lk-judul">Tahsin Al-Qur'an</h1>
+      <p class="lk-sub">Portal pemantauan setoran, verifikasi bacaan, dan perkembangan hafalan santri MTsN 7 Gunungkidul.</p>
+    </div>
     <p class="login-footer-kiri">Kemenag RI &middot; Kab. Gunungkidul</p>
   </div>
 
@@ -2499,11 +2500,17 @@ body:not(.app-aktif) #bottom-nav {
   <div class="login-panel-kanan">
     <div class="login-form-wrap">
       <p class="login-salam">Masuk</p>
-      <p class="login-sub">Pilih aplikasi &amp; peran, lalu isi data akun Anda</p>
+      <p class="login-sub">Pilih program dan peran Anda untuk melanjutkan.</p>
 
       <div class="seg-ctrl" id="seg-ctrl-app" style="margin-bottom:10px">
-        <button type="button" id="app-btn-tahsin" class="aktif" onclick="pilihModeAppLogin('tahsin')">&#x1F4D6; Tahsin</button>
-        <button type="button" id="app-btn-tahfidz" onclick="pilihModeAppLogin('tahfidz')">&#x1F319; Tahfidz</button>
+        <button type="button" id="app-btn-tahsin" class="aktif" onclick="pilihModeAppLogin('tahsin')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Tahsin</span>
+        </button>
+        <button type="button" id="app-btn-tahfidz" onclick="pilihModeAppLogin('tahfidz')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Tahfidz</span>
+        </button>
       </div>
 
       <div class="seg-ctrl emerald" id="seg-ctrl-login">
@@ -2515,16 +2522,22 @@ body:not(.app-aktif) #bottom-nav {
         <div class="input-grup">
           <label for="nis">NIS</label>
           <div class="input-wrap emerald">
-            <span class="input-icon-kiri">&#x1F522;</span>
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 11h2M7 11h2"/></svg>
+            </span>
             <input type="text" id="nis" inputmode="numeric" placeholder="Nomor Induk Siswa" required>
           </div>
         </div>
         <div class="input-grup">
           <label for="pin">PIN</label>
           <div class="input-wrap emerald">
-            <span class="input-icon-kiri">&#x1F512;</span>
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
             <input type="password" id="pin" inputmode="numeric" maxlength="6" placeholder="6 digit" required>
-            <button type="button" class="input-eye" id="lihat-pin" title="Tampilkan PIN" aria-label="Tampilkan PIN">&#x1F441;</button>
+            <button type="button" class="input-eye" id="lihat-pin" title="Tampilkan PIN" aria-label="Tampilkan PIN">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
         <button type="submit" class="tombol-login emerald-btn">Masuk</button>
@@ -2535,16 +2548,22 @@ body:not(.app-aktif) #bottom-nav {
         <div class="input-grup">
           <label for="id-pendidik">NIP / ID / Nama</label>
           <div class="input-wrap">
-            <span class="input-icon-kiri">&#x1F464;</span>
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
             <input type="text" id="id-pendidik" placeholder="NIP, ID, atau nama pengguna" required>
           </div>
         </div>
         <div class="input-grup">
           <label for="sandi-pendidik">Kata sandi</label>
           <div class="input-wrap">
-            <span class="input-icon-kiri">&#x1F512;</span>
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
             <input type="password" id="sandi-pendidik" placeholder="Kata sandi" required>
-            <button type="button" class="input-eye" id="lihat-sandi-pendidik" title="Tampilkan sandi" aria-label="Tampilkan sandi">&#x1F441;</button>
+            <button type="button" class="input-eye" id="lihat-sandi-pendidik" title="Tampilkan sandi" aria-label="Tampilkan sandi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
         <button type="submit" class="tombol-login">Masuk</button>
@@ -2552,7 +2571,7 @@ body:not(.app-aktif) #bottom-nav {
       </form>
 
       <div class="login-err-card" id="login-err" role="alert" hidden>
-        <span>&#x26A0;&#xFE0F;</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
         <span id="login-err-teks"></span>
       </div>
     </div>
@@ -2854,18 +2873,20 @@ function tampilLoginErr(msg) {
     if (teks) teks.textContent = '';
   }
 }
-$('lihat-pin').onclick = () => {
-  const t = $('pin').type === 'text';
-  $('pin').type = t ? 'password' : 'text';
-  $('lihat-pin').textContent = t ? 'Lihat' : 'Tutup';
-};
+const ICON_MATA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ICON_MATA_TUTUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+function toggleSandibtn(btn, inputEl, labelTampil, labelTutup) {
+  const terbuka = inputEl.type === 'text';
+  inputEl.type = terbuka ? 'password' : 'text';
+  btn.innerHTML = terbuka ? ICON_MATA : ICON_MATA_TUTUP;
+  const lbl = terbuka ? labelTampil : labelTutup;
+  btn.title = lbl;
+  btn.setAttribute('aria-label', lbl);
+}
+$('lihat-pin').onclick = () => toggleSandibtn($('lihat-pin'), $('pin'), 'Tampilkan PIN', 'Sembunyikan PIN');
 const elLihatSandi = document.getElementById('lihat-sandi-pendidik');
 if (elLihatSandi) {
-  elLihatSandi.onclick = () => {
-    const t = $('sandi-pendidik').type === 'text';
-    $('sandi-pendidik').type = t ? 'password' : 'text';
-    elLihatSandi.textContent = t ? 'Lihat' : 'Tutup';
-  };
+  elLihatSandi.onclick = () => toggleSandibtn(elLihatSandi, $('sandi-pendidik'), 'Tampilkan sandi', 'Sembunyikan sandi');
 }
 
 // Sesi Auto-Login
