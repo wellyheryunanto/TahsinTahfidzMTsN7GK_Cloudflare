@@ -1959,7 +1959,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       h('h2', {text:'Peta Sebaran Capaian Hafalan Juz 30'}),
       h('span', {class:'kecil', style:'color:var(--redup)'}, klsFilter ? 'Kelas ' + klsFilter : 'Semua Kelas')),
     h('p', {class:'petunjuk', text:'Klik salah satu batang grafik di bawah untuk melihat rincian siswa pada tahapan tersebut:'}),
-    h('div', {class:'grafik-sebaran'}, kolGrafikList),
+    h('div', {class:'grafik-sebaran', style:'grid-template-columns:repeat(5,1fr)'}, kolGrafikList),
     h('div', {class:'label-grafik', style:'grid-template-columns:repeat(5,1fr)'},
       TAHAP_TAHFIDZ.map((t, i) => h('span', {
         style:'cursor:pointer;font-weight:' + (state.batangTahfidzTerpilih === i ? '800;color:var(--biru)' : 'normal'),

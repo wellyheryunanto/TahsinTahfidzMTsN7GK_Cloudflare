@@ -53,12 +53,12 @@ body.app-aktif .nav-admin{display:none!important}
 .tabel-data tr:hover{background:var(--biru-50)}
 
 /* Grafik Sebaran Batang */
-.grafik-sebaran{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:130px;margin-top:14px;border-bottom:2px solid var(--garis-kuat)}
-.kol-grafik{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;cursor:pointer;border-radius:8px;padding:4px 2px;transition:background .2s, transform .15s}
-.kol-grafik:hover{background:var(--biru-50);transform:translateY(-2px)}
-.kol-grafik.aktif{background:var(--biru-50);box-shadow:0 0 0 2px var(--biru)}
+.grafik-sebaran{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:140px;margin-top:16px;padding-bottom:2px;border-bottom:2px solid var(--garis-kuat)}
+.kol-grafik{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;cursor:pointer;border-radius:8px;padding:6px 4px 2px;transition:background 150ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)}
+.kol-grafik:hover{background:var(--biru-100);transform:translateY(-2px)}
+.kol-grafik.aktif{background:var(--putih);box-shadow:0 0 0 2px var(--biru)}
 .area-batang{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.batang-isi{width:100%;max-width:38px;border-radius:6px 6px 0 0;background:var(--biru)}
+.batang-isi{width:100%;max-width:42px;border-radius:6px 6px 0 0;background:var(--biru);transition:height 240ms cubic-bezier(.2,.8,.2,1)}
 .batang-isi.quran{background:var(--ungu)}
 .label-grafik{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;text-align:center;font-size:.8rem;color:var(--redup)}
 
