@@ -16,6 +16,11 @@ import {
   apiBatchSetoranTahfidzMadrasah, apiAntreanVerifikasiTahfidz, apiVerifikasiSetoranTahfidz,
   apiSimpanMultiSurahTahfidz, apiHapusSetoranTahfidzPendidik, apiResetMundurTahfidz
 } from './tahfidz.js';
+import {
+  apiDataLaporan, apiDataLaporanBulanan, apiDataLaporanTahunan, apiDataLaporanStatistik,
+  apiDataLaporanTahfidz, apiDataLaporanBulananTahfidz, apiDataLaporanTahunanTahfidz,
+  apiDataLaporanStatistikTahfidz, apiDataLaporanKelulusan
+} from './laporan.js';
 
 export const PORTED = {
   apiStatistikLogin: async ({ db }) => statistikLogin(db),
@@ -62,7 +67,18 @@ export const PORTED = {
   apiVerifikasiSetoranTahfidz: ({ db, args }) => apiVerifikasiSetoranTahfidz(db, args[0], args[1], args[2]),
   apiSimpanMultiSurahTahfidz: ({ db, args }) => apiSimpanMultiSurahTahfidz(db, args[0], args[1], args[2], args[3], args[4]),
   apiHapusSetoranTahfidzPendidik: ({ db, args }) => apiHapusSetoranTahfidzPendidik(db, args[0], args[1], args[2], args[3]),
-  apiResetMundurTahfidz: ({ db, args }) => apiResetMundurTahfidz(db, args[0], args[1], args[2], args[3])
+  apiResetMundurTahfidz: ({ db, args }) => apiResetMundurTahfidz(db, args[0], args[1], args[2], args[3]),
+
+  // --- Cetak laporan (Tahsin & Tahfidz) ---
+  apiDataLaporan: ({ db, args }) => apiDataLaporan(db, args[0], args[1], args[2]),
+  apiDataLaporanBulanan: ({ db, args }) => apiDataLaporanBulanan(db, args[0], args[1], args[2]),
+  apiDataLaporanTahunan: ({ db, args }) => apiDataLaporanTahunan(db, args[0], args[1], args[2]),
+  apiDataLaporanStatistik: ({ db, args }) => apiDataLaporanStatistik(db, args[0], args[1], args[2]),
+  apiDataLaporanTahfidz: ({ db, args }) => apiDataLaporanTahfidz(db, args[0], args[1], args[2]),
+  apiDataLaporanBulananTahfidz: ({ db, args }) => apiDataLaporanBulananTahfidz(db, args[0], args[1], args[2]),
+  apiDataLaporanTahunanTahfidz: ({ db, args }) => apiDataLaporanTahunanTahfidz(db, args[0], args[1], args[2]),
+  apiDataLaporanStatistikTahfidz: ({ db, args }) => apiDataLaporanStatistikTahfidz(db, args[0], args[1], args[2]),
+  apiDataLaporanKelulusan: ({ db, args }) => apiDataLaporanKelulusan(db, args[0], args[1], args[2])
 };
 
 export const PORTED_NAMES = Object.keys(PORTED);

@@ -5,6 +5,11 @@
 
 export const TZ = 'Asia/Jakarta';
 
+export const NAMA_BULAN_ = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+
 export function str_(v) {
   return String(v === null || v === undefined ? '' : v).trim();
 }
