@@ -1438,25 +1438,26 @@ function tampilSiswaTahfidz(p) {
   const jmlPending = ring.jumlahPending || 0;
   const sisaWajib = Math.max(0, (ring.targetWajib || 25) - (ring.lulusWajib || 0));
 
+  const SISWA_ARROW_TF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
   // Hero Card (identik .siswa-hero-card)
   const heroCard = h('div', {class:'siswa-hero-card'},
-    h('div', {style:'position:relative;z-index:2'},
-      h('div', {style:'font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:4px'}, 'Assalamu\'alaikum, Santri MTsN 7 GK • Tahfidz'),
+    h('div', null,
+      h('div', {style:'font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:4px'}, 'Assalamu\'alaikum, Santri MTsN 7 GK • Tahfidz'),
       h('h1', {class:'siswa-hero-nama', text: p.siswa.nama}),
       h('div', {class:'siswa-hero-tags'},
-        h('span', {class:'siswa-hero-tag'}, '🏫 Kelas ' + p.siswa.kelas),
-        h('span', {class:'siswa-hero-tag'}, '🆔 NIS ' + p.siswa.nis),
-        h('span', {class:'siswa-hero-tag'}, '👳 Pembimbing: ' + (p.siswa.namaGuru || 'Belum ditugaskan')),
-        p.siswa.wali ? h('span', {class:'siswa-hero-tag'}, '👪 Wali: ' + p.siswa.wali) : null,
+        h('span', {class:'siswa-hero-tag'}, 'Kelas ' + p.siswa.kelas),
+        h('span', {class:'siswa-hero-tag'}, 'NIS ' + p.siswa.nis),
+        h('span', {class:'siswa-hero-tag'}, 'Pembimbing: ' + (p.siswa.namaGuru || 'Belum ditugaskan')),
+        p.siswa.wali ? h('span', {class:'siswa-hero-tag'}, 'Wali: ' + p.siswa.wali) : null,
         jmlPending > 0 ? h('span', {
           class:'siswa-hero-tag',
           style:'background:rgba(251,191,36,.25);border:1px solid rgba(251,191,36,.55);color:#FEF3C7;font-weight:800'
-        }, '⏳ ' + jmlPending + ' Menunggu Verifikasi') : null
+        }, jmlPending + ' Menunggu Verifikasi') : null
       ),
       h('div', {style:'margin-top:10px;font-size:.86rem;font-weight:700;opacity:.95'},
         sisaWajib === 0
-          ? '🎯 Alhamdulillah! Syarat Minimal Kelulusan (An-Nas s.d. Al-Balad) Sudah Tuntas (25/25 Surah)'
-          : '🎯 Target Kelulusan: ' + ring.lulusWajib + '/25 Surah (Kurang ' + sisaWajib + ' surah menuju Al-Balad)'
+          ? 'Alhamdulillah! Syarat Minimal Kelulusan (An-Nas s.d. Al-Balad) Sudah Tuntas (25/25 Surah)'
+          : 'Target Kelulusan: ' + ring.lulusWajib + '/25 Surah (Kurang ' + sisaWajib + ' surah menuju Al-Balad)'
       ),
       h('div', {style:'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:.82rem;opacity:.95'},
         h('div', {style:'display:flex;align-items:center;gap:10px'},
@@ -1464,14 +1465,14 @@ function tampilSiswaTahfidz(p) {
           h('button', {
             class:'tautan', type:'button',
             style:'color:#FFFFFF;text-decoration:underline;font-weight:700;font-size:.82rem;cursor:pointer;padding:0',
-            text:'🔄 Segarkan',
+            text:'Segarkan',
             onclick: segarkanManual
           })
         ),
         h('button', {
           type:'button',
-          style:'background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#FFFFFF;font-weight:700;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:.82rem;display:inline-flex;align-items:center;gap:6px',
-          text:'➕ Setor Hafalan Hari Ini',
+          style:'background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:700;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.82rem;display:inline-flex;align-items:center;gap:6px',
+          text:'+ Setor Hafalan Hari Ini',
           onclick: () => { state.siswaTabAktif = 'setor'; tampilSiswa(p); }
         })
       )
@@ -1482,11 +1483,11 @@ function tampilSiswaTahfidz(p) {
   const tglHariIni = p.hariIni || state.hariIni || '';
   const sudahSetorHariIni = (tf.riwayat || []).some(x => x.tanggal === tglHariIni);
   const bannerHariIni = h('div', {
-    style: 'margin-top:14px;padding:12px 16px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;' +
+    style: 'margin-top:14px;padding:12px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;' +
            (sudahSetorHariIni ? 'background:#ECFDF5;border:1.5px solid #10B981;color:#065F46;' : 'background:#EFF6FF;border:1.5px solid #3B82F6;color:#1E40AF;')
   },
     h('div', {style:'display:flex;align-items:center;gap:10px'},
-      h('span', {style:'font-size:1.4rem'}, sudahSetorHariIni ? '🎉' : '🌙'),
+      h('span', {style:'display:inline-flex;align-items:center;flex:none', html: sudahSetorHariIni ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' : SB_ICONS.tahfidz}),
       h('div', null,
         h('strong', {style:'font-size:.92rem;display:block'}, sudahSetorHariIni ? 'Alhamdulillah! Setoran Hafalan Hari Ini Tercatat' : 'Yuk Setor Hafalan / Muroja\'ah Hari Ini!'),
         h('span', {class:'kecil', style:'opacity:.9'}, sudahSetorHariIni ? 'Istiqomah menjaga hafalan adalah kunci keberhasilan.' : 'Setoran hafalan dari rumah akan disimak dan disahkan oleh guru pembimbing.')
@@ -1494,13 +1495,13 @@ function tampilSiswaTahfidz(p) {
     ),
     !sudahSetorHariIni ? h('button', {
       class:'tombol kecil', type:'button',
-      style:'background:#2563EB;color:#FFF;border:none;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer',
+      style:'background:#1D4ED8;color:#FFF;border:none;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer',
       onclick: () => { state.siswaTabAktif = 'setor'; tampilSiswa(p); }
-    }, '➕ Setor Sekarang') : null
+    }, 'Setor Sekarang') : null
   );
 
   const bannerLulusBalad = tf.lulusTahfidz ? h('div', {class:'panel-apresiasi iqro', style:'margin-top:14px'},
-    h('div', {style:'font-size:1.8rem;line-height:1'}, '🎯'),
+    h('div', {style:'color:#047857;display:flex;align-items:center;flex:none'}, h('span', {html:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'})),
     h('div', null,
       h('strong', {style:'color:#065F46;font-size:.95rem;display:block'}, 'Alhamdulillah! Lulus Syarat Minimal Kelulusan Tahfidz'),
       h('p', {class:'kecil', style:'color:#047857;margin:2px 0 0'}, '25 Surah (An-Nas s.d. Al-Balad) telah disahkan guru. Lanjutkan hingga Khatam Juz 30!'))
@@ -1515,7 +1516,7 @@ function tampilSiswaTahfidz(p) {
 
   // Card Progres Kelulusan & Hafalan
   const cardProgres = h('div', {class:'siswa-card-section', style:'margin-top:16px'},
-    h('h2', {class:'siswa-card-title'}, h('span', null, '🎯'), h('span', null, 'Capaian Target Kelulusan')),
+    h('h2', {class:'siswa-card-title'}, h('span', null, 'Capaian Target Kelulusan')),
     h('div', {style:'display:grid;gap:12px'},
       h('div', null,
         h('div', {style:'display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:5px'},
@@ -1532,8 +1533,8 @@ function tampilSiswaTahfidz(p) {
         h('div', {class:'mini-bar', style:'width:100%;height:10px'}, h('i', {style:'width:' + Math.min(100, ring.persenJuz30 || 0) + '%;background:var(--biru)'}))
       ),
       h('div', {class:'kecil', style:'color:var(--redup);padding-top:4px;border-top:1px solid var(--garis)'},
-        'Status Tahsin: ' + (tf.lulusTahsin ? '✅ Lulus Iqro\' 6' : '⏳ Belum Khatam Iqro\' 6') +
-        '  •  Status Kelulusan Akhir: ' + (tf.memenuhiSyaratKelulusan ? '🎓 Memenuhi Syarat' : '⏳ Dalam Proses')
+        'Status Tahsin: ' + (tf.lulusTahsin ? 'Lulus Iqro\' 6' : 'Belum Khatam Iqro\' 6') +
+        '  •  Status Kelulusan Akhir: ' + (tf.memenuhiSyaratKelulusan ? 'Memenuhi Syarat' : 'Dalam Proses')
       )
     )
   );
@@ -1541,27 +1542,27 @@ function tampilSiswaTahfidz(p) {
   // Shortcut Grid (identik .siswa-shortcut-grid)
   const shortcutGrid = h('div', {class:'siswa-shortcut-grid', style:'margin-top:16px'},
     h('div', {class:'siswa-shortcut-card aksen-biru', onclick: () => { state.siswaTabAktif = 'peta'; tampilSiswa(p); }},
-      h('div', {class:'siswa-shortcut-ikon'}, '🗺️'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.peta}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Peta Hafalan Juz 30'}),
         h('p', {text:'Lihat 25 surah target kelulusan + 12 surah pelengkap Juz 30.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: SISWA_ARROW_TF})
     ),
     h('div', {class:'siswa-shortcut-card aksen-hijau', onclick: () => { state.siswaTabAktif = 'setor'; tampilSiswa(p); }},
-      h('div', {class:'siswa-shortcut-ikon'}, '📝'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.setor}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Setor Hafalan Mandiri'}),
         h('p', {text:'Kirim laporan hafalan baru (Ziyadah) atau mengulang (Muroja\'ah).'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: SISWA_ARROW_TF})
     )
   );
 
   // TAB: PETA HAFALAN
   const renderTabPetaTahfidz = () => h('div', {class:'siswa-fade'},
     h('div', {class:'siswa-card-section'},
-      h('h2', {class:'siswa-card-title'}, h('span', null, '🗺️'), h('span', null, 'Peta Hafalan Juz 30' + (ring.juz1Terbuka ? ' & Juz 1' : ''))),
+      h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.peta}), h('span', null, 'Peta Hafalan Juz 30' + (ring.juz1Terbuka ? ' & Juz 1' : ''))),
       renderGridTahfidz30_(ring, (juzPick, noPick) => {
         state.petaTahfidzPilih = { juz: juzPick, no: noPick };
         state.siswaTabAktif = 'setor';

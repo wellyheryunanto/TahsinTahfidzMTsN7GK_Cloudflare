@@ -1388,26 +1388,16 @@ body:not(.app-aktif) #bottom-nav {
    TAHAP 5: ENHANCEMENTS PORTAL SANTRI (SISWA)
    ============================================================ */
 .siswa-hero-card {
-  background: linear-gradient(135deg, #0F2D6B 0%, #1D4ED8 100%);
+  background: #0F2547;
   color: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.28);
+  border: 1px solid rgba(255,255,255,.08);
   position: relative;
-  overflow: hidden;
-}
-.siswa-hero-card::after {
-  content: '📖';
-  position: absolute;
-  right: -10px;
-  bottom: -20px;
-  font-size: 7.5rem;
-  opacity: 0.12;
-  pointer-events: none;
 }
 .siswa-hero-nama {
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   font-weight: 800;
   margin: 0 0 6px 0;
   letter-spacing: -.02em;
@@ -1425,24 +1415,23 @@ body:not(.app-aktif) #bottom-nav {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.14);
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   font-size: .82rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
 }
 .siswa-card-section {
   background: var(--putih);
   border: 1.5px solid var(--garis);
-  border-radius: 18px;
+  border-radius: 12px;
   padding: 22px;
   margin-bottom: 18px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.03);
 }
 .siswa-card-title {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--ink);
   margin: 0 0 14px 0;
@@ -1453,7 +1442,7 @@ body:not(.app-aktif) #bottom-nav {
 .siswa-streak-box {
   background: #F8FAFC;
   border: 1.5px solid var(--garis);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 16px 20px;
   margin-top: 10px;
 }
