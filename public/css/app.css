@@ -142,7 +142,8 @@ body.app-aktif .nav-admin{display:none!important}
 .paginasi-btn{min-height:36px;padding:0 12px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--putih);color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .paginasi-btn:hover:not(:disabled){background:var(--biru-100);border-color:var(--biru)}
 .paginasi-btn:disabled{opacity:.4;cursor:not-allowed}
-.sel-ukuran-hal{height:40px;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--garis-kuat);font-family:inherit;font-size:.88rem;font-weight:600;background:var(--putih)}
+.sel-ukuran-hal,input.sel-ukuran-hal,select.sel-ukuran-hal{height:40px;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--garis-kuat);font-family:inherit;font-size:.88rem;font-weight:600;background:var(--putih)}
+input.sel-ukuran-hal{font-weight:400}
 
 /* Matriks Progres Iqro 32 Kotak & Tracker Ayat */
 .matriks-wrap{margin-top:18px;background:var(--putih);border:1.5px solid var(--garis);border-radius:12px;padding:16px}
