@@ -152,11 +152,11 @@ function renderHalaqahAdmin(el, p) {
     daftarGuru.map(g => ({ value: g.idGuru, label: g.nama + ' (' + (g.jumlahSiswa || 0) + ' siswa)', search: g.nama + ' ' + g.idGuru }))
   );
   const selGuru = buatSearchSelect(opsiGuru, state.adminHalaqahGuru, 'Cari guru pembimbing...', () => renderDaftarHalaqah(), 'max-width:290px');
-  const selKelas = h('select', {class:'input', style:'max-width:170px'},
+  const selKelas = h('select', {class:'sel-ukuran-hal', style:'max-width:170px'},
     h('option', {value:''}, '-- Semua Kelas --'),
     daftarKelas.map(k => h('option', {value:k, text:'Kelas ' + k, selected: state.adminHalaqahKelas === k}))
   );
-  const inpCari = h('input', {type:'search', class:'input', style:'max-width:230px', placeholder:'Cari nama / NIS...', value: state.adminHalaqahCari});
+  const inpCari = h('input', {type:'search', class:'sel-ukuran-hal', style:'max-width:230px', placeholder:'Cari nama / NIS...', value: state.adminHalaqahCari});
   const chkHideDone = h('input', {type:'checkbox', checked: !!state.adminHalaqahHideDone});
 
   const wadahHalaqah = h('div', {style:'margin-top:14px'});
