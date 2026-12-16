@@ -44,7 +44,8 @@ async function handleApi(request, env) {
       ok: true,
       data: {
         service: 'tahsin-tahfidz-api',
-        bridge: env.GAS_URL ? 'gas' : 'belum diset'
+        bridge: env.GAS_URL ? 'gas' : 'BELUM DISET',
+        supabase: (env.SUPABASE_URL && env.SUPABASE_KEY) ? 'ok' : 'BELUM DISET'
       }
     });
   }
@@ -69,7 +70,11 @@ async function handleApi(request, env) {
   try {
     if (fn === 'ping') return await ping(env);
     if (env.GAS_URL) return await gasForward(env, fn, args);
-    return json({ ok: false, error: 'Fungsi belum dipindahkan: ' + fn }, 501);
+    return json({
+      ok: false,
+      error: 'Backend belum tersambung: GAS_URL kosong. Isi di Cloudflare -> Worker -> Settings -> ' +
+        'Variables and Secrets (bagian Production), lalu Deploy ulang. Fungsi yang diminta: ' + fn
+    }, 501);
   } catch (e) {
     return json({ ok: false, error: e && e.message ? e.message : String(e) }, 500);
   }
