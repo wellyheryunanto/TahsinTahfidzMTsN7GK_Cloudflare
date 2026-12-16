@@ -3,6 +3,10 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,
+  "vars": {
+    "GAS_URL": "https://script.google.com/macros/s/AKfycbyjozJmXQqPATdUXCd-n9e-yzUFo58E_Ll4G7ygGxRuq7CvfudZPQP75uxqaOQzQ4vo/exec",
+    "SUPABASE_URL": "https://nlehyfkreewltlfchtbl.supabase.co"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
