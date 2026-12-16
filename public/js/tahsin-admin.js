@@ -1154,7 +1154,7 @@ function renderPlottingAdmin(el, p) {
   },
     h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px'},
       h('div', null,
-        h('strong', {style:'font-size:.95rem', text:'\uD83D\uDCCA Distribusi Beban Bimbingan Guru (' + p.guru.length + ' Guru)'}),
+        h('strong', {style:'font-size:.95rem', text:'Distribusi Beban Bimbingan Guru (' + p.guru.length + ' Guru)'}),
         h('span', {class:'kecil', style:'margin-left:8px;color:var(--redup)', text:'Target ideal bimbingan: ~' + targetIdealMin + '-' + targetIdealMaks + ' santri/guru'})
       ),
       h('span', {class:'kecil', style:'color:var(--redup)', text:'Klik kartu guru untuk langsung memilihnya di formulir'})
@@ -1165,7 +1165,7 @@ function renderPlottingAdmin(el, p) {
 
   const inCariPlot = h('input', {
     type:'search',
-    placeholder:'\uD83D\uDD0D Cari nama siswa, NIS, atau kelas...',
+    placeholder:'Cari nama siswa, NIS, atau kelas...',
     style:'width:100%;max-width:280px;padding:7px 12px;border:1px solid var(--garis);border-radius:8px;font-size:.85rem'
   });
 
@@ -1190,7 +1190,7 @@ function renderPlottingAdmin(el, p) {
 
   const wadahScrollCentang = h('div', {style:'max-height:380px;overflow-y:auto;border:1px solid var(--garis);padding:10px;border-radius:12px'});
   const pesanPilihGuruDulu = h('div', {style:'text-align:center;padding:24px;color:var(--redup);background:#F8FAFC;border-radius:10px;border:1px dashed var(--garis)'},
-    h('p', {style:'margin:0;font-size:.9rem'}, '\uD83D\uDC46 Silakan pilih guru pembimbing di atas untuk mengatur siswa binaan.')
+    h('p', {style:'margin:0;font-size:.9rem'}, 'Silakan pilih guru pembimbing di atas untuk mengatur siswa binaan.')
   );
 
   areaSiswa.replaceChildren(pesanPilihGuruDulu);
@@ -1229,7 +1229,7 @@ function renderPlottingAdmin(el, p) {
       const tercentang = terpilihSet.has(s.nis);
       let tagPembimbing = null;
       if (!s.idGuru) {
-        tagPembimbing = h('span', {style:'background:var(--oranye-50);color:var(--oranye-teks);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;border:1px solid var(--oranye-100);margin-left:8px'}, '\u26A0\uFE0F Belum Ada Pembimbing');
+        tagPembimbing = h('span', {style:'background:var(--oranye-50);color:var(--oranye-teks);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;border:1px solid var(--oranye-100);margin-left:8px'}, 'Belum Ada Pembimbing');
       } else if (s.idGuru !== idPilih) {
         tagPembimbing = h('span', {class:'kecil', style:'margin-left:8px;color:var(--redup)'}, '(saat ini: ' + s.namaGuru + ')');
       }
@@ -1561,7 +1561,7 @@ function renderKelolaAdmin(el, p) {
   const btnBackup = h('button', {
     class: 'tombol kecil',
     type: 'button',
-    text: '⬇️ Unduh Backup',
+    text: 'Unduh Backup',
     onclick: async () => {
       try {
         busy(true);
@@ -1598,7 +1598,7 @@ function renderKelolaAdmin(el, p) {
   const btnPilihRestore = h('button', {
     class: 'tombol kecil garis',
     type: 'button',
-    text: '⬆️ Restore dari File...',
+    text: 'Restore dari File...',
     onclick: () => inputRestore.click()
   });
 
@@ -2322,15 +2322,15 @@ function tampilLembarCetakTahunan(el, res) {
         ['No','NIS','Nama Siswa','Kelas','Pembimbing','Posisi Awal Periode','Posisi Akhir Periode','Peningkatan','Setoran Rumah','Halaqah Madrasah','Capaian Lencana','Predikat'].map(t => h('th', {text:t})))),
       h('tbody', null, baris)),
     h('div', {class:'catatan-kaki-rekap'},
-      h('div', {class:'catatan-kaki-judul', text:'\uD83D\uDCCD CATATAN & KRITERIA PENILAIAN LAPORAN TAHSIN'}),
+      h('div', {class:'catatan-kaki-judul', text:'CATATAN & KRITERIA PENILAIAN LAPORAN TAHSIN'}),
       h('div', {class:'catatan-kaki-grid'},
         h('div', {class:'catatan-kaki-kolom'},
           h('p', {class:'catatan-kaki-subjudul', text:'Keterangan Capaian Lencana:'}),
           h('ul', null,
-            h('li', null, h('strong', {text:'\uD83D\uDC51 Khatam Al-Qur\'an'}), ': Telah menyelesaikan tilawah 30 Juz Al-Qur\'an (s.d. Surah An-Nas ayat 6).'),
-            h('li', null, h('strong', {text:'\uD83C\uDFC5 Lulus Iqro\' 6'}), ': Telah menyelesaikan kurikulum dasar Iqro\' (Jilid 1\u20136) dan naik ke Al-Qur\'an.'),
-            h('li', null, h('strong', {text:'\uD83D\uDCD6 Tilawah Al-Qur\'an'}), ': Sedang dalam proses pembacaan dan pemantapan Al-Qur\'an (Juz 1 s.d. 30).'),
-            h('li', null, h('strong', {text:'\uD83D\uDCD6 Pembinaan Iqro\''}), ': Sedang dalam bimbingan pengenalan huruf dan kaidah tajwid dasar (Iqro\' Jilid 1\u20136).')
+            h('li', null, h('strong', {text:'Khatam Al-Qur\'an'}), ': Telah menyelesaikan tilawah 30 Juz Al-Qur\'an (s.d. Surah An-Nas ayat 6).'),
+            h('li', null, h('strong', {text:'Lulus Iqro\' 6'}), ': Telah menyelesaikan kurikulum dasar Iqro\' (Jilid 1\u20136) dan naik ke Al-Qur\'an.'),
+            h('li', null, h('strong', {text:'Tilawah Al-Qur\'an'}), ': Sedang dalam proses pembacaan dan pemantapan Al-Qur\'an (Juz 1 s.d. 30).'),
+            h('li', null, h('strong', {text:'Pembinaan Iqro\''}), ': Sedang dalam bimbingan pengenalan huruf dan kaidah tajwid dasar (Iqro\' Jilid 1\u20136).')
           )
         ),
         h('div', {class:'catatan-kaki-kolom'},
@@ -2498,10 +2498,10 @@ function tampilLembarCetakStatistik(el, res) {
     )
   );
   const barisKeaktifan = [
-    { label: '\uD83D\uDFE2 Aktif', ket: 'Menyetorkan bacaan mandiri dalam rentang 3 hari terakhir', jml: sk.aktif || 0 },
-    { label: '\uD83D\uDFE1 Kurang Aktif', ket: 'Setoran terakhir berada di antara 4 sampai 7 hari yang lalu', jml: sk.kurang || 0 },
-    { label: '\uD83D\uDD34 Pasif', ket: 'Lebih dari 7 hari tanpa menyetorkan bacaan mandiri dari rumah', jml: sk.pasif || 0 },
-    { label: '\u26AA Belum Pernah', ket: 'Belum pernah melakukan setoran mandiri dari rumah', jml: sk.belum || 0 }
+    { label: 'Aktif', ket: 'Menyetorkan bacaan mandiri dalam rentang 3 hari terakhir', jml: sk.aktif || 0 },
+    { label: 'Kurang Aktif', ket: 'Setoran terakhir berada di antara 4 sampai 7 hari yang lalu', jml: sk.kurang || 0 },
+    { label: 'Pasif', ket: 'Lebih dari 7 hari tanpa menyetorkan bacaan mandiri dari rumah', jml: sk.pasif || 0 },
+    { label: 'Belum Pernah', ket: 'Belum pernah melakukan setoran mandiri dari rumah', jml: sk.belum || 0 }
   ].map(k => {
     const pct = tot ? Math.round((k.jml / tot) * 100) : 0;
     return h('tr', null,
@@ -2524,9 +2524,9 @@ function tampilLembarCetakStatistik(el, res) {
   const barisAktif = sa.length ? sa.map((s, i) => {
     let badgeStatus;
     if (s.status === 'aktif') {
-      badgeStatus = h('span', {style:'color:#15803d;font-weight:700'}, '\uD83D\uDFE2 Aktif');
+      badgeStatus = h('span', {style:'color:#15803d;font-weight:700'}, 'Aktif');
     } else {
-      badgeStatus = h('span', {style:'color:#b45309;font-weight:700'}, '\uD83D\uDFE1 Kurang Aktif');
+      badgeStatus = h('span', {style:'color:#b45309;font-weight:700'}, 'Kurang Aktif');
     }
 
     let txtTerakhir = '\u2014';
@@ -2593,7 +2593,7 @@ function tampilLembarCetakStatistik(el, res) {
         h('td', {text: tot + ' Siswa'}),
         h('td', {text: res.totalIqro + ' Siswa (' + pctIqro + '%)'}),
         h('td', {text: res.totalQuran + ' Siswa (' + pctQuran + '%)'}),
-        h('td', {text: '\uD83D\uDC51 ' + res.totalKhatam + ' Siswa (' + pctKhatam + '%)'})))),
+        h('td', {text: res.totalKhatam + ' Siswa (' + pctKhatam + '%)'})))),
     
     h('h3', {style:'margin-top:16px;margin-bottom:6px;font-size:1rem;font-weight:800;color:var(--biru-tua)'}, 'I. Distribusi Santri Berdasarkan Jenjang Bacaan & Tingkat Kelas'),
     h('table', {class:'tabel-cetak'},

@@ -1108,26 +1108,68 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   selSurah.onchange = () => syncAyat(1);
 
   const chkTuntas = h('input', {type:'checkbox', checked:true});
-  const selTipe = h('select', {class:'input'}, h('option', {value:'Ziyadah'}, 'Ziyadah'), h('option', {value:'Murojaah'}, 'Muroja\'ah'));
-  const selKel = h('select', {class:'input'}, h('option', {value:'Mutqin'}, 'Mutqin (Lulus)'), h('option', {value:'Lancar'}, 'Lancar'), h('option', {value:'Perlu diulang'}, 'Perlu diulang'));
+  const selTipeVal = { v: 'Ziyadah' };
+  const selKelVal = { v: 'Mutqin' };
+  const mkChipGroup = (name, opts, stateObj) => h('div', {class:'pilihan'},
+    opts.map((o, idx) => {
+      const inp = h('input', {type:'radio', name, value:o.v, checked: idx === 0});
+      inp.onchange = () => { if (inp.checked) stateObj.v = o.v; };
+      return h('label', {class:'chip'}, inp, h('span', {text: o.l}));
+    })
+  );
+  const mkAyatStepper = (inp) => {
+    const step = (d) => {
+      const maks = Number(inp.max) || 286;
+      const curV = Number(inp.value) || 1;
+      inp.value = Math.max(1, Math.min(maks, curV + d));
+    };
+    return h('div', {class:'tf-ayat-step'},
+      h('button', {type:'button', 'aria-label':'Kurangi ayat', text:'\u2212', onclick: () => step(-1)}),
+      inp,
+      h('button', {type:'button', 'aria-label':'Tambah ayat', text:'+', onclick: () => step(1)})
+    );
+  };
+  const infoMaksAyat = h('span', {class:'kecil', style:'color:var(--redup);font-weight:600'});
+  const updateInfoMaks = () => {
+    const cur = getCur();
+    infoMaksAyat.textContent = 'Maks ' + cur.maksAyat + ' ayat';
+  };
+  updateInfoMaks();
+  const oldOnChange = selSurah.onchange;
+  selSurah.onchange = () => { oldOnChange(); updateInfoMaks(); };
+
   const inpTgl = h('input', {type:'date', class:'input', value: p.hariIni || state.hariIni || ''});
   const inpCat = h('input', {type:'text', class:'input', placeholder:'Catatan simakan (opsional)'});
 
-  const panelSimakan = h('div', {class:'panel', style:'margin-top:12px'},
-    h('h3', {style:'margin:0 0 12px'}, 'Catat Simakan Tahfidz Madrasah'),
+  const panelSimakan = h('div', {class:'siswa-card-section', style:'margin-top:14px;margin-bottom:0'},
+    h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px'},
+      h('h3', {style:'margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)'}, 'Catat Simakan Tahfidz Madrasah'),
+      h('span', {class:'sumber-tag madrasah', text:'Madrasah'})
+    ),
     h('div', {class:'tf-form-grid'},
-      h('div', null, h('label', {class:'label'}, 'Surah'), selSurah),
-      h('div', null, h('label', {class:'label'}, 'Tipe'), selTipe),
-      h('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},
-        h('div', null, h('label', {class:'label'}, 'Ayat Awal'), inpAw),
-        h('div', null, h('label', {class:'label'}, 'Ayat Akhir'), inpAk)
+      h('div', {class:'tf-full'}, h('label', {class:'label'}, 'Surah'), selSurah),
+      h('div', {class:'tf-full'},
+        h('label', {class:'label'}, 'Rentang Ayat'),
+        h('div', {class:'tf-ayat-bar'},
+          mkAyatStepper(inpAw),
+          h('span', {style:'color:var(--redup);font-weight:700'}, 's.d.'),
+          mkAyatStepper(inpAk),
+          h('button', {
+            type:'button', class:'tombol kecil garis',
+            style:'min-height:44px',
+            text:'Semua Ayat',
+            onclick: () => { const cur = getCur(); inpAw.value = 1; inpAk.value = cur.maksAyat; }
+          }),
+          infoMaksAyat
+        )
       ),
-      h('div', null, h('label', {class:'label'}, 'Kelancaran'), selKel),
+      h('div', null, h('label', {class:'label'}, 'Jenis Setoran'), mkChipGroup('tf_mad_tipe', [{v:'Ziyadah',l:'Ziyadah'},{v:'Murojaah',l:'Muroja\'ah'}], selTipeVal)),
+      h('div', null, h('label', {class:'label'}, 'Kelancaran'), mkChipGroup('tf_mad_kel', [{v:'Mutqin',l:'Mutqin'},{v:'Lancar',l:'Lancar'},{v:'Perlu diulang',l:'Ulangi'}], selKelVal)),
       h('div', null, h('label', {class:'label'}, 'Tanggal'), inpTgl),
       h('div', null, h('label', {class:'label'}, 'Status Surah'), h('label', {class:'tf-tuntas-box'}, chkTuntas, 'Tuntas Surah Ini')),
       h('div', {class:'tf-full'}, h('label', {class:'label'}, 'Catatan'), inpCat)
     ),
-    h('div', {style:'margin-top:12px;display:flex;justify-content:flex-end'},
+    h('div', {style:'margin-top:16px;display:flex;justify-content:flex-end'},
       h('button', {
         type:'button', class:'tombol',
         onclick: async () => {
@@ -1135,9 +1177,9 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
           try {
             busy(true);
             const q = await run('apiSetoranTahfidzMadrasah', idGuru, state.sandi, p.siswa.nis, {
-              tanggal: inpTgl.value, tipe: selTipe.value, juz: cur.juz,
+              tanggal: inpTgl.value, tipe: selTipeVal.v, juz: cur.juz,
               nomorSurah: cur.no, ayatAwal: Number(inpAw.value), ayatAkhir: Number(inpAk.value),
-              tuntasSurah: chkTuntas.checked, kelancaran: selKel.value, catatan: inpCat.value
+              tuntasSurah: chkTuntas.checked, kelancaran: selKelVal.v, catatan: inpCat.value
             });
             state.dirty = true;
             _markDoneToday('tahfidz', inpTgl.value || p.hariIni || state.hariIni || '', [p.siswa.nis]);
@@ -1289,7 +1331,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     const selMundur = buatSearchSelect(opsiMundur, '102', 'Cari batas surah...', null, 'min-width:210px;max-width:270px');
     panelKoreksi = h('div', {class:'panel', style:'margin-top:12px;background:#FFF7ED;border:1.5px solid #FED7AA;display:none'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px'},
-        h('h3', {style:'margin:0;color:#9A3412'}, '⏪ Koreksi / Mundurkan Capaian Hafalan'),
+        h('h3', {style:'margin:0;color:#9A3412'}, 'Koreksi / Mundurkan Capaian Hafalan'),
         h('button', {type:'button', class:'tombol kecil garis', text:'Tutup', onclick: () => {
           koreksiTerbuka = false;
           panelKoreksi.style.display = 'none';
@@ -1303,7 +1345,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
           type:'button',
           class:'tombol kecil',
           style:'background:#EA580C;border-color:#EA580C',
-          text:'⏪ Mundurkan ke Batas Ini',
+          text:'Mundurkan ke Batas Ini',
           onclick: async () => {
             const batas = Number(selMundur.getValue());
             const lbl = (opsiMundur.find(o => Number(o.value) === batas) || {}).label || batas;
@@ -1324,7 +1366,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
       type:'button',
       class:'tombol kecil garis',
       style:'color:#C2410C;border-color:#FDBA74',
-      text:'⏪ Koreksi',
+      text:'Koreksi',
       title:'Buka panel koreksi mundur jika ada kelebihan input surah',
       onclick: () => {
         koreksiTerbuka = !koreksiTerbuka;
@@ -1594,46 +1636,77 @@ function tampilSiswaTahfidz(p) {
 
     const inpAw = h('input', {type:'number', class:'input', min:1});
     const inpAk = h('input', {type:'number', class:'input', min:1});
+    const infoMaks = h('span', {class:'kecil', style:'color:var(--redup);font-weight:600'});
     const syncAyat = (awalDefault) => {
       const cur = getCur();
       inpAw.max = cur.maksAyat; inpAk.max = cur.maksAyat;
       inpAw.value = awalDefault || 1;
       inpAk.value = cur.maksAyat;
+      infoMaks.textContent = 'Maks ' + cur.maksAyat + ' ayat';
     };
     syncAyat(saran.ayatMulai || 1);
     selSurah.onchange = () => syncAyat(1);
 
-    const selTipe = h('select', {class:'input'},
-      h('option', {value:'Ziyadah'}, 'Ziyadah (Hafalan Baru)'),
-      h('option', {value:'Murojaah'}, 'Muroja\'ah (Mengulang Hafalan)')
+    const mkAyatStep = (inp) => {
+      const step = (d) => {
+        const maks = Number(inp.max) || 286;
+        const curV = Number(inp.value) || 1;
+        inp.value = Math.max(1, Math.min(maks, curV + d));
+      };
+      return h('div', {class:'tf-ayat-step'},
+        h('button', {type:'button', 'aria-label':'Kurangi ayat', text:'\u2212', onclick: () => step(-1)}),
+        inp,
+        h('button', {type:'button', 'aria-label':'Tambah ayat', text:'+', onclick: () => step(1)})
+      );
+    };
+
+    const tipeState = { v: 'Ziyadah' };
+    const kelState = { v: 'Lancar' };
+    const pendState = { v: 'Ayah' };
+    const mkChips = (name, opts, stateObj) => h('div', {class:'pilihan'},
+      opts.map((o, idx) => {
+        const inp = h('input', {type:'radio', name, value:o.v, checked: idx === 0});
+        inp.onchange = () => { if (inp.checked) stateObj.v = o.v; };
+        return h('label', {class:'chip'}, inp, h('span', {text: o.l}));
+      })
     );
-    const selKel = h('select', {class:'input'},
-      h('option', {value:'Lancar'}, 'Lancar (Siap Disimak)'),
-      h('option', {value:'Mutqin'}, 'Mutqin (Sangat Lancar)'),
-      h('option', {value:'Perlu diulang'}, 'Masih Perlu Latihan')
-    );
-    const selPend = h('select', {class:'input'},
-      ['Ayah', 'Ibu', 'Kakak', 'Wali lain', 'Mandiri'].map(x => h('option', {value:x, text:x}))
-    );
+
     const inpTgl = h('input', {type:'date', class:'input', value: tglHariIni});
     const inpCat = h('input', {type:'text', class:'input', placeholder:'Catatan opsional untuk guru pembimbing'});
 
     return h('div', {class:'siswa-fade'},
       h('div', {class:'siswa-card-section'},
-        h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.setor}), h('span', null, 'Formulir Setoran Hafalan Mandiri')),
-        h('div', {class:'tf-form-grid'},
-          h('div', null, h('label', {class:'label'}, 'Pilih Surah (Target Minimal Al-Balad)'), selSurah),
-          h('div', null, h('label', {class:'label'}, 'Jenis Setoran'), selTipe),
-          h('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},
-            h('div', null, h('label', {class:'label'}, 'Ayat Awal'), inpAw),
-            h('div', null, h('label', {class:'label'}, 'Ayat Akhir'), inpAk)
-          ),
-          h('div', null, h('label', {class:'label'}, 'Kelancaran'), selKel),
-          h('div', null, h('label', {class:'label'}, 'Disimak Oleh'), selPend),
-          h('div', null, h('label', {class:'label'}, 'Tanggal'), inpTgl),
-          h('div', {class:'tf-full'}, h('label', {class:'label'}, 'Catatan'), inpCat)
+        h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px'},
+          h('h2', {class:'siswa-card-title', style:'margin:0'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.setor}), h('span', null, 'Formulir Setoran Hafalan Mandiri')),
+          h('span', {class:'sumber-tag rumah', style:'font-size:.82rem;padding:4px 10px', text:'Mandiri / Wali'})
         ),
-        h('div', {style:'margin-top:16px;display:flex;justify-content:flex-end'},
+        h('p', {class:'petunjuk', style:'margin-bottom:18px'},
+          'Pilih surah dan rentang ayat yang telah dihafal/dimuroja\'ah di rumah untuk disimak oleh guru pembimbing.'
+        ),
+        h('div', {class:'tf-form-grid'},
+          h('div', {class:'tf-full'}, h('label', {class:'label'}, 'Pilih Surah (Target Minimal Al-Balad)'), selSurah),
+          h('div', {class:'tf-full'},
+            h('label', {class:'label'}, 'Rentang Ayat'),
+            h('div', {class:'tf-ayat-bar'},
+              mkAyatStep(inpAw),
+              h('span', {style:'color:var(--redup);font-weight:700'}, 's.d.'),
+              mkAyatStep(inpAk),
+              h('button', {
+                type:'button', class:'tombol kecil garis',
+                style:'min-height:44px',
+                text:'Semua Ayat',
+                onclick: () => { const cur = getCur(); inpAw.value = 1; inpAk.value = cur.maksAyat; }
+              }),
+              infoMaks
+            )
+          ),
+          h('div', null, h('label', {class:'label'}, 'Jenis Setoran'), mkChips('tf_sis_tipe', [{v:'Ziyadah',l:'Ziyadah (Baru)'},{v:'Murojaah',l:'Muroja\'ah'}], tipeState)),
+          h('div', null, h('label', {class:'label'}, 'Kelancaran'), mkChips('tf_sis_kel', [{v:'Lancar',l:'Lancar'},{v:'Mutqin',l:'Mutqin'},{v:'Perlu diulang',l:'Perlu Latihan'}], kelState)),
+          h('div', {class:'tf-full'}, h('label', {class:'label'}, 'Disimak Oleh'), mkChips('tf_sis_pend', [{v:'Ayah',l:'Ayah'},{v:'Ibu',l:'Ibu'},{v:'Kakak',l:'Kakak'},{v:'Wali lain',l:'Wali lain'},{v:'Mandiri',l:'Mandiri'}], pendState)),
+          h('div', null, h('label', {class:'label'}, 'Tanggal Setoran'), inpTgl),
+          h('div', null, h('label', {class:'label'}, 'Catatan (Opsional)'), inpCat)
+        ),
+        h('div', {style:'margin-top:20px;display:flex;justify-content:flex-end'},
           h('button', {
             type:'button', class:'tombol',
             onclick: async () => {
@@ -1642,13 +1715,13 @@ function tampilSiswaTahfidz(p) {
                 busy(true);
                 const q = await run('apiSimpanSetoranTahfidz', state.identitas.nis, state.identitas.pin, {
                   tanggal: inpTgl.value,
-                  tipe: selTipe.value,
+                  tipe: tipeState.v,
                   juz: cur.juz,
                   nomorSurah: cur.no,
                   ayatAwal: Number(inpAw.value),
                   ayatAkhir: Number(inpAk.value),
-                  kelancaran: selKel.value,
-                  pendamping: selPend.value,
+                  kelancaran: kelState.v,
+                  pendamping: pendState.v,
                   catatan: inpCat.value
                 });
                 state.siswaTabAktif = 'riwayat';

@@ -202,7 +202,7 @@ function tampilSiswa(p) {
 
   const cardPosisi = h('div', {class:'siswa-card-section'},
     h('h2', {class:'siswa-card-title'},
-      h('span', {style:'font-size:1.3rem'}, '\uD83D\uDCD6'),
+      h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.tahsin}),
       h('span', {text:'Posisi Bacaan Terakhir'})
     ),
     posisiBesar(lv, r.khatamIqro, r.khatamQuran),
@@ -219,7 +219,7 @@ function tampilSiswa(p) {
 
   const cardKeaktifan = h('div', {class:'siswa-card-section'},
     h('h2', {class:'siswa-card-title'},
-      h('span', {style:'font-size:1.3rem'}, '\uD83D\uDD25'),
+      h('span', {style:'display:inline-flex;color:var(--oranye)', html: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'}),
       h('span', {text:'Keaktifan Membaca di Rumah (7 Hari Terakhir)'})
     ),
     h('div', {class:'siswa-streak-box'},
@@ -237,7 +237,7 @@ function tampilSiswa(p) {
       if (!daftarC.length) return null;
       return h('div', {style:'margin-top:16px;border-top:1px dashed var(--garis);padding-top:14px'},
         h('h3', {style:'font-size:.95rem;margin-bottom:10px;color:var(--ink);display:flex;align-items:center;gap:6px'},
-          h('span', null, '\uD83D\uDCAC'),
+          h('span', {style:'display:inline-flex;color:var(--biru)', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'}),
           h('span', {text:'Catatan Evaluasi Guru Pembimbing:'})
         ),
         daftarC.map(c => h('div', {
@@ -358,23 +358,23 @@ function tampilSiswa(p) {
         : x.surah + ' ayat ' + x.ayat + (x.juz ? ' (Juz ' + x.juz + ')' : '');
 
       const badgeSumber = x.sumber === 'Madrasah'
-        ? h('span', {class:'sumber-tag madrasah'}, '\uD83C\uDFEB Madrasah')
-        : h('span', {class:'sumber-tag rumah'}, '\uD83C\uDFE0 Rumah');
+        ? h('span', {class:'sumber-tag madrasah'}, 'Madrasah')
+        : h('span', {class:'sumber-tag rumah'}, 'Rumah');
 
       const st = getStatusSetoran(x);
       let badgeStatus = null;
       if (st === 'Pending') {
         badgeStatus = h('span', {
           style:'font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:#FEF3C7;color:#B45309;border:1px solid #FCD34D'
-        }, '\u23F3 Menunggu Verifikasi');
+        }, 'Menunggu Verifikasi');
       } else if (st === 'Revisi') {
         badgeStatus = h('span', {
           style:'font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5'
-        }, '\uD83D\uDD01 Perlu Diulang');
+        }, 'Perlu Diulang');
       } else {
         badgeStatus = h('span', {
           style:'font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC'
-        }, '\u2705 Disahkan');
+        }, 'Disahkan');
       }
 
       const cSantri = ambilCatatanSantri(x);
@@ -385,7 +385,7 @@ function tampilSiswa(p) {
         type: 'button',
         class: 'tombol kecil',
         style: 'margin-top:8px;background:#FEF2F2;color:#B91C1C;border:1px solid #FCA5A5;font-size:.78rem;min-height:32px;padding:0 12px',
-        text: '\uD83D\uDDD1\uFE0F Batal / Hapus Setoran',
+        text: 'Batal / Hapus Setoran',
         onclick: async () => {
           if (!confirm('Batalkan setoran ini?\n\n' + pos + '\nTanggal: ' + x.tanggal + '\n\nSetoran yang sudah diverifikasi guru tidak dapat dihapus.')) return;
           try {
@@ -417,11 +417,11 @@ function tampilSiswa(p) {
             h('span', {text: ' bersama ' + (x.pendamping || '').toLowerCase()})
           ),
           cSantri ? h('div', {class:'kecil', style:'font-style:italic;margin-top:6px;background:#F8FAFC;padding:6px 10px;border-radius:6px;border-left:2px solid var(--biru)'},
-            h('span', {style:'font-weight:600;font-style:normal;color:var(--ink);display:block;margin-bottom:2px'}, '\uD83D\uDCAC Catatan Santri/Wali:'),
+            h('span', {style:'font-weight:600;font-style:normal;color:var(--ink);display:block;margin-bottom:2px'}, 'Catatan Santri/Wali:'),
             h('span', {text: '"' + cSantri + '"'})
           ) : null,
           cGuru ? h('div', {class:'kecil', style:'margin-top:6px;background:' + (st === 'Revisi' ? '#FEF2F2' : '#F0FDF4') + ';padding:6px 10px;border-radius:6px;border-left:2px solid ' + (st === 'Revisi' ? '#DC2626' : '#16A34A')},
-            h('span', {style:'font-weight:700;color:' + (st === 'Revisi' ? '#B91C1C' : '#15803D') + ';display:block;margin-bottom:2px'}, (st === 'Revisi' ? '\u26A0\uFE0F Catatan Guru (Revisi):' : '\uD83D\uDC68\u200D\uD83C\uDFEB Catatan Guru Pembimbing:')),
+            h('span', {style:'font-weight:700;color:' + (st === 'Revisi' ? '#B91C1C' : '#15803D') + ';display:block;margin-bottom:2px'}, (st === 'Revisi' ? 'Catatan Guru (Revisi):' : 'Catatan Guru Pembimbing:')),
             h('span', {style:'color:var(--ink);font-style:italic', text: '"' + cGuru + '"'})
           ) : null,
           tombolHapus

@@ -440,9 +440,9 @@ function tampilGuru(p) {
     const updateCounter = () => {
       _hadirCount = 0; _absenCount = 0;
       listRow.forEach(r => { if (r._isHadir === true) _hadirCount++; else if (r._isHadir === false) _absenCount++; });
-      spanHadir.textContent = '\u2705 Hadir: ' + _hadirCount;
-      spanAbsen.textContent = '\u274c Absen: ' + _absenCount;
-      if (btnSimpanSemua) btnSimpanSemua.textContent = '\uD83D\uDCBE Simpan (' + _hadirCount + ' hadir)';
+      spanHadir.textContent = 'Hadir: ' + _hadirCount;
+      spanAbsen.textContent = 'Absen: ' + _absenCount;
+      if (btnSimpanSemua) btnSimpanSemua.textContent = 'Simpan (' + _hadirCount + ' hadir)';
     };
 
     const mkKelBtns = (onChange) => {
@@ -479,7 +479,7 @@ function tampilGuru(p) {
       const inp = h('input', {type:'text', placeholder:'Catatan (opsional)'});
       const wrap = h('div', {class:'halaqah-cat-wrap'}, inp);
       let open = false;
-      const btn = h('button', {type:'button', class:'halaqah-cat-btn', text:'\uD83D\uDCDD Catatan'});
+      const btn = h('button', {type:'button', class:'halaqah-cat-btn', text:'Catatan'});
       btn.addEventListener('click', () => {
         open = !open;
         wrap.style.maxHeight = open ? '48px' : '0';
@@ -553,10 +553,10 @@ function tampilGuru(p) {
             if (curSurah < 114) {
               curSurah++;
               curAyat = 1;
-              toast('\uD83C\uDF89 Masuk ' + getNamaSurah(curSurah));
+              toast('Masuk ' + getNamaSurah(curSurah));
             } else {
               curAyat = maks;
-              toast('\uD83C\uDFC6 Khatam Al-Qur\u2019an!');
+              toast('Khatam Al-Qur\u2019an!');
             }
           } else if (curAyat < 1) {
             if (curSurah > 1) { curSurah--; curAyat = getMaksSurah(curSurah); }
@@ -622,7 +622,7 @@ function tampilGuru(p) {
       const stepHal = (delta) => {
         curHal = (parseInt(halInput.value, 10) || curHal) + delta;
         if (curHal > 32) {
-          if (curJilid < 6) { curJilid++; curHal = 1; toast("Naik ke Iqro' " + curJilid + " \uD83C\uDF89"); }
+          if (curJilid < 6) { curJilid++; curHal = 1; toast("Naik ke Iqro' " + curJilid); }
           else { curHal = 32; }
         } else if (curHal < 1) {
           if (curJilid > 1) { curJilid--; curHal = 32; }
@@ -668,8 +668,8 @@ function tampilGuru(p) {
     });
 
     listRow.forEach(r => { if (r._isHadir === true) _hadirCount++; });
-    spanHadir.textContent = '\u2705 Hadir: ' + _hadirCount;
-    spanAbsen.textContent = '\u274c Absen: ' + _absenCount;
+    spanHadir.textContent = 'Hadir: ' + _hadirCount;
+    spanAbsen.textContent = 'Absen: ' + _absenCount;
 
     const btnSemuaBatal = h('button', {type:'button', class:'tautan',
       style:'font-size:.75rem;text-decoration:underline;cursor:pointer', text:'Semua / Batal',
@@ -693,14 +693,14 @@ function tampilGuru(p) {
       } catch (e) { toast(e.message); }
       finally { busy(false); }
     }});
-    btnSimpanSemua.textContent = '\uD83D\uDCBE Simpan (' + _hadirCount + ' hadir)';
+    btnSimpanSemua.textContent = 'Simpan (' + _hadirCount + ' hadir)';
 
     const infoLabel = listRow.length + ' siswa binaan';
 
     return h('div', {class:'halaqah-panel'},
       h('div', {class:'panel'},
         h('div', {class:'halaqah-head'},
-          h('h2', {text:'\u26a1 Setoran Halaqah'}),
+          h('h2', {text:'Setoran Halaqah'}),
           h('span', {class:'kecil', text: infoLabel})),
         h('div', {class:'halaqah-toolbar'},
           spanHadir, spanAbsen,
