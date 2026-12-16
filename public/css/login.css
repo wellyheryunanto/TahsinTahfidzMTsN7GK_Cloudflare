@@ -1,0 +1,455 @@
+/* ============================================================
+   LOGIN — Editorial Split Screen (Anti-Slop)
+   ============================================================ */
+:root {
+  --emerald: #047857;
+  --emerald-hover: #065F46;
+  --emerald-50: #ECFDF5;
+  --emerald-100: #D1FAE5;
+  --navy: #0F2547;
+  --navy-deep: #091933;
+  --navy-mid: #1E3A8A;
+  --m-ease: cubic-bezier(.2, .8, .2, 1);
+  --m-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --m-slide: 240ms;
+  --m-panel: 200ms;
+}
+
+/* Wrapper full-screen saat login */
+#v-login {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  background: var(--putih);
+}
+#v-login[hidden] { display: none !important; }
+
+/* Panel Kiri — Branding Editorial */
+.login-panel-kiri {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 48px 44px;
+  background: var(--navy);
+  color: #fff;
+  position: relative;
+  border-right: 1px solid rgba(255,255,255,.08);
+  text-align: left;
+}
+.lk-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lk-logo-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  padding: 5px;
+}
+.lk-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.lk-instansi {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72);
+  line-height: 1.35;
+}
+.lk-hero-copy {
+  max-width: 360px;
+}
+.lk-bismillah {
+  font-family: Amiri, serif;
+  font-size: 1.65rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,.92);
+  margin-bottom: 14px;
+}
+.lk-judul {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.lk-sub {
+  font-size: .95rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+.login-footer-kiri {
+  font-size: .78rem;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .02em;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  width: 100%;
+}
+
+/* Panel Kanan — Form */
+.login-panel-kanan {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  background: #FFFFFF;
+  overflow-y: auto;
+}
+.login-form-wrap {
+  width: 100%;
+  max-width: 384px;
+}
+.login-salam {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.login-sub {
+  color: var(--redup);
+  font-size: .92rem;
+  margin-bottom: 24px;
+  line-height: 1.45;
+}
+
+/* Segmented Tab Control (indikator geser GPU) */
+.seg-ctrl {
+  position: relative;
+  display: flex;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 24px;
+}
+.seg-ctrl::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 9px) / 2);
+  background: var(--putih);
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  transition: transform var(--m-slide) var(--m-ease-io);
+  pointer-events: none;
+  z-index: 0;
+}
+.seg-ctrl[data-idx="1"]::before {
+  transform: translateX(calc(100% + 3px));
+}
+.seg-ctrl button {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: color .15s var(--m-ease), transform 90ms var(--m-ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.seg-ctrl button:hover:not(.aktif) {
+  color: var(--ink);
+}
+.seg-ctrl button:active {
+  transform: scale(.985);
+}
+.seg-ctrl button.aktif {
+  color: var(--biru-tua);
+}
+.seg-ctrl.emerald button.aktif {
+  color: var(--emerald);
+}
+.seg-ctrl button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@keyframes panelSwap {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.login-panel-swap {
+  animation: panelSwap var(--m-panel) var(--m-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-ctrl::before,
+  .seg-ctrl button,
+  .tombol-login,
+  .input-wrap input,
+  .input-eye {
+    transition: none !important;
+  }
+  .login-panel-swap,
+  .fade-in-main,
+  .login-err-card {
+    animation: none !important;
+  }
+}
+
+/* Input dengan Icon SVG */
+.input-grup {
+  position: relative;
+  margin-bottom: 16px;
+}
+.input-grup label {
+  display: block;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-icon-kiri {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748B;
+  pointer-events: none;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.input-icon-kiri svg {
+  width: 18px;
+  height: 18px;
+}
+.input-wrap input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 46px 10px 42px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  background: var(--putih);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color .15s ease;
+}
+.input-wrap input::placeholder {
+  color: #94A3B8;
+}
+.input-wrap input:focus {
+  outline: none;
+  border-color: var(--biru);
+  box-shadow: 0 0 0 2px rgba(29,78,216,.15);
+}
+.input-wrap.emerald input:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 2px rgba(4,120,87,.15);
+}
+.input-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #64748B;
+  transition: color .15s ease, background .15s ease;
+}
+.input-eye:hover {
+  color: var(--ink);
+  background: #F1F5F9;
+}
+.input-eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Tombol Login Utama */
+.tombol-login {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--biru-tua);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  transition: background .15s ease, transform .1s ease;
+}
+.tombol-login:hover { background: var(--navy-deep); }
+.tombol-login:active { transform: translateY(1px); }
+.tombol-login:disabled { opacity: .6; cursor: progress; transform: none; }
+.tombol-login.emerald-btn {
+  background: var(--emerald);
+}
+.tombol-login.emerald-btn:hover { background: var(--emerald-hover); }
+
+/* Error Card Login */
+.login-err-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 16px;
+  color: #991B1B;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  animation: fadeIn .2s ease;
+}
+.login-err-card svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+}
+.login-err-card[hidden] { display: none !important; }
+
+/* Petunjuk bawah form */
+.login-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: .82rem;
+  color: #64748B;
+  line-height: 1.5;
+}
+
+/* Transisi fade */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-main { animation: fadeIn .3s ease; }
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  #v-login {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .login-panel-kiri {
+    display: none;
+  }
+  .login-mobile-header {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    padding-top: max(14px, env(safe-area-inset-top, 0px));
+    background: var(--navy);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .lmh-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+    overflow: hidden;
+  }
+  .lmh-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .lmh-teks {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .lmh-nama {
+    font-size: .95rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .lmh-sub {
+    font-size: .75rem;
+    color: rgba(255,255,255,.72);
+  }
+  .login-panel-kanan {
+    padding: 28px 20px max(32px, env(safe-area-inset-bottom, 0px));
+    flex: 1;
+    justify-content: flex-start;
+  }
+  .login-salam {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .login-sub {
+    font-size: .88rem;
+    margin-bottom: 20px;
+  }
+  .login-form-wrap {
+    max-width: 100%;
+  }
+  .seg-ctrl { margin-bottom: 18px; }
+  .input-grup { margin-bottom: 14px; }
+}
+
+/* Desktop: sembunyikan mobile header */
+@media (min-width: 769px) {
+  .login-mobile-header { display: none; }
+}
+
+/* Print: jangan cetak login */
+@media print { #v-login { display: none !important; } }
+
+/* Bismillah tetap bisa dipakai di tempat lain */
+.bismillah{font-family:Amiri,serif;font-size:2rem;line-height:1.9;color:var(--biru-tua)}

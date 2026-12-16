@@ -8,12 +8,6 @@
  * Environment variables (Settings -> Variables and Secrets):
  *   SUPABASE_URL  : https://xxxx.supabase.co
  *   SUPABASE_KEY  : secret / service_role key      (JANGAN pernah ditaruh di repo)
- *   GAS_URL       : URL Web App Apps Script        (jembatan sementara)
- *
- * Alur permintaan:
- *   - Fungsi yang sudah ada di `src/lib/api.js`  -> dihitung di Worker (cepat).
- *   - Selain itu                                 -> diteruskan ke Apps Script.
- * Setelah semua fungsi dipindahkan, GAS_URL bisa dihapus.
  */
 
 import { PORTED, PORTED_NAMES } from './lib/api.js';
@@ -46,14 +40,13 @@ async function handleApi(request, env) {
   // Health check sederhana: buka /api di browser.
   if (request.method === 'GET') {
     const detected = Object.keys(env || {})
-      .filter(k => k === 'GAS_URL' || k.startsWith('SUPABASE_'))
+      .filter(k => k.startsWith('SUPABASE_'))
       .sort();
 
     return json({
       ok: true,
       data: {
         service: 'tahsin-tahfidz-api',
-        bridge: env.GAS_URL ? 'gas' : 'BELUM DISET',
         supabase: (env.SUPABASE_URL && env.SUPABASE_KEY) ? 'ok' : 'BELUM DISET',
         modulLokal: PORTED_NAMES,
         variabelTerbaca: detected
@@ -89,8 +82,6 @@ async function handleApi(request, env) {
       return json({ ok: true, data });
     }
 
-    if (env.GAS_URL) return await gasForward(env, fn, args);
-
     if (lokal) {
       return json({
         ok: false,
@@ -101,9 +92,8 @@ async function handleApi(request, env) {
 
     return json({
       ok: false,
-      error: 'Fungsi "' + fn + '" belum dipindahkan ke server baru dan GAS_URL kosong. ' +
-        'Isi GAS_URL di Cloudflare -> Worker -> Settings -> Variables and Secrets.'
-    }, 501);
+      error: 'Fungsi "' + fn + '" tidak tersedia di server.'
+    }, 404);
   } catch (e) {
     return json({ ok: false, error: e && e.message ? e.message : String(e) }, 500);
   }
@@ -131,32 +121,6 @@ async function ping(env) {
     rows = text;
   }
   return json({ ok: true, data: { db: 'tersambung', contoh: rows } });
-}
-
-/** Teruskan panggilan ke Web App Apps Script (jembatan sementara). */
-async function gasForward(env, fn, args) {
-  const res = await fetch(env.GAS_URL, {
-    method: 'POST',
-    // text/plain sengaja: Apps Script tidak menerima preflight CORS.
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ fn: fn, args: args }),
-    redirect: 'follow'
-  });
-
-  const text = await res.text();
-
-  let parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return json({
-      ok: false,
-      error: 'Balasan GAS tidak valid (HTTP ' + res.status + '). ' +
-        'Pastikan Web App di-deploy ulang dan aksesnya "Anyone". Cuplikan: ' + text.slice(0, 160)
-    }, 502);
-  }
-
-  return json(parsed);
 }
 
 function sbHeaders(env) {

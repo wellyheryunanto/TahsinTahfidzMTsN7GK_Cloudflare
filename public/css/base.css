@@ -1,0 +1,86 @@
+:root{
+  color-scheme:light;
+  --putih:#FFFFFF; --biru-50:#F3F7FE; --biru-100:#E3ECFB; --garis:#DAE4F3; --garis-kuat:#7B8FB8;
+  --ink:#0F2547; --redup:#50617F;
+  --biru:#1D4ED8; --biru-tua:#1E3A8A;
+  --oranye:#EA580C; --oranye-tua:#C2410C; --oranye-teks:#9A3412; --oranye-50:#FFF3E8; --oranye-100:#FFE2C7;
+  --hijau:#15803D; --hijau-50:#F0FDF4; --hijau-100:#DCFCE7;
+  --emas:#B45309; --emas-bg:#FEF3C7;
+  --ungu:#6D28D9; --ungu-bg:#EDE9FE;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--putih);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.55}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.75rem;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.15rem;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+
+/* Header & Navigasi */
+.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--garis);background:var(--putih)}
+.merek{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.2}
+.logo{position:relative;flex:none;width:28px;height:28px;border-radius:8px;background:var(--biru)}
+.logo::after{content:"";position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--putih);box-shadow:0 0 0 2px var(--oranye)}
+.user-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--biru-50);border:1px solid var(--garis);font-size:.85rem;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 72px}
+.halaman{max-width:580px;margin:0 auto}
+.blok{margin-top:32px}
+.blok+.blok:not(.panel){padding-top:28px;border-top:1px solid var(--garis)}
+.panel{background:var(--biru-50);border-radius:20px;padding:20px}
+.kecil{color:var(--redup);font-size:.875rem}
+.petunjuk{color:var(--redup);font-size:.875rem;margin-top:8px}
+
+/* Tombol dan Input */
+.tombol{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--biru);color:var(--putih);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tombol:hover{background:var(--biru-tua)}
+.tombol:disabled{opacity:.6;cursor:progress}
+.tombol.blok-penuh{width:100%}
+.tombol.garis{background:var(--putih);color:var(--biru);box-shadow:inset 0 0 0 1.5px var(--biru)}
+.tombol.garis:hover{background:var(--biru-50)}
+.tombol.kecil{min-height:38px;padding:0 14px;font-size:.875rem}
+.tombol.wa{background:#25D366;color:#FFF}
+.tombol.wa:hover{background:#1EBE5D}
+.tombol.wa-sm{min-height:34px;padding:0 12px;font-size:.8rem;background:#25D366;color:#FFF;border-radius:8px}
+.tombol.hijau{background:var(--hijau);color:#FFF}
+.tombol.hijau:hover{background:#166534}
+.tautan{background:none;border:0;padding:8px 4px;color:var(--biru);font-family:inherit;font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bidang{margin-top:20px}
+.judul{display:block;font-weight:700;margin-bottom:8px;font-size:.92rem}
+input[type=text],input[type=password],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:8px 14px;border:1.5px solid var(--garis-kuat);border-radius:12px;background:var(--putih);color:var(--ink);font-family:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{border-color:var(--biru)}
+textarea{min-height:84px;resize:vertical}
+.pilihan{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 16px;border:1.5px solid var(--garis-kuat);border-radius:12px;background:var(--putih);font-weight:600;font-size:.95rem}
+.chip input:checked+span{background:var(--biru);border-color:var(--biru);color:var(--putih)}
+.chip.bulat span{width:44px;padding:0;border-radius:50%}
+.pilihan.dua .chip{flex:1}
+.pilihan.dua .chip span{width:100%}
+.chip-tajwid{display:inline-flex;align-items:center;padding:4px 10px;border-radius:8px;background:var(--biru-100);color:var(--biru-tua);font-size:.8rem;font-weight:700;cursor:pointer;border:1px solid var(--garis)}
+.chip-tajwid:hover{background:var(--biru);color:#FFF}
+.stepper{display:flex;gap:8px}
+.stepper input{flex:1;min-width:0;min-height:48px;text-align:center;font-size:1.4rem;font-weight:700}
+.stepper button{width:52px;min-height:48px;border:1.5px solid var(--garis-kuat);border-radius:12px;background:var(--putih);color:var(--biru);font-size:1.5rem;cursor:pointer}
+.juz-info{margin-top:10px;min-height:1.5rem;color:var(--redup);font-size:.9rem}
+.juz-info b{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--oranye-100);color:var(--oranye-teks);font-weight:700}
+.aksi{margin-top:22px}
+.err{color:var(--oranye-tua);font-weight:600;margin-top:12px;min-height:1.3em;font-size:.9rem}
+
+/* Lencana Capaian */
+.lencana{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.01em}
+.lencana.iqro{background:var(--emas-bg);color:var(--emas);border:1px solid #FCD34D}
+.lencana.quran{background:var(--ungu-bg);color:var(--ungu);border:1px solid #C4B5FD}
+
+/* Tag Pembeda Sumber Setoran */
+.sumber-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:700}
+.sumber-tag.rumah{background:var(--biru-100);color:var(--biru-tua)}
+.sumber-tag.madrasah{background:var(--hijau-100);color:var(--hijau)}
+
+/* Pill Filter */
+.pill-group{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.pill-btn{border:1px solid var(--garis);background:var(--putih);padding:6px 14px;border-radius:999px;font-size:.825rem;font-weight:700;color:var(--redup);cursor:pointer}
+.pill-btn:hover{background:var(--biru-50)}
+.pill-btn.aktif{background:var(--biru);color:#FFF;border-color:var(--biru)}
+
