@@ -564,24 +564,25 @@ function tampilGuruTahfidz(p) {
   else setTopbarJudul('Dashboard Guru Pembimbing — Tahfidz');
   document.body.classList.add('app-aktif');
 
+  const GURU_ARROW_TF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
   const heroCardGuru = h('div', {class:'guru-hero-card'},
-    h('div', {style:'position:relative;z-index:2'},
-      h('div', {style:'font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:4px'}, 'Panel Guru Pembimbing Halaqah • Mode Tahfidz'),
+    h('div', null,
+      h('div', {style:'font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:4px'}, 'Panel Guru Pembimbing Halaqah • Mode Tahfidz'),
       h('h1', {class:'guru-hero-nama', text: 'Bimbingan Tahfidz — ' + (g.Nama || 'Guru')}),
       h('div', {class:'guru-hero-tags'},
-        h('span', {class:'guru-hero-tag'}, '🆔 ID: ' + (g.ID_Guru || '-')),
-        h('span', {class:'guru-hero-tag'}, '👥 Binaan: ' + totalBinaan + ' Siswa'),
-        h('span', {class:'guru-hero-tag'}, '🎯 Lulus Al-Balad: ' + jumlahLulusBalad + '/' + totalBinaan),
-        jumlahJuz1 > 0 ? h('span', {class:'guru-hero-tag'}, '🔓 Juz 1 Terbuka: ' + jumlahJuz1) : null,
-        totalPendingTahfidz > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(251,191,36,0.35);border-color:rgba(251,191,36,0.6)'}, '📥 Pending: ' + totalPendingTahfidz) : null,
-        jumlahKelas9Belum > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(220,38,38,0.35);border-color:rgba(248,113,113,0.6)'}, '🚨 Kelas 9 Belum Al-Balad: ' + jumlahKelas9Belum) : null
+        h('span', {class:'guru-hero-tag'}, 'ID: ' + (g.ID_Guru || '-')),
+        h('span', {class:'guru-hero-tag'}, 'Binaan: ' + totalBinaan + ' Siswa'),
+        h('span', {class:'guru-hero-tag'}, 'Lulus Al-Balad: ' + jumlahLulusBalad + '/' + totalBinaan),
+        jumlahJuz1 > 0 ? h('span', {class:'guru-hero-tag'}, 'Juz 1 Terbuka: ' + jumlahJuz1) : null,
+        totalPendingTahfidz > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(217,119,6,0.35);border-color:rgba(251,191,36,0.55)'}, 'Pending: ' + totalPendingTahfidz) : null,
+        jumlahKelas9Belum > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(220,38,38,0.4);border-color:rgba(248,113,113,0.65)'}, 'Kelas 9 Belum Al-Balad: ' + jumlahKelas9Belum) : null
       ),
       h('div', {style:'display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.82rem;opacity:.9'},
         h('span', {text: 'Terakhir sinkron: ' + (state.waktuSync || 'Baru saja')}),
         h('button', {
           class:'tautan', type:'button',
           style:'color:#FFFFFF;text-decoration:underline;font-weight:700;font-size:.82rem;cursor:pointer;padding:0',
-          text:'🔄 Segarkan Data',
+          text:'Segarkan Data',
           onclick: segarkanManual
         })
       )
@@ -590,30 +591,30 @@ function tampilGuruTahfidz(p) {
 
   const shortcutGridGuru = h('div', {class:'siswa-shortcut-grid'},
     h('div', {class:'siswa-shortcut-card aksen-hijau', onclick: () => { state.guruTabAktif = 'halaqah'; tampilGuru(p); }},
-      h('div', {class:'siswa-shortcut-ikon'}, '⚡'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.halaqah}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Setoran Cepat Halaqah Tahfidz'}),
         h('p', {text:'Input simakan hafalan Juz 30/Juz 1 serentak untuk seluruh murid binaan.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: GURU_ARROW_TF})
     ),
     h('div', {class:'siswa-shortcut-card aksen-biru', onclick: () => { state.guruTabAktif = 'verifikasi'; tampilGuru(p); }},
-      h('div', {class:'siswa-shortcut-ikon'}, '📥'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.verifikasi}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Verifikasi Tahfidz Daring' + (totalPendingTahfidz ? ' (' + totalPendingTahfidz + ')' : '')}),
         h('p', {text:'Simak & sahkan setoran hafalan/muroja\'ah yang dikirim santri dari rumah.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: GURU_ARROW_TF})
     )
   );
 
   const fT = state.filterGuruTahfidz || '';
   const pillGroup = h('div', {class:'pill-group'},
     h('button', {class:'pill-btn' + (fT === '' ? ' aktif' : ''), type:'button', text:'Semua (' + totalBinaan + ')', onclick:() => { state.filterGuruTahfidz = ''; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (fT === 'percepatan' ? ' aktif' : ''), type:'button', text:'⏳ Perlu Percepatan (' + jumlahPerluPercepatan + ')', onclick:() => { state.filterGuruTahfidz = 'percepatan'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (fT === 'kelas9' ? ' aktif' : ''), type:'button', text:'🚨 Kelas 9 Belum Lulus (' + jumlahKelas9Belum + ')', onclick:() => { state.filterGuruTahfidz = 'kelas9'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (fT === 'lulus' ? ' aktif' : ''), type:'button', text:'🎯 Lulus Al-Balad (' + jumlahLulusBalad + ')', onclick:() => { state.filterGuruTahfidz = 'lulus'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (fT === 'juz1' ? ' aktif' : ''), type:'button', text:'🔓 Juz 1 Terbuka (' + jumlahJuz1 + ')', onclick:() => { state.filterGuruTahfidz = 'juz1'; tampilGuru(p); }})
+    h('button', {class:'pill-btn' + (fT === 'percepatan' ? ' aktif' : ''), type:'button', text:'Perlu Percepatan (' + jumlahPerluPercepatan + ')', onclick:() => { state.filterGuruTahfidz = 'percepatan'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (fT === 'kelas9' ? ' aktif' : ''), type:'button', text:'Kelas 9 Belum Lulus (' + jumlahKelas9Belum + ')', onclick:() => { state.filterGuruTahfidz = 'kelas9'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (fT === 'lulus' ? ' aktif' : ''), type:'button', text:'Lulus Al-Balad (' + jumlahLulusBalad + ')', onclick:() => { state.filterGuruTahfidz = 'lulus'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (fT === 'juz1' ? ' aktif' : ''), type:'button', text:'Juz 1 Terbuka (' + jumlahJuz1 + ')', onclick:() => { state.filterGuruTahfidz = 'juz1'; tampilGuru(p); }})
   );
 
   const daftarTersaring = p.daftar.filter(s => {
@@ -632,7 +633,7 @@ function tampilGuruTahfidz(p) {
     const rt = s.tahfidz || { lulusWajib: 0, targetWajib: 25, persenWajib: 0, lulusJuz30: 0, totalJuz30: 37, juz1Terbuka: false, jumlahPending: 0, saranSurah: { nama: 'An-Nas' }, terakhir: null };
     const warnaBorder = s.lulusTahfidz ? 'var(--hijau)' : rt.lulusWajib > 0 ? 'var(--biru)' : 'var(--garis-kuat)';
     const badgeCls = s.lulusTahfidz ? 'badge-status badge-aktif' : 'badge-status badge-kurang';
-    const badgeTxt = s.lulusTahfidz ? '🎯 Lulus Al-Balad' : '⏳ ' + rt.lulusWajib + '/25 Surah';
+    const badgeTxt = s.lulusTahfidz ? 'Lulus Al-Balad' : rt.lulusWajib + '/25 Surah';
     const kurang = Math.max(0, 25 - rt.lulusWajib);
     const waTeks = 'Assalamu\'alaikum Bpk/Ibu wali dari ananda *' + s.nama + '*. Progres Tahfidz saat ini *' + rt.lulusWajib + '/25 surah* (kurang ' + kurang + ' surah menuju batas minimal kelulusan Al-Balad). Mohon dukungan muroja\'ah di rumah nggih.';
 
@@ -650,8 +651,8 @@ function tampilGuruTahfidz(p) {
           h('span', {style:'font-weight:700;color:var(--biru)'}, rt.persenWajib + '% Wajib')
         ),
         h('div', {class:'mini-bar', style:'width:100%'}, h('i', {style:'width:' + Math.min(100, rt.persenWajib) + '%'})),
-        rt.juz1Terbuka ? h('div', {style:'margin-top:6px'}, h('span', {class:'lencana iqro', style:'font-size:.72rem'}, '🔓 Khatam Juz 30 • Juz 1 Terbuka')) : null,
-        rt.jumlahPending > 0 ? h('div', {style:'margin-top:6px'}, h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E;font-size:.74rem'}, '📥 ' + rt.jumlahPending + ' menunggu verifikasi')) : null
+        rt.juz1Terbuka ? h('div', {style:'margin-top:6px'}, h('span', {class:'lencana quran', style:'font-size:.72rem'}, 'Khatam Juz 30 • Juz 1 Terbuka')) : null,
+        rt.jumlahPending > 0 ? h('div', {style:'margin-top:6px'}, h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E;font-size:.74rem'}, rt.jumlahPending + ' menunggu verifikasi')) : null
       ),
       h('div', {class:'kecil', style:'color:var(--redup);margin-bottom:10px'},
         rt.terakhir
@@ -659,8 +660,8 @@ function tampilGuruTahfidz(p) {
           : 'Saran mulai: QS ' + (rt.saranSurah ? rt.saranSurah.nama : 'An-Nas')
       ),
       h('div', {style:'display:flex;gap:8px'},
-        h('button', {class:'tombol kecil', type:'button', style:'flex:1', text:'📝 Detail & Simak', onclick: () => bukaModalSiswaTahfidz(s.nis)}),
-        s.noWali ? h('a', {class:'tombol kecil garis', target:'_blank', href:'https://wa.me/' + normWa(s.noWali) + '?text=' + encodeURIComponent(waTeks), text:'💬 WA'}) : null
+        h('button', {class:'tombol kecil', type:'button', style:'flex:1', text:'Detail & Simak', onclick: () => bukaModalSiswaTahfidz(s.nis)}),
+        s.noWali ? h('a', {class:'tombol kecil garis', target:'_blank', href:'https://wa.me/' + normWa(s.noWali) + '?text=' + encodeURIComponent(waTeks), text:'WA Wali'}) : null
       )
     );
   });

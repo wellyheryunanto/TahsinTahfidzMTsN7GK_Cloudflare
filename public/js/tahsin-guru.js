@@ -68,22 +68,21 @@ function tampilGuru(p) {
   }
   document.body.classList.add('app-aktif');
 
-  const syncInfo = h('div', {style:'display:flex;align-items:center;gap:10px'},
-    h('span', {class:'kecil', style:'color:var(--redup)', text:'Terakhir sinkron: ' + (state.waktuSync || 'Baru saja')}),
-    h('button', {class:'tautan', type:'button', style:'font-size:.82rem;font-weight:600;padding:0', text:'🔄 Segarkan', onclick:segarkanManual}));
+  const GURU_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  const GURU_ALERT_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
 
-  // Hero Card Guru (Senada dengan Siswa & Admin)
+  // Hero Card Guru (Editorial, tanpa emoji)
   const heroCardGuru = h('div', {class:'guru-hero-card'},
-    h('div', {style:'position:relative;z-index:2'},
-      h('div', {style:'font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:4px'}, 'Panel Guru Pembimbing Halaqah'),
+    h('div', null,
+      h('div', {style:'font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:4px'}, 'Panel Guru Pembimbing Halaqah'),
       h('h1', {class:'guru-hero-nama', text: 'Bimbingan Tahsin — ' + g.Nama}),
       h('div', {class:'guru-hero-tags'},
-        h('span', {class:'guru-hero-tag'}, '🆔 ID: ' + (g.ID_Guru || '-')),
-        h('span', {class:'guru-hero-tag'}, '👥 Binaan: ' + totalBinaan + ' Siswa'),
-        h('span', {class:'guru-hero-tag'}, '🟢 Rutin: ' + jumlahRutin + ' Siswa'),
-        jumlahPerhatian > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(217,119,6,0.3);border-color:rgba(251,191,36,0.5)'}, '⚠️ Perhatian: ' + jumlahPerhatian) : null,
-        totalPendingGuru > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(251,191,36,0.35);border-color:rgba(251,191,36,0.6)'}, '📥 Pending: ' + totalPendingGuru) : null,
-        jumlahKelas9Iqro > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(220,38,38,0.35);border-color:rgba(248,113,113,0.6)'}, '🚨 Kelas 9 Iqro\': ' + jumlahKelas9Iqro) : null
+        h('span', {class:'guru-hero-tag'}, 'ID: ' + (g.ID_Guru || '-')),
+        h('span', {class:'guru-hero-tag'}, 'Binaan: ' + totalBinaan + ' Siswa'),
+        h('span', {class:'guru-hero-tag'}, 'Rutin: ' + jumlahRutin + ' Siswa'),
+        jumlahPerhatian > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(217,119,6,0.35);border-color:rgba(251,191,36,0.55)'}, 'Perhatian: ' + jumlahPerhatian) : null,
+        totalPendingGuru > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(217,119,6,0.35);border-color:rgba(251,191,36,0.55)'}, 'Pending: ' + totalPendingGuru) : null,
+        jumlahKelas9Iqro > 0 ? h('span', {class:'guru-hero-tag', style:'background:rgba(220,38,38,0.4);border-color:rgba(248,113,113,0.65)'}, 'Kelas 9 Iqro\': ' + jumlahKelas9Iqro) : null
       ),
       h('div', {style:'display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.82rem;opacity:.9'},
         h('span', {text: 'Terakhir sinkron: ' + (state.waktuSync || 'Baru saja')}),
@@ -91,7 +90,7 @@ function tampilGuru(p) {
           class:'tautan',
           type:'button',
           style:'color:#FFFFFF;text-decoration:underline;font-weight:700;font-size:.82rem;cursor:pointer;padding:0',
-          text:'🔄 Segarkan Data',
+          text:'Segarkan Data',
           onclick: segarkanManual
         })
       )
@@ -104,35 +103,35 @@ function tampilGuru(p) {
       class:'siswa-shortcut-card aksen-hijau',
       onclick: () => { state.guruTabAktif = 'halaqah'; tampilGuru(p); }
     },
-      h('div', {class:'siswa-shortcut-ikon'}, '⚡'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.halaqah}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Setoran Cepat Halaqah'}),
-        h('p', {text:'Buka lembar input setoran serentak untuk seluruh murid binaan.'})
+        h('p', {text:'Input setoran serentak untuk seluruh murid binaan.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: GURU_ARROW})
     ),
     h('div', {
       class:'siswa-shortcut-card aksen-biru',
       onclick: () => { state.guruTabAktif = 'binaan'; tampilGuru(p); }
     },
-      h('div', {class:'siswa-shortcut-ikon'}, '👥'),
+      h('div', {class:'siswa-shortcut-ikon', html: SB_ICONS.kelola}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text:'Daftar Siswa Binaan'}),
-        h('p', {text:'Lihat tabel lengkap, cari siswa, dan kirim pesan WA wali.'})
+        h('p', {text:'Tabel lengkap, pencarian siswa, dan pesan WA wali.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: GURU_ARROW})
     ),
     h('div', {
       class:'siswa-shortcut-card',
       style: totalPendingGuru > 0 ? 'border-color:#F59E0B;background:#FFFBEB' : '',
       onclick: () => { state.guruTabAktif = 'verifikasi'; tampilGuru(p); }
     },
-      h('div', {class:'siswa-shortcut-ikon'}, '📥'),
+      h('div', {class:'siswa-shortcut-ikon', style: totalPendingGuru > 0 ? 'background:#FEF3C7;color:#B45309' : '', html: SB_ICONS.verifikasi}),
       h('div', {class:'siswa-shortcut-body'},
         h('h4', {text: totalPendingGuru > 0 ? ('Verifikasi Daring (' + totalPendingGuru + ')') : 'Verifikasi Daring'}),
-        h('p', {text: totalPendingGuru > 0 ? 'Ada setoran rumah menunggu disahkan.' : 'Antrean verifikasi setoran mandiri santri.'})
+        h('p', {text: totalPendingGuru > 0 ? 'Setoran rumah menunggu disahkan.' : 'Antrean verifikasi setoran mandiri santri.'})
       ),
-      h('span', {class:'siswa-shortcut-arrow'}, '➔')
+      h('span', {class:'siswa-shortcut-arrow', html: GURU_ARROW})
     )
   );
 
@@ -187,8 +186,8 @@ function tampilGuru(p) {
           h('td', null,
             h('div', {style:'font-weight:700;color:var(--ink);font-size:.9rem'}, s.level.label),
             (s.khatamIqro || s.khatamQuran) ? h('div', {style:'margin-top:3px;display:flex;gap:4px'},
-              s.khatamIqro ? h('span', {class:'lencana iqro', style:'font-size:.7rem;padding:1px 6px'}, '🏅 Khatam Iqro') : null,
-              s.khatamQuran ? h('span', {class:'lencana quran', style:'font-size:.7rem;padding:1px 6px'}, '👑 Khatam Qur\'an') : null
+              s.khatamIqro ? h('span', {class:'lencana iqro', style:'font-size:.7rem;padding:1px 6px'}, 'Khatam Iqro') : null,
+              s.khatamQuran ? h('span', {class:'lencana quran', style:'font-size:.7rem;padding:1px 6px'}, 'Khatam Qur\'an') : null
             ) : null,
             (s.level.tahap === 'iqro' && s.level.pct) ? h('div', {class:'mini-bar', style:'width:90px;margin-top:4px'}, h('i', {style:'width:' + s.level.pct + '%'})) : null
           ),
@@ -207,13 +206,13 @@ function tampilGuru(p) {
               h('button', {
                 class:'tombol kecil garis',
                 type:'button',
-                text:'📝 Setoran',
+                text:'Setoran',
                 onclick:() => bukaModalSiswa(s.nis)
               }),
               h('button', {
                 class:'tombol wa-sm',
                 type:'button',
-                text:'💬 WA',
+                text:'WA',
                 onclick:() => kirimWA(s.noWali, s.nama, s.status, s.level.label)
               })
             )
@@ -226,7 +225,7 @@ function tampilGuru(p) {
     const inputCari = h('input', {
       class:'binaan-search-input',
       type:'text',
-      placeholder:'🔍 Cari siswa (nama, kelas, NIS)...',
+      placeholder:'Cari siswa (nama, kelas, NIS)...',
       value: state.cariBinaan || '',
       oninput: (e) => {
         state.cariBinaan = e.target.value;
@@ -262,7 +261,7 @@ function tampilGuru(p) {
           state.guruTabAktif = 'dashboard';
           tampilGuru(p);
         }
-      }, '📊 Kembali ke Dashboard')
+      }, 'Kembali ke Dashboard')
     );
 
     return h('div', {class:'guru-fade'},
@@ -293,7 +292,7 @@ function tampilGuru(p) {
       style: '--kartu-aksen: var(--biru); --kartu-bg: var(--biru-50);',
       onclick: () => { state.filterGuru = ''; tampilGuru(p); }
     },
-      h('div', {class:'kartu-stat-label'}, '👥 Total Binaan'),
+      h('div', {class:'kartu-stat-label'}, 'Total Binaan'),
       h('div', {class:'kartu-stat-nilai'}, String(totalBinaan)),
       h('div', {class:'kartu-stat-sub'}, 'Semua santri bimbingan')
     ),
@@ -302,7 +301,7 @@ function tampilGuru(p) {
       style: '--kartu-aksen: var(--hijau); --kartu-bg: var(--hijau-50);',
       onclick: () => { state.filterGuru = 'aktif'; tampilGuru(p); }
     },
-      h('div', {class:'kartu-stat-label'}, '🟢 Rutin Setor'),
+      h('div', {class:'kartu-stat-label'}, 'Rutin Setor'),
       h('div', {class:'kartu-stat-nilai'}, String(jumlahRutin)),
       h('div', {class:'kartu-stat-sub'}, 'Aktif 7 hari terakhir')
     ),
@@ -311,16 +310,16 @@ function tampilGuru(p) {
       style: '--kartu-aksen: var(--oranye-tua); --kartu-bg: var(--oranye-50);',
       onclick: () => { state.filterGuru = 'perhatian'; tampilGuru(p); }
     },
-      h('div', {class:'kartu-stat-label'}, '⚠️ Perhatian'),
+      h('div', {class:'kartu-stat-label'}, 'Perhatian'),
       h('div', {class:'kartu-stat-nilai'}, String(jumlahPerhatian)),
       h('div', {class:'kartu-stat-sub'}, 'Kelas 9 / jarang setor')
     ),
     h('div', {
       class: 'kartu-stat' + (state.filterGuru === 'quran' ? ' aktif' : ''),
-      style: '--kartu-aksen: var(--ungu); --kartu-bg: #FAF5FF;',
+      style: '--kartu-aksen: var(--ungu); --kartu-bg: #F0FDFA;',
       onclick: () => { state.filterGuru = 'quran'; tampilGuru(p); }
     },
-      h('div', {class:'kartu-stat-label'}, '📖 Al-Qur\'an'),
+      h('div', {class:'kartu-stat-label'}, 'Al-Qur\'an'),
       h('div', {class:'kartu-stat-nilai'}, String(jumlahQuran)),
       h('div', {class:'kartu-stat-sub'}, 'Lulus Iqro: ' + jumlahIqro + ' siswa')
     )
@@ -328,11 +327,11 @@ function tampilGuru(p) {
 
   const pillGroup = h('div', {class:'pill-group'},
     h('button', {class:'pill-btn' + (state.filterGuru === '' ? ' aktif' : ''), type:'button', text:'Semua (' + totalBinaan + ')', onclick:() => { state.filterGuru = ''; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (state.filterGuru === 'kelas9_iqro' ? ' aktif' : ''), type:'button', text:'🚨 Kelas 9 Iqro\' (' + jumlahKelas9Iqro + ')', onclick:() => { state.filterGuru = 'kelas9_iqro'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (state.filterGuru === 'aktif' ? ' aktif' : ''), type:'button', text:'🟢 Rutin (' + jumlahRutin + ')', onclick:() => { state.filterGuru = 'aktif'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (state.filterGuru === 'perhatian' ? ' aktif' : ''), type:'button', text:'⚠️ Perhatian (' + jumlahPerhatian + ')', onclick:() => { state.filterGuru = 'perhatian'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (state.filterGuru === 'iqro' ? ' aktif' : ''), type:'button', text:'🏅 Lulus Iqro 6 (' + jumlahIqro + ')', onclick:() => { state.filterGuru = 'iqro'; tampilGuru(p); }}),
-    h('button', {class:'pill-btn' + (state.filterGuru === 'quran' ? ' aktif' : ''), type:'button', text:'📖 Al-Qur\'an (' + jumlahQuran + ')', onclick:() => { state.filterGuru = 'quran'; tampilGuru(p); }})
+    h('button', {class:'pill-btn' + (state.filterGuru === 'kelas9_iqro' ? ' aktif' : ''), type:'button', text:'Kelas 9 Iqro\' (' + jumlahKelas9Iqro + ')', onclick:() => { state.filterGuru = 'kelas9_iqro'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (state.filterGuru === 'aktif' ? ' aktif' : ''), type:'button', text:'Rutin (' + jumlahRutin + ')', onclick:() => { state.filterGuru = 'aktif'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (state.filterGuru === 'perhatian' ? ' aktif' : ''), type:'button', text:'Perhatian (' + jumlahPerhatian + ')', onclick:() => { state.filterGuru = 'perhatian'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (state.filterGuru === 'iqro' ? ' aktif' : ''), type:'button', text:'Lulus Iqro 6 (' + jumlahIqro + ')', onclick:() => { state.filterGuru = 'iqro'; tampilGuru(p); }}),
+    h('button', {class:'pill-btn' + (state.filterGuru === 'quran' ? ' aktif' : ''), type:'button', text:'Al-Qur\'an (' + jumlahQuran + ')', onclick:() => { state.filterGuru = 'quran'; tampilGuru(p); }})
   );
 
   const daftarTersaring = p.daftar.filter(s => {
@@ -349,7 +348,7 @@ function tampilGuru(p) {
 
   const bannerFilterPerhatian = (state.filterGuru === 'perhatian' && daftarTersaring.length > 0)
     ? h('div', {class:'alert-perhatian', style:'margin-bottom:16px;padding:12px 16px;border-radius:12px'},
-        h('span', {style:'font-size:1.3rem;line-height:1'}, '⚠️'),
+        h('span', {style:'display:inline-flex;color:#B45309;flex:none', html: GURU_ALERT_ICON}),
         h('div', null,
           h('strong', {style:'color:#92400E;font-size:.95rem'}, daftarTersaring.length + ' siswa binaan Anda memerlukan perhatian khusus.'),
           h('p', {class:'kecil', style:'color:#B45309;margin:2px 0 0'}, 'Segera koordinasikan akselerasi bersama wali siswa melalui WhatsApp.')))
@@ -384,8 +383,8 @@ function tampilGuru(p) {
 
       h('div', {class:'kartu-siswa-level-box'},
         (s.khatamIqro || s.khatamQuran) ? h('div', {style:'margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px'},
-          s.khatamIqro ? h('span', {class:'lencana iqro'}, '🏅 Khatam Iqro\'') : null,
-          s.khatamQuran ? h('span', {class:'lencana quran'}, '👑 Khatam Al-Qur\'an') : null
+          s.khatamIqro ? h('span', {class:'lencana iqro'}, 'Khatam Iqro\'') : null,
+          s.khatamQuran ? h('span', {class:'lencana quran'}, 'Khatam Al-Qur\'an') : null
         ) : null,
         h('div', {class:'kartu-siswa-level-label'},
           h('span', {text: s.level.label}),
@@ -405,7 +404,7 @@ function tampilGuru(p) {
       ),
 
       s.perhatian ? h('div', {class:'alert-perhatian'},
-        h('span', {style:'font-size:1.1rem;line-height:1'}, '⚠️'),
+        h('span', {style:'display:inline-flex;color:#B45309;flex:none', html: GURU_ALERT_ICON}),
         h('span', {text:s.alasan})
       ) : null,
 
@@ -414,13 +413,13 @@ function tampilGuru(p) {
           class:'tombol kecil garis',
           style:'flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px',
           type:'button',
-          text:'📝 Beri Setoran',
+          text:'Beri Setoran',
           onclick:() => bukaModalSiswa(s.nis)
         }),
         h('button', {
           class:'tombol wa-sm',
           type:'button',
-          text:'💬 WA Wali',
+          text:'WA Wali',
           title:'Kirim pesan WhatsApp ke Wali Santri',
           onclick:() => kirimWA(s.noWali, s.nama, s.status, s.level.label)
         })
@@ -782,11 +781,11 @@ function tampilGuru(p) {
             taGuru, chipBar
           ),
           h('div', {style:'display:flex;flex-wrap:wrap;gap:8px;margin-top:12px'},
-            h('button', {class:'tombol kecil hijau', type:'button', text:'✅ Sahkan Terpilih', onclick: () => aksiSatu('sahkan')}),
-            h('button', {class:'tombol kecil', type:'button', style:'background:#FEF2F2;color:#B91C1C', text:'🔁 Minta Ulangi', onclick: () => aksiSatu('ulang')}),
+            h('button', {class:'tombol kecil hijau', type:'button', text:'Sahkan Terpilih', onclick: () => aksiSatu('sahkan')}),
+            h('button', {class:'tombol kecil', type:'button', style:'background:#FEF2F2;color:#B91C1C', text:'Minta Ulangi', onclick: () => aksiSatu('ulang')}),
             items.length > 1 ? h('button', {
               class:'tombol kecil garis', type:'button',
-              text:'🚀 Sahkan Semua (' + items.length + ')',
+              text:'Sahkan Semua (' + items.length + ')',
               onclick: async () => {
                 const semua = items.map(it => ({ waktu: it.waktu, aksi: 'sahkan', catatanGuru: taGuru.value }));
                 try {
@@ -806,7 +805,7 @@ function tampilGuru(p) {
 
       const batchBar = total > 0 ? h('div', {style:'display:flex;flex-wrap:wrap;gap:8px;margin:12px 0'},
         h('button', {
-          class:'tombol kecil hijau', type:'button', text:'⚡ Sahkan Semua Antrean (' + total + ')',
+          class:'tombol kecil hijau', type:'button', text:'Sahkan Semua Antrean (' + total + ')',
           onclick: async () => {
             if (!confirm('Sahkan seluruh ' + total + ' setoran pending?')) return;
             const semua = (ant.antrean || []).map(it => ({ waktu: it.waktu, aksi: 'sahkan', catatanGuru: '' }));
