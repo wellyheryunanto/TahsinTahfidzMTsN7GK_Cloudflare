@@ -694,7 +694,7 @@ function renderMonitoringAdmin(el, p) {
     panelPerhatian = h('div', {class:'panel', style:'margin-top:16px;border-left:4px solid var(--oranye-tua);background:var(--oranye-50)'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px'},
         h('div', {style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap'},
-          h('h2', {style:'color:var(--oranye-teks);margin:0', text:'⚠️ Perhatian Khusus Kepala Madrasah'}),
+          h('h2', {style:'color:var(--oranye-teks);margin:0', text:'Perhatian Khusus Kepala Madrasah'}),
           h('span', {class:'tag', style:'font-weight:700;background:var(--oranye-tua);color:#FFF;border-radius:12px;padding:3px 10px;font-size:.8rem'},
             siswaPerhatianSemua.length + ' Siswa' + (klsFilter ? ' • Kelas ' + klsFilter : ''))),
         btnTutupPerhatian),
@@ -810,21 +810,21 @@ function renderMonitoringAdmin(el, p) {
     },
     {
       id: 'iqro',
-      label: "🏅 Lulus Iqro' 6 (Target Pokok)",
+      label: "Lulus Iqro' 6 (Target Pokok)",
       sub: pctIqro + '% Capaian Target Madrasah',
       nilai: khatamIqro, satuan: ' Siswa',
       warna: 'var(--emas)', warnaBg: '#FFFBEB',
       siswaFn: () => siswaGrafik.filter(s => s.khatamIqro),
-      judul: "🏅 Siswa Lulus Iqro' 6"
+      judul: "Siswa Lulus Iqro' 6"
     },
     {
       id: 'quran',
-      label: "👑 Membaca Al-Qur'an",
+      label: "Membaca Al-Qur'an",
       sub: khatamQuran + ' Siswa Sudah Khatam 30 Juz',
       nilai: quranMembaca, satuan: ' Siswa',
-      warna: 'var(--ungu)', warnaBg: '#F5F3FF',
+      warna: 'var(--ungu)', warnaBg: '#F0FDFA',
       siswaFn: () => siswaGrafik.filter(s => s.level.tahap === 'quran'),
-      judul: "👑 Siswa Membaca Al-Qur'an"
+      judul: "Siswa Membaca Al-Qur'an"
     },
     {
       id: 'aktif',
@@ -838,18 +838,15 @@ function renderMonitoringAdmin(el, p) {
   ];
 
   // --- Grid 4 Kartu Klik-able ---
-  const gridKartu = h('div', {style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px'},
+  const gridKartu = h('div', {class:'kartu-stat-wrap'},
     kartuDef.map(kd => {
       const isAktif = state.kartuDashboardAktif === kd.id;
       const tooltipTeks = isAktif
         ? 'Klik untuk menutup rincian'
         : 'Klik untuk melihat ' + kd.nilai + ' siswa';
       return h('div', {
-        class: 'panel',
-        style: 'cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .1s,background .15s;user-select:none;' +
-               (isAktif
-                 ? 'border:2px solid ' + kd.warna + ';box-shadow:0 4px 16px rgba(0,0,0,.10);transform:translateY(-2px);background:' + kd.warnaBg + ';'
-                 : 'border:2px solid transparent;'),
+        class: 'kartu-stat' + (isAktif ? ' aktif' : ''),
+        style: '--kartu-aksen:' + kd.warna + ';--kartu-bg:' + kd.warnaBg + ';',
         title: tooltipTeks,
         onclick: () => {
           state.kartuDashboardAktif = isAktif ? null : kd.id;
@@ -857,12 +854,14 @@ function renderMonitoringAdmin(el, p) {
           renderMonitoringAdmin(el, p);
         }
       },
-        h('span', {class:'kecil', text: kd.label}),
-        h('b', {style:'display:block;font-size:2rem;color:' + kd.warna + ';line-height:1.2;margin:4px 0'}, kd.nilai + kd.satuan),
-        h('div', {style:'display:flex;align-items:center;justify-content:space-between'},
-          h('span', {class:'kecil', text: kd.sub}),
-          h('span', {style:'font-size:.85rem;color:' + kd.warna + ';line-height:1;opacity:' + (isAktif ? '1' : '0.45')},
-            isAktif ? '▲' : '▼'))
+        h('div', {class:'kartu-stat-label', text: kd.label}),
+        h('div', {class:'kartu-stat-nilai', text: kd.nilai + kd.satuan}),
+        h('div', {style:'display:flex;align-items:center;justify-content:space-between;gap:8px'},
+          h('span', {class:'kartu-stat-sub', text: kd.sub}),
+          h('span', {
+            style:'display:inline-flex;color:' + kd.warna + ';opacity:' + (isAktif ? '1' : '0.5') + ';transition:transform 150ms ease;transform:rotate(' + (isAktif ? '180deg' : '0deg') + ')',
+            html:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+          }))
       );
     })
   );
@@ -927,7 +926,7 @@ function renderMonitoringAdmin(el, p) {
     });
     monitoringKids.push(
       h('div', {class:'panel', style:'margin-top:20px;border:1.5px solid #FCD34D;background:#FFFBEB'},
-        h('h2', {style:'color:#B45309;margin-bottom:8px'}, '⏳ Antrean Verifikasi Tertunda > 3 Hari'),
+        h('h2', {style:'color:#B45309;margin-bottom:8px'}, 'Antrean Verifikasi Tertunda > 3 Hari'),
         h('p', {class:'petunjuk', style:'color:#92400E'}, 'Total ' + totalPendingLama + ' setoran rumah masih Pending lebih dari 3 hari. Per guru:'),
         h('div', {style:'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px'},
           Object.keys(perGuruPending).map(nama =>

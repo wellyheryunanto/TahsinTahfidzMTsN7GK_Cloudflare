@@ -438,9 +438,9 @@ body.app-aktif {
 
 #sidebar.collapsed .sb-header {
   flex-direction: row !important;
-  padding: 14px 6px 12px !important;
-  gap: 5px !important;
-  justify-content: flex-start !important;
+  padding: 14px 8px 12px !important;
+  gap: 6px !important;
+  justify-content: center !important;
 }
 #sidebar.collapsed .sb-nama {
   opacity: 0;
@@ -559,16 +559,16 @@ body.app-aktif {
   text-overflow: ellipsis;
   transition: opacity var(--trans), width var(--trans);
 }
-#sidebar.collapsed .sb-item-label {
-  opacity: 0;
-  width: 0;
-  pointer-events: none;
+#sidebar.collapsed .sb-item-label,
+#sidebar.collapsed .sb-switch-lbl {
+  display: none;
 }
 #sidebar.collapsed .sb-item {
   padding: 10px 0;
+  gap: 0;
   justify-content: center;
   border-left: none;
-  border-radius: 10px;
+  border-radius: 9px;
 }
 #sidebar.collapsed .sb-item.aktif {
   background: var(--sidebar-aktif-bg);
@@ -652,10 +652,13 @@ body.app-aktif {
   font-size: .7rem;
   color: var(--sidebar-teks-dim);
 }
+#sidebar.collapsed .sb-user-info {
+  justify-content: center;
+  padding: 10px 0;
+  gap: 0;
+}
 #sidebar.collapsed .sb-user-teks {
-  opacity: 0;
-  width: 0;
-  pointer-events: none;
+  display: none;
 }
 .sb-keluar-btn {
   display: flex;
@@ -683,13 +686,10 @@ body.app-aktif {
 #sidebar.collapsed .sb-keluar-btn {
   justify-content: center;
   padding: 9px 0;
+  gap: 0;
 }
 #sidebar.collapsed .sb-keluar-label {
-  opacity: 0;
-  width: 0;
-  display: inline-block;
-  overflow: hidden;
-  transition: opacity var(--trans), width var(--trans);
+  display: none;
 }
 
 /* Tombol collapse/expand */

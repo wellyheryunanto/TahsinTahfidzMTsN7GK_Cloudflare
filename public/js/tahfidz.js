@@ -1886,19 +1886,18 @@ function renderMonitoringAdminTahfidz(el, p) {
 
   // 2. Grid 4 Kartu Klik-able (tertutup default sampai diklik!)
   const kartuDef = [
-    { id:'siap', label:'🎓 Siap Lulus (Tahsin+Tahfidz)', sub:(total ? Math.round((memenuhiSyarat.length / total) * 100) : 0) + '% memenuhi syarat', nilai:memenuhiSyarat.length, satuan:' Siswa', warna:'var(--hijau)', warnaBg:'#F0FDF4', list:memenuhiSyarat, judul:'Siswa Memenuhi Syarat Kelulusan' },
-    { id:'balad', label:'🎯 Lulus Al-Balad (25/25)', sub:'Target minimal Tahfidz', nilai:lulusBalad.length, satuan:' Siswa', warna:'var(--biru)', warnaBg:'#EFF4FE', list:lulusBalad, judul:'Siswa Lulus Al-Balad (25/25)' },
-    { id:'percepatan', label:'⏳ Perlu Percepatan', sub:'Belum mencapai Al-Balad', nilai:belumLulus.length, satuan:' Siswa', warna:'var(--oranye)', warnaBg:'#FFFBEB', list:belumLulus, judul:'Siswa Perlu Percepatan Tahfidz' },
-    { id:'juz1', label:'🔓 Khatam Juz 30 / Juz 1', sub:'37/37 Surah tuntas', nilai:khatamJuz30.length, satuan:' Siswa', warna:'var(--ungu)', warnaBg:'#F5F3FF', list:khatamJuz30, judul:'Siswa Khatam Juz 30 (Juz 1 Terbuka)' }
+    { id:'siap', label:'Siap Lulus (Tahsin + Tahfidz)', sub:(total ? Math.round((memenuhiSyarat.length / total) * 100) : 0) + '% memenuhi syarat', nilai:memenuhiSyarat.length, satuan:' Siswa', warna:'var(--hijau)', warnaBg:'#F0FDF4', list:memenuhiSyarat, judul:'Siswa Memenuhi Syarat Kelulusan' },
+    { id:'balad', label:'Lulus Al-Balad (25/25)', sub:'Target minimal Tahfidz', nilai:lulusBalad.length, satuan:' Siswa', warna:'var(--biru)', warnaBg:'#EFF4FE', list:lulusBalad, judul:'Siswa Lulus Al-Balad (25/25)' },
+    { id:'percepatan', label:'Perlu Percepatan', sub:'Belum mencapai Al-Balad', nilai:belumLulus.length, satuan:' Siswa', warna:'var(--oranye)', warnaBg:'#FFFBEB', list:belumLulus, judul:'Siswa Perlu Percepatan Tahfidz' },
+    { id:'juz1', label:'Khatam Juz 30 / Juz 1', sub:'37/37 Surah tuntas', nilai:khatamJuz30.length, satuan:' Siswa', warna:'var(--ungu)', warnaBg:'#F0FDFA', list:khatamJuz30, judul:'Siswa Khatam Juz 30 (Juz 1 Terbuka)' }
   ];
 
-  const gridKartu = h('div', {style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px'},
+  const gridKartu = h('div', {class:'kartu-stat-wrap'},
     kartuDef.map(kd => {
       const isAktif = state.kartuTahfidzAktif === kd.id;
       return h('div', {
-        class:'panel',
-        style:'cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .1s,background .15s;user-select:none;' +
-              (isAktif ? 'border:2px solid ' + kd.warna + ';box-shadow:0 4px 16px rgba(0,0,0,.10);transform:translateY(-2px);background:' + kd.warnaBg + ';' : 'border:2px solid transparent;'),
+        class:'kartu-stat' + (isAktif ? ' aktif' : ''),
+        style:'--kartu-aksen:' + kd.warna + ';--kartu-bg:' + kd.warnaBg + ';',
         title: isAktif ? 'Klik untuk menutup rincian' : 'Klik untuk melihat ' + kd.nilai + ' siswa',
         onclick: () => {
           state.kartuTahfidzAktif = isAktif ? null : kd.id;
@@ -1906,11 +1905,14 @@ function renderMonitoringAdminTahfidz(el, p) {
           renderMonitoringAdminTahfidz(el, p);
         }
       },
-        h('span', {class:'kecil', text: kd.label}),
-        h('b', {style:'display:block;font-size:2rem;color:' + kd.warna + ';line-height:1.2;margin:4px 0'}, kd.nilai + kd.satuan),
-        h('div', {style:'display:flex;align-items:center;justify-content:space-between'},
-          h('span', {class:'kecil', text: kd.sub}),
-          h('span', {style:'font-size:.85rem;color:' + kd.warna + ';opacity:' + (isAktif ? '1' : '0.45')}, isAktif ? '▲' : '▼'))
+        h('div', {class:'kartu-stat-label', text: kd.label}),
+        h('div', {class:'kartu-stat-nilai', text: kd.nilai + kd.satuan}),
+        h('div', {style:'display:flex;align-items:center;justify-content:space-between;gap:8px'},
+          h('span', {class:'kartu-stat-sub', text: kd.sub}),
+          h('span', {
+            style:'display:inline-flex;color:' + kd.warna + ';opacity:' + (isAktif ? '1' : '0.5') + ';transition:transform 150ms ease;transform:rotate(' + (isAktif ? '180deg' : '0deg') + ')',
+            html:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+          }))
       );
     })
   );
@@ -1984,7 +1986,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       renderMonitoringAdminTahfidz(el, p);
     }
   },
-    h('span', null, '🚨 Perlu Percepatan'),
+    h('span', null, 'Perlu Percepatan'),
     h('span', {style:'font-size:.78rem;padding:2px 8px;border-radius:10px;font-weight:700;background:rgba(0,0,0,.06)'}, belumLulus.length + ' Siswa')
   );
 
@@ -2017,7 +2019,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       const bw = b.tahfidz ? b.tahfidz.lulusWajib : 0;
       return bw - aw;
     });
-    panelSubKonten = buatPanelListSearch(sortedBelum, '🚨 Daftar Santri Perlu Percepatan Tahfidz', () => {
+    panelSubKonten = buatPanelListSearch(sortedBelum, 'Daftar Santri Perlu Percepatan Tahfidz', () => {
       state.subTabMonitoringTahfidz = null;
       renderMonitoringAdminTahfidz(el, p);
     });
