@@ -62,7 +62,7 @@ body.app-aktif .nav-admin{display:none!important}
 .batang-isi.quran{background:var(--ungu)}
 .label-grafik{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;text-align:center;font-size:.8rem;color:var(--redup)}
 
-/* Topbar Sync Status Badge */
+/* Topbar Sync Status Badge (statis & bersih, tanpa dot kedip terus-menerus) */
 .topbar-sync-status {
   display: inline-flex;
   align-items: center;
@@ -70,10 +70,10 @@ body.app-aktif .nav-admin{display:none!important}
   background: #F0FDF4;
   border: 1px solid #BBF7D0;
   color: #166534;
-  font-size: .75rem;
+  font-size: .76rem;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 5px 11px;
+  border-radius: 8px;
   user-select: none;
 }
 .sync-dot-live {
@@ -82,11 +82,6 @@ body.app-aktif .nav-admin{display:none!important}
   background: #16A34A;
   border-radius: 50%;
   display: inline-block;
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.8); }
 }
 
 /* Drawer Modal dengan Sticky Header & Animasi Halus */
@@ -312,20 +307,20 @@ body.app-aktif .nav-admin{display:none!important}
 
 /* CSS Variables tambahan */
 :root {
-  --sidebar-w: 240px;
-  --sidebar-w-col: 64px;
-  --sidebar-bg: #0F172A;
-  --sidebar-hover: rgba(255,255,255,.06);
-  --sidebar-aktif-bg: rgba(29,78,216,.15);
-  --sidebar-aktif-border: #1D4ED8;
-  --sidebar-aktif-teks: #60A5FA;
-  --sidebar-teks: rgba(255,255,255,.65);
-  --sidebar-teks-dim: rgba(255,255,255,.35);
-  --topbar-h: 52px;
+  --sidebar-w: 248px;
+  --sidebar-w-col: 68px;
+  --sidebar-bg: #0F2547;
+  --sidebar-hover: rgba(255,255,255,.07);
+  --sidebar-aktif-bg: rgba(255,255,255,.11);
+  --sidebar-aktif-border: #60A5FA;
+  --sidebar-aktif-teks: #FFFFFF;
+  --sidebar-teks: rgba(255,255,255,.76);
+  --sidebar-teks-dim: rgba(255,255,255,.52);
+  --topbar-h: 56px;
   --bottom-nav-content: 56px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --bottom-nav-h: calc(var(--bottom-nav-content) + var(--safe-bottom));
-  --trans: .2s ease;
+  --trans: 200ms cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---- APP SHELL ---- */
@@ -371,14 +366,13 @@ body.app-aktif {
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
+  border-radius: 9px;
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  padding: 3px;
   transition: width var(--trans), height var(--trans);
 }
 .sb-logo img {
@@ -432,10 +426,14 @@ body.app-aktif {
   border-color: rgba(255, 255, 255, 0.28);
 }
 .sb-toggle-desktop-btn .sb-toggle-ikon {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform var(--trans);
-  font-style: normal;
-  line-height: 1;
+}
+.sb-toggle-desktop-btn .sb-toggle-ikon svg {
+  width: 15px;
+  height: 15px;
 }
 
 #sidebar.collapsed .sb-header {
@@ -470,15 +468,18 @@ body.app-aktif {
   background: transparent;
   border: none;
   color: var(--sidebar-teks);
-  font-size: 1.25rem;
   cursor: pointer;
-  padding: 4px 8px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   margin-left: auto;
-  line-height: 1;
   align-items: center;
   justify-content: center;
   transition: background var(--trans), color var(--trans);
+}
+.sb-close-mobile-btn svg {
+  width: 18px;
+  height: 18px;
 }
 .sb-close-mobile-btn:hover {
   background: rgba(255, 255, 255, 0.1);
@@ -499,9 +500,9 @@ body.app-aktif {
 .sb-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 9px;
   cursor: pointer;
   border: none;
   background: transparent;
@@ -513,7 +514,7 @@ body.app-aktif {
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
-  transition: background var(--trans), color var(--trans);
+  transition: background var(--trans), color var(--trans), transform 90ms cubic-bezier(.2,.8,.2,1);
   position: relative;
   border-left: 3px solid transparent;
   margin-bottom: 2px;
@@ -522,16 +523,35 @@ body.app-aktif {
   background: var(--sidebar-hover);
   color: #fff;
 }
+.sb-item:active {
+  transform: scale(.985);
+}
 .sb-item.aktif {
   background: var(--sidebar-aktif-bg);
   color: var(--sidebar-aktif-teks);
   border-left-color: var(--sidebar-aktif-border);
 }
 .sb-item-ikon {
-  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  width: 22px;
-  text-align: center;
+  width: 20px;
+  height: 20px;
+}
+.sb-item-ikon svg {
+  width: 18px;
+  height: 18px;
+}
+.sb-switch-sep {
+  margin: 12px 12px 6px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 10px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sidebar-teks-dim);
 }
 .sb-item-label {
   flex: 1;
@@ -600,7 +620,21 @@ body.app-aktif {
   overflow: hidden;
   white-space: nowrap;
 }
-.sb-user-ikon { font-size: 1.1rem; flex: none; }
+.sb-user-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.85);
+  flex: none;
+}
+.sb-user-ikon svg {
+  width: 16px;
+  height: 16px;
+}
 .sb-user-teks {
   overflow: hidden;
   transition: opacity var(--trans), width var(--trans);
@@ -714,16 +748,16 @@ body.app-aktif {
   overflow: hidden;
 }
 
-/* ---- TOPBAR (pengganti .atas) ---- */
+/* ---- TOPBAR ---- */
 .topbar {
   flex-shrink: 0;
   height: var(--topbar-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 0 20px;
   background: var(--putih);
-  border-bottom: 1px solid var(--garis);
+  border-bottom: 1px solid #E2E8F0;
   gap: 12px;
   z-index: 15;
 }
@@ -738,20 +772,25 @@ body.app-aktif {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
   background: transparent;
-  border-radius: 8px;
-  font-size: 1.3rem;
+  border-radius: 9px;
   cursor: pointer;
   color: var(--ink);
   flex-shrink: 0;
+  transition: background .15s ease;
+}
+#btn-hamburger svg {
+  width: 20px;
+  height: 20px;
 }
 #btn-hamburger:hover { background: var(--biru-50); }
 .topbar-judul {
-  font-size: .95rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -875,7 +914,8 @@ body.app-aktif {
   }
   #bottom-nav .bn-item:hover { background: var(--biru-50); }
   #bottom-nav .bn-item.aktif { color: var(--biru); }
-  #bottom-nav .bn-ikon { font-size: 1.25rem; line-height: 1; }
+  #bottom-nav .bn-ikon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; }
+  #bottom-nav .bn-ikon svg { width: 20px; height: 20px; }
   #bottom-nav .bn-label { font-size: .62rem; font-weight: 700; line-height: 1.2; }
 
   /* Padding bawah konten agar tidak ketutup bottom nav + gesture */
