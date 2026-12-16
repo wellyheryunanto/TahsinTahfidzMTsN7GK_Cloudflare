@@ -135,13 +135,14 @@ body.app-aktif .nav-admin{display:none!important}
 .wadah-tabel .tabel-data{margin-top:0}
 .baris-filter-tabel{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
 .grup-filter-kiri{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1}
+.grup-filter-kiri input,.grup-filter-kiri select,.baris-filter-tabel input,.baris-filter-tabel select,.halaqah-toolbar input,.halaqah-toolbar select{height:40px;min-height:40px;padding:6px 12px;border-radius:10px;font-size:.88rem}
 .baris-paginasi{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--biru-50);border-top:1px solid var(--garis);border-radius:0 0 12px 12px;font-size:.85rem}
 .paginasi-info{color:var(--redup);font-weight:600}
 .paginasi-btn-grup{display:flex;align-items:center;gap:6px}
 .paginasi-btn{min-height:36px;padding:0 12px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--putih);color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .paginasi-btn:hover:not(:disabled){background:var(--biru-100);border-color:var(--biru)}
 .paginasi-btn:disabled{opacity:.4;cursor:not-allowed}
-.sel-ukuran-hal{min-height:36px;padding:4px 10px;border-radius:8px;border:1.5px solid var(--garis-kuat);font-family:inherit;font-size:.84rem;font-weight:600;background:var(--putih)}
+.sel-ukuran-hal{height:40px;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--garis-kuat);font-family:inherit;font-size:.88rem;font-weight:600;background:var(--putih)}
 
 /* Matriks Progres Iqro 32 Kotak & Tracker Ayat */
 .matriks-wrap{margin-top:18px;background:var(--putih);border:1.5px solid var(--garis);border-radius:12px;padding:16px}
@@ -1182,6 +1183,7 @@ body:not(.app-aktif) #bottom-nav {
 }
 .filter-bar select,
 .filter-bar input {
+  height: 40px;
   min-height: 40px;
   padding: 6px 12px;
   border-radius: 10px;
@@ -1948,7 +1950,9 @@ body:not(.app-aktif) #bottom-nav {
   .tf-form-grid { grid-template-columns: 1fr; }
 }
 .ss-wrap { position:relative; display:inline-block; width:100%; }
-.ss-inp { width:100% !important; height:34px !important; min-height:0 !important; padding:4px 26px 4px 10px !important; border:1px solid var(--garis-kuat) !important; border-radius:8px !important; font-size:.82rem !important; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center !important; cursor:pointer; }
+.ss-inp { width:100% !important; height:40px !important; min-height:40px !important; padding:6px 30px 6px 12px !important; border:1.5px solid var(--garis-kuat) !important; border-radius:10px !important; font-size:.88rem !important; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center !important; cursor:pointer; }
+.tf-form-grid .ss-inp, .bidang .ss-inp, #modal .ss-inp { height:46px !important; min-height:46px !important; font-size:1rem !important; padding:8px 32px 8px 14px !important; }
+.halaqah-row .ss-inp { height:34px !important; min-height:34px !important; font-size:.82rem !important; border-radius:8px !important; padding:4px 26px 4px 10px !important; }
 .ss-inp:focus { outline:none; border-color:var(--biru) !important; box-shadow:0 0 0 2px rgba(37,99,235,.15); cursor:text; }
 .ss-menu { position:absolute; left:0; top:calc(100% + 4px); z-index:70; display:flex !important; flex-direction:column !important; gap:2px; min-width:200px; width:100%; max-width:min(320px, calc(100vw - 40px)); max-height:230px; overflow-y:auto; overflow-x:hidden; background:#fff; border:1.5px solid var(--biru-100); border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,.18); padding:4px; }
 .ss-menu[hidden] { display:none !important; }

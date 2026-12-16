@@ -3,12 +3,13 @@
 // ============================================================
 
 function buatSearchSelect(opsiList, nilaiAwal, placeholder, onPilih, lebarCss) {
+  let list = Array.isArray(opsiList) ? opsiList : [];
   let curVal = (nilaiAwal !== undefined && nilaiAwal !== null) ? String(nilaiAwal) : '';
   const wrap = h('div', {class:'ss-wrap', style: lebarCss || ''});
   const inp = h('input', {type:'text', class:'ss-inp', placeholder: placeholder || 'Ketik untuk mencari...', autocomplete:'off'});
   const menu = h('div', {class:'ss-menu', hidden:true});
 
-  const cariOpsi = v => opsiList.find(o => String(o.value) === String(v));
+  const cariOpsi = v => list.find(o => String(o.value) === String(v));
   const syncLabel = () => {
     const o = cariOpsi(curVal);
     inp.value = o ? o.label : '';
@@ -18,8 +19,8 @@ function buatSearchSelect(opsiList, nilaiAwal, placeholder, onPilih, lebarCss) {
   const renderMenu = (kata) => {
     const q = String(kata || '').trim().toLowerCase();
     const hasil = q
-      ? opsiList.filter(o => (o.search || o.label || '').toLowerCase().includes(q))
-      : opsiList;
+      ? list.filter(o => (o.search || o.label || '').toLowerCase().includes(q))
+      : list;
     menu.replaceChildren(...(hasil.length
       ? hasil.slice(0, 60).map(o => {
           const btn = h('button', {
@@ -32,6 +33,7 @@ function buatSearchSelect(opsiList, nilaiAwal, placeholder, onPilih, lebarCss) {
             curVal = String(o.value);
             syncLabel();
             menu.hidden = true;
+            wrap.dispatchEvent(new Event('change'));
             if (onPilih) onPilih(curVal, o);
           });
           return btn;
@@ -69,7 +71,16 @@ function buatSearchSelect(opsiList, nilaiAwal, placeholder, onPilih, lebarCss) {
 
   wrap.append(inp, menu);
   wrap.getValue = () => curVal;
-  wrap.setValue = (v) => { curVal = String(v); syncLabel(); };
+  wrap.setValue = (v) => { curVal = (v !== undefined && v !== null) ? String(v) : ''; syncLabel(); };
+  wrap.setOptions = (newList, newVal) => {
+    list = Array.isArray(newList) ? newList : [];
+    if (newVal !== undefined) curVal = String(newVal);
+    syncLabel();
+  };
+  Object.defineProperty(wrap, 'value', {
+    get: () => curVal,
+    set: (v) => { curVal = (v !== undefined && v !== null) ? String(v) : ''; syncLabel(); }
+  });
   wrap.inpEl = inp;
   return wrap;
 }
@@ -141,10 +152,10 @@ function renderHalaqahAdmin(el, p) {
     daftarGuru.map(g => ({ value: g.idGuru, label: g.nama + ' (' + (g.jumlahSiswa || 0) + ' siswa)', search: g.nama + ' ' + g.idGuru }))
   );
   const selGuru = buatSearchSelect(opsiGuru, state.adminHalaqahGuru, 'Cari guru pembimbing...', () => renderDaftarHalaqah(), 'max-width:290px');
-  const selKelas = h('select', {class:'input', style:'max-width:170px'},
-    h('option', {value:''}, '-- Semua Kelas --'),
-    daftarKelas.map(k => h('option', {value:k, text:'Kelas ' + k, selected: state.adminHalaqahKelas === k}))
+  const opsiKelas = [{ value:'', label:'Semua Kelas', search:'semua kelas' }].concat(
+    daftarKelas.map(k => ({ value: k, label: 'Kelas ' + k, search: 'kelas ' + k }))
   );
+  const selKelas = buatSearchSelect(opsiKelas, state.adminHalaqahKelas || '', 'Cari kelas...', () => renderDaftarHalaqah(), 'max-width:170px');
   const inpCari = h('input', {type:'search', class:'input', style:'max-width:230px', placeholder:'Cari nama / NIS...', value: state.adminHalaqahCari});
   const chkHideDone = h('input', {type:'checkbox', checked: !!state.adminHalaqahHideDone});
 

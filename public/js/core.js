@@ -972,10 +972,11 @@ function buatFormSetoran(o) {
   }
 
   const opsiSurah = daftarSurahKuota
-    ? [h('option', {value:'', text:'Pilih surah'}), ...daftarSurahKuota.map(ds => h('option', {value: ds.no, text: ds.no + '. ' + ref.surah[ds.no - 1]}))]
-    : [h('option', {value:'', text:'Pilih surah'}), ...ref.surah.map((s, i) => h('option', {value:i + 1, text:(i + 1) + '. ' + s}))];
+    ? [{ value:'', label:'Pilih surah...', search:'pilih surah' }].concat(daftarSurahKuota.map(ds => ({ value: String(ds.no), label: ds.no + '. ' + ref.surah[ds.no - 1], search: ds.no + ' ' + ref.surah[ds.no - 1] })))
+    : [{ value:'', label:'Pilih surah...', search:'pilih surah' }].concat(ref.surah.map((s, i) => ({ value: String(i + 1), label: (i + 1) + '. ' + s, search: (i + 1) + ' ' + s })));
 
-  const selSurah = h('select', {id:nm('surah')}, opsiSurah);
+  const selSurah = buatSearchSelect(opsiSurah, '', 'Cari nomor atau nama surah...');
+  selSurah.inpEl.id = nm('surah');
   const stAyat = stepper(1, 286, '', 'Ayat');
   const infoAyat = h('p', {class:'petunjuk', text: daftarSurahKuota ? 'Kuota maks. ' + KUOTA_AYAT + ' ayat dari posisi resmi.' : 'Pilih surah terlebih dahulu.'});
   const infoJuz = h('p', {class:'juz-info'});

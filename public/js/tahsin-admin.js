@@ -343,21 +343,18 @@ function renderMonitoringAdmin(el, p) {
   const maksDist = Math.max(1, ...dist);
 
   // --- Bar Filter Kelas (dipindah ke paling atas) ---
-  const selFilterKelasGrafik = h('select', {
-    style:'font-size:.84rem;padding:6px 12px;border:1px solid var(--garis);border-radius:10px;background:#FFF;font-weight:600;cursor:pointer',
-    onchange: () => {
-      state.filterKelasGrafik = selFilterKelasGrafik.value;
-      state.batangGrafikTerpilih = null;
-      state.kartuDashboardAktif = null;  // reset rincian kartu saat ganti kelas
-      renderMonitoringAdmin(el, p);
-    }
-  },
-    h('option', {value:'', text:'Semua Kelas (' + p.siswa.length + ' Siswa)', selected: !state.filterKelasGrafik}),
+  const opsiKelasGrafik = [{ value:'', label:'Semua Kelas (' + p.siswa.length + ' Siswa)', search:'semua kelas' }].concat(
     daftarKelasSiswa.map(k => {
       const jmlK = p.siswa.filter(s => s.kelas === k).length;
-      return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: state.filterKelasGrafik === k});
+      return { value: k, label: 'Kelas ' + k + ' (' + jmlK + ' siswa)', search: 'kelas ' + k };
     })
   );
+  const selFilterKelasGrafik = buatSearchSelect(opsiKelasGrafik, state.filterKelasGrafik || '', 'Cari kelas...', (val) => {
+    state.filterKelasGrafik = val;
+    state.batangGrafikTerpilih = null;
+    state.kartuDashboardAktif = null;
+    renderMonitoringAdmin(el, p);
+  }, 'max-width:240px');
 
   // Bar Filter Kelas — ditampilkan di atas kartu (paling atas dashboard)
   const barFilterKelas = h('div', {
@@ -982,12 +979,10 @@ function renderPlottingAdmin(el, p) {
         chip.appendChild(btnChip);
 
         if (isOpen) {
-          const selGuruInline = h('select', {
-            style:'font-size:.82rem;padding:5px 10px;border:1.5px solid var(--biru);border-radius:8px;background:#FFF;min-height:36px;font-weight:600'
-          },
-            h('option', {value:'', text:'-- Pilih Guru Pembimbing --'}),
-            p.guru.map(g => h('option', {value:g.idGuru, text:g.nama + ' (' + g.jumlahSiswa + ' siswa)'}))
+          const opsiGuruInline = [{ value:'', label:'-- Pilih Guru Pembimbing --', search:'pilih guru' }].concat(
+            p.guru.map(g => ({ value: g.idGuru, label: g.nama + ' (' + g.jumlahSiswa + ' siswa)', search: g.nama + ' ' + g.idGuru }))
           );
+          const selGuruInline = buatSearchSelect(opsiGuruInline, '', 'Cari guru pembimbing...', null, 'max-width:250px');
 
           const btnAssign = h('button', {
             class:'tombol kecil',
@@ -1052,12 +1047,14 @@ function renderPlottingAdmin(el, p) {
     return { id: 'ideal', label: 'Ideal', warna: '#2563EB', warnaBg: '#EFF6FF', border: '#BFDBFE' };
   };
 
-  const selGuru = h('select', {id:'plot-guru'},
-    h('option', {value:'', text:'-- Pilih Guru Pembimbing --'}),
+  const opsiPlotGuru = [{ value:'', label:'-- Pilih Guru Pembimbing --', search:'pilih guru' }].concat(
     p.guru.map(g => {
       const b = getBebanGuru(g.jumlahSiswa);
-      return h('option', {value:g.idGuru, text: g.nama + ' (' + g.jumlahSiswa + ' siswa \u2022 ' + b.label + ')'});
-    }));
+      return { value: g.idGuru, label: g.nama + ' (' + g.jumlahSiswa + ' siswa \u2022 ' + b.label + ')', search: g.nama + ' ' + g.idGuru + ' ' + b.label };
+    })
+  );
+  const selGuru = buatSearchSelect(opsiPlotGuru, '', 'Cari guru pembimbing...');
+  selGuru.inpEl.id = 'plot-guru';
 
   // Panel Ringkasan Beban Bimbingan (Scroll Box Maks 200px + Filter Cepat)
   let filterBebanAktif = state.filterBebanPlotting || 'semua';
@@ -1468,8 +1465,10 @@ function renderKelolaAdmin(el, p) {
   });
 
   const daftarKelasUnik = Array.from(new Set(p.siswa.map(s => s.kelas).filter(Boolean))).sort(bandingKelas);
-  const selFilterKelas = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
-    ...opsiDropdownKelas(daftarKelasUnik, state.filterKelasAdmin));
+  const opsiKelasSiswa = opsiDropdownKelas(daftarKelasUnik, state.filterKelasAdmin).map(o => ({
+    value: o.value, label: o.textContent, search: o.textContent
+  }));
+  const selFilterKelas = buatSearchSelect(opsiKelasSiswa, state.filterKelasAdmin || '', 'Cari kelas...', null, 'max-width:190px');
 
   const selFilterPembimbing = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
     h('option', {value:'', text:'-- Semua Status Pembimbing --'}),
@@ -1780,15 +1779,19 @@ function renderCetakAdmin(el, p) {
     h('label', {class:'judul', text:'Semester / Periode'}),
     selSemester
   );
-  const selGuru = h('select', null,
-    h('option', {value:'', text:'-- Semua Guru Pembimbing --'}),
-    p.guru.map(g => h('option', {value:g.idGuru, text:g.nama})));
+  const opsiGuruLap = [{ value:'', label:'-- Semua Guru Pembimbing --', search:'semua guru' }].concat(
+    p.guru.map(g => ({ value: g.idGuru, label: g.nama, search: g.nama + ' ' + g.idGuru }))
+  );
+  const selGuru = buatSearchSelect(opsiGuruLap, '', 'Cari guru pembimbing...');
 
   const daftarKelasLaporan = p.siswa && p.siswa.length
     ? Array.from(new Set(p.siswa.map(s => s.kelas).filter(Boolean))).sort(bandingKelas)
     : [];
 
-  const selKelas = h('select', null, ...opsiDropdownKelas(daftarKelasLaporan, ''));
+  const opsiKelasLap = opsiDropdownKelas(daftarKelasLaporan, '').map(o => ({
+    value: o.value, label: o.textContent, search: o.textContent
+  }));
+  const selKelas = buatSearchSelect(opsiKelasLap, '', 'Cari kelas...');
 
   const selJenjang = isTahfidz
     ? h('select', null,

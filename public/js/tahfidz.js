@@ -90,7 +90,7 @@ function renderTabTahfidzSiswa(p) {
   );
   selJuz.value = String(saran.juz || 30);
 
-  const selSurah = h('select', {class:'input'});
+  const selSurah = buatSearchSelect([], '', 'Cari surah...');
   const inpAyatAwal = h('input', {type:'number', class:'input', min:1, value: saran.ayatMulai || 1});
   const inpAyatAkhir = h('input', {type:'number', class:'input', min:1, value: saran.maksAyat || 6});
   const selTipe = h('select', {class:'input'},
@@ -110,14 +110,9 @@ function renderTabTahfidzSiswa(p) {
 
   const isiDaftarSurah = (juzVal, pilihNo) => {
     const daftar = Number(juzVal) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
-    selSurah.innerHTML = '';
-    daftar.forEach(s => {
-      const lbl = s.no + '. ' + s.nama + ' (' + s.maksAyat + ' ayat)' + (s.wajib ? ' ' : '');
-      selSurah.appendChild(h('option', {value: String(s.no), text: lbl}));
-    });
-    if (pilihNo && daftar.some(s => String(s.no) === String(pilihNo))) {
-      selSurah.value = String(pilihNo);
-    }
+    const ops = daftar.map(s => ({ value: String(s.no), label: s.no + '. ' + s.nama + ' (' + s.maksAyat + ' ayat)', search: s.no + ' ' + s.nama }));
+    const targetNo = (pilihNo && daftar.some(s => String(s.no) === String(pilihNo))) ? String(pilihNo) : (ops[0] ? ops[0].value : '');
+    selSurah.setOptions(ops, targetNo);
     const aktifS = daftar.find(s => String(s.no) === selSurah.value) || daftar[0];
     if (aktifS) {
       inpAyatAwal.max = aktifS.maksAyat;
@@ -127,7 +122,7 @@ function renderTabTahfidzSiswa(p) {
     }
   };
   selJuz.onchange = () => isiDaftarSurah(selJuz.value);
-  selSurah.onchange = () => {
+  selSurah.addEventListener('change', () => {
     const daftar = Number(selJuz.value) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
     const aktifS = daftar.find(s => String(s.no) === selSurah.value);
     if (aktifS) {
@@ -136,7 +131,7 @@ function renderTabTahfidzSiswa(p) {
       inpAyatAwal.value = 1;
       inpAyatAkhir.value = aktifS.maksAyat;
     }
-  };
+  });
   isiDaftarSurah(selJuz.value, saran.no);
 
   const formCard = h('div', {class:'siswa-card-section', style:'margin-top:16px'},
@@ -294,9 +289,14 @@ function renderTabTahfidzGuru(p) {
   muatAntrean();
 
   // Form Setor Tahfidz Madrasah (Cepat dengan saran surah otomatis)
-  const selSiswa = h('select', {class:'input'}, daftar.map(s => h('option', {value: s.nis, text: s.nama + ' (' + s.kelas + ') • ' + (s.tahfidz ? s.tahfidz.lulusWajib : 0) + '/25'})));
+  const opsiSiswaCepat = daftar.map(s => ({
+    value: s.nis,
+    label: s.nama + ' (' + s.kelas + ') • ' + (s.tahfidz ? s.tahfidz.lulusWajib : 0) + '/25',
+    search: s.nama + ' ' + s.kelas + ' ' + s.nis
+  }));
+  const selSiswa = buatSearchSelect(opsiSiswaCepat, daftar[0] ? daftar[0].nis : '', 'Cari nama atau kelas santri...');
   const selJuz = h('select', {class:'input'}, h('option', {value:'30'}, 'Juz 30'));
-  const selSurah = h('select', {class:'input'});
+  const selSurah = buatSearchSelect([], '', 'Cari surah...');
   const inpAw = h('input', {type:'number', class:'input', min:1, value:1});
   const inpAk = h('input', {type:'number', class:'input', min:1, value:6});
   const chkTuntas = h('input', {type:'checkbox', checked:true});
@@ -311,28 +311,27 @@ function renderTabTahfidzGuru(p) {
     const saran = rt.saranSurah || { juz: 30, no: 114, maksAyat: 6 };
     selJuz.value = String(saran.juz || 30);
     const listS = Number(selJuz.value) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
-    selSurah.innerHTML = '';
-    listS.forEach(item => selSurah.appendChild(h('option', {value:String(item.no), text: item.no + '. ' + item.nama + ' (' + item.maksAyat + ' ay)'})));
-    selSurah.value = String(saran.no || 114);
+    const opsS = listS.map(item => ({ value: String(item.no), label: item.no + '. ' + item.nama + ' (' + item.maksAyat + ' ay)', search: item.no + ' ' + item.nama }));
+    selSurah.setOptions(opsS, String(saran.no || 114));
     const cur = listS.find(item => String(item.no) === selSurah.value) || listS[0];
     if (cur) {
       inpAw.max = cur.maksAyat; inpAk.max = cur.maksAyat;
       inpAw.value = saran.ayatMulai || 1; inpAk.value = cur.maksAyat;
     }
   };
-  selSiswa.onchange = sinkronSiswa;
+  selSiswa.addEventListener('change', sinkronSiswa);
   selJuz.onchange = () => {
     const listS = Number(selJuz.value) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
-    selSurah.innerHTML = '';
-    listS.forEach(item => selSurah.appendChild(h('option', {value:String(item.no), text: item.no + '. ' + item.nama + ' (' + item.maksAyat + ' ay)'})));
+    const opsS = listS.map(item => ({ value: String(item.no), label: item.no + '. ' + item.nama + ' (' + item.maksAyat + ' ay)', search: item.no + ' ' + item.nama }));
+    selSurah.setOptions(opsS, opsS[0] ? opsS[0].value : '');
     const cur = listS[0];
     if (cur) { inpAw.max = cur.maksAyat; inpAk.max = cur.maksAyat; inpAw.value = 1; inpAk.value = cur.maksAyat; }
   };
-  selSurah.onchange = () => {
+  selSurah.addEventListener('change', () => {
     const listS = Number(selJuz.value) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
     const cur = listS.find(item => String(item.no) === selSurah.value);
     if (cur) { inpAw.max = cur.maksAyat; inpAk.max = cur.maksAyat; inpAw.value = 1; inpAk.value = cur.maksAyat; }
-  };
+  });
   if (daftar.length) sinkronSiswa();
 
   const formMadrasah = h('div', {class:'panel', style:'margin-top:16px'},
@@ -424,11 +423,10 @@ function renderTahfidzAdmin(el, p) {
   let filterKelas = state.adminTahfidzKelas || '';
   const kelasUnik = [...new Set(siswa.map(s => s.kelas).filter(Boolean))].sort();
 
-  const selKelas = h('select', {class:'input', style:'max-width:180px'},
-    h('option', {value:''}, 'Semua Kelas'),
-    kelasUnik.map(k => h('option', {value:k, text:k}))
+  const opsiKelasAdm = [{ value:'', label:'Semua Kelas', search:'semua kelas' }].concat(
+    kelasUnik.map(k => ({ value: k, label: k, search: k }))
   );
-  selKelas.value = filterKelas;
+  const selKelas = buatSearchSelect(opsiKelasAdm, filterKelas, 'Cari kelas...', null, 'max-width:180px');
 
   const selStatus = h('select', {class:'input', style:'max-width:260px'},
     h('option', {value:'belum'}, 'Perlu Percepatan (Belum Lulus)'),
@@ -466,7 +464,7 @@ function renderTahfidzAdmin(el, p) {
       )
     );
   };
-  selKelas.onchange = () => { filterKelas = state.adminTahfidzKelas = selKelas.value; renderRows(); };
+  selKelas.addEventListener('change', () => { filterKelas = state.adminTahfidzKelas = selKelas.value; renderRows(); });
   selStatus.onchange = () => { filterStatus = state.adminTahfidzStatus = selStatus.value; renderRows(); };
   renderRows();
 
@@ -823,12 +821,6 @@ function tampilGuruTahfidz(p) {
       const rt = s.tahfidz || { lulusWajib: 0, juz1Terbuka: false, saranSurah: { juz: 30, no: 114, maksAyat: 6 } };
       const saran = rt.saranSurah || { juz: 30, no: 114, maksAyat: 6 };
 
-      const chk = h('input', {type:'checkbox', checked:true, class:'halaqah-chk', title:'Hadir'});
-      const selSurah = h('select', {class:'tf-halaqah-surah'});
-      const inpAw = h('input', {type:'number', min:1, class:'tf-ay-inp', value: saran.ayatMulai || 1});
-      const inpAk = h('input', {type:'number', min:1, class:'tf-ay-inp', value: saran.maksAyat || 6});
-      const chkTuntas = h('input', {type:'checkbox', checked:true, title:'Tuntas Surah'});
-
       // Gabungkan pilihan surah: Juz 30 selalu ada; Juz 1 otomatis ikut muncul hanya jika Juz 30 sudah selesai
       const semuaPilihan = [];
       if (rt.juz1Terbuka) {
@@ -836,14 +828,10 @@ function tampilGuruTahfidz(p) {
       }
       (refT.juz30 || []).forEach(it => semuaPilihan.push({ juz: 30, no: it.no, nama: it.no + '. ' + it.nama, maksAyat: it.maksAyat }));
 
-      semuaPilihan.forEach(it => {
-        const opt = h('option', {value: it.juz + ':' + it.no, text: it.nama});
-        selSurah.appendChild(opt);
-      });
       const targetVal = (saran.juz || 30) + ':' + (saran.no || 114);
-      if (semuaPilihan.some(it => (it.juz + ':' + it.no) === targetVal)) {
-        selSurah.value = targetVal;
-      }
+      const initVal = semuaPilihan.some(it => (it.juz + ':' + it.no) === targetVal) ? targetVal : (semuaPilihan[0] ? (semuaPilihan[0].juz + ':' + semuaPilihan[0].no) : '30:114');
+      const opsiSurahHal = semuaPilihan.map(it => ({ value: it.juz + ':' + it.no, label: it.nama, search: it.nama + ' ' + it.no }));
+      const selSurah = buatSearchSelect(opsiSurahHal, initVal, 'Cari surah...', null, 'max-width:210px');
       const getCurSurah = () => {
         const [jz, no] = (selSurah.value || '30:114').split(':').map(Number);
         return semuaPilihan.find(it => it.juz === jz && it.no === no) || semuaPilihan[0] || { juz: 30, no: 114, maksAyat: 6 };
@@ -852,11 +840,11 @@ function tampilGuruTahfidz(p) {
       inpAw.max = curInit.maksAyat; inpAk.max = curInit.maksAyat;
       inpAw.value = saran.ayatMulai || 1; inpAk.value = curInit.maksAyat;
 
-      selSurah.onchange = () => {
+      selSurah.addEventListener('change', () => {
         const cur = getCurSurah();
         inpAw.max = cur.maksAyat; inpAk.max = cur.maksAyat;
         inpAw.value = 1; inpAk.value = cur.maksAyat;
-      };
+      });
 
       let kelVal = 'Mutqin';
       const kelDefs = [
@@ -1086,10 +1074,13 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   }
   (refT.juz30 || []).forEach(it => semuaPilihan.push({ juz: 30, no: it.no, nama: it.no + '. ' + it.nama + ' (' + it.maksAyat + ' ay)', maksAyat: it.maksAyat }));
 
-  const selSurah = h('select', {class:'input'});
-  semuaPilihan.forEach(it => selSurah.appendChild(h('option', {value: it.juz + ':' + it.no, text: it.nama})));
   const initKey = (saran.juz || 30) + ':' + (saran.no || 114);
-  if (semuaPilihan.some(it => (it.juz + ':' + it.no) === initKey)) selSurah.value = initKey;
+  const defKey = semuaPilihan.some(it => (it.juz + ':' + it.no) === initKey) ? initKey : (semuaPilihan[0] ? (semuaPilihan[0].juz + ':' + semuaPilihan[0].no) : '30:114');
+  const selSurah = buatSearchSelect(
+    semuaPilihan.map(it => ({ value: it.juz + ':' + it.no, label: it.nama, search: it.nama + ' ' + it.no })),
+    defKey,
+    'Cari nomor atau nama surah...'
+  );
 
   const getCur = () => {
     const [jz, no] = (selSurah.value || '30:114').split(':').map(Number);
@@ -1105,7 +1096,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     inpAk.value = cur.maksAyat;
   };
   syncAyat(saran.ayatMulai || 1);
-  selSurah.onchange = () => syncAyat(1);
+  selSurah.addEventListener('change', () => { syncAyat(1); updateInfoMaks(); });
 
   const chkTuntas = h('input', {type:'checkbox', checked:true});
   const selTipeVal = { v: 'Ziyadah' };
@@ -1135,8 +1126,6 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     infoMaksAyat.textContent = 'Maks ' + cur.maksAyat + ' ayat';
   };
   updateInfoMaks();
-  const oldOnChange = selSurah.onchange;
-  selSurah.onchange = () => { oldOnChange(); updateInfoMaks(); };
 
   const inpTgl = h('input', {type:'date', class:'input', value: p.hariIni || state.hariIni || ''});
   const inpCat = h('input', {type:'text', class:'input', placeholder:'Catatan simakan (opsional)'});
@@ -1624,10 +1613,13 @@ function tampilSiswaTahfidz(p) {
     }
     (refT.juz30 || []).forEach(it => semuaPilihan.push({ juz: 30, no: it.no, nama: it.no + '. ' + it.nama + ' (' + it.maksAyat + ' ayat)' + (it.wajib ? ' ' : ''), maksAyat: it.maksAyat }));
 
-    const selSurah = h('select', {class:'input'});
-    semuaPilihan.forEach(it => selSurah.appendChild(h('option', {value: it.juz + ':' + it.no, text: it.nama})));
     const initKey = (saran.juz || 30) + ':' + (saran.no || 114);
-    if (semuaPilihan.some(it => (it.juz + ':' + it.no) === initKey)) selSurah.value = initKey;
+    const defKey = semuaPilihan.some(it => (it.juz + ':' + it.no) === initKey) ? initKey : (semuaPilihan[0] ? (semuaPilihan[0].juz + ':' + semuaPilihan[0].no) : '30:114');
+    const selSurah = buatSearchSelect(
+      semuaPilihan.map(it => ({ value: it.juz + ':' + it.no, label: it.nama, search: it.nama + ' ' + it.no })),
+      defKey,
+      'Cari nomor atau nama surah...'
+    );
 
     const getCur = () => {
       const [jz, no] = (selSurah.value || '30:114').split(':').map(Number);
@@ -1645,7 +1637,7 @@ function tampilSiswaTahfidz(p) {
       infoMaks.textContent = 'Maks ' + cur.maksAyat + ' ayat';
     };
     syncAyat(saran.ayatMulai || 1);
-    selSurah.onchange = () => syncAyat(1);
+    selSurah.addEventListener('change', () => syncAyat(1));
 
     const mkAyatStep = (inp) => {
       const step = (d) => {
@@ -1862,21 +1854,18 @@ function renderMonitoringAdminTahfidz(el, p) {
   const maksDist = Math.max(1, ...dist);
 
   // 1. Bar Filter Kelas (identik Tahsin)
-  const selFilterKelas = h('select', {
-    style:'font-size:.84rem;padding:6px 12px;border:1px solid var(--garis);border-radius:10px;background:#FFF;font-weight:600;cursor:pointer',
-    onchange: () => {
-      state.filterKelasGrafik = selFilterKelas.value;
-      state.batangTahfidzTerpilih = null;
-      state.kartuTahfidzAktif = null;
-      renderMonitoringAdminTahfidz(el, p);
-    }
-  },
-    h('option', {value:'', text:'Semua Kelas (' + (p.siswa || []).length + ' Siswa)', selected: !klsFilter}),
+  const opsiKelasTf = [{ value:'', label:'Semua Kelas (' + (p.siswa || []).length + ' Siswa)', search:'semua kelas' }].concat(
     daftarKelasSiswa.map(k => {
       const jmlK = (p.siswa || []).filter(s => s.kelas === k).length;
-      return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: klsFilter === k});
+      return { value: k, label: 'Kelas ' + k + ' (' + jmlK + ' siswa)', search: 'kelas ' + k };
     })
   );
+  const selFilterKelas = buatSearchSelect(opsiKelasTf, klsFilter || '', 'Cari kelas...', (val) => {
+    state.filterKelasGrafik = val;
+    state.batangTahfidzTerpilih = null;
+    state.kartuTahfidzAktif = null;
+    renderMonitoringAdminTahfidz(el, p);
+  }, 'max-width:240px');
 
   const barFilterKelas = h('div', {
     style:'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:8px 14px;background:#F8FAFC;border:1.5px solid var(--garis);border-radius:12px'
