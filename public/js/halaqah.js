@@ -285,7 +285,7 @@ function renderHalaqahAdmin(el, p) {
           h('span', {class:'halaqah-pos', text: rt.lulusWajib + '/25'}),
           badgeDone,
           badgeEdit,
-          h('button', {type:'button', class:'tautan', style:'font-size:.74rem;color:var(--biru);text-decoration:underline;cursor:pointer;padding:0 4px', text:'📋 Multi', title:'Pilih banyak surah sekaligus', onclick:() => bukaModalSiswaTahfidz(s.nis, true)})
+          h('button', {type:'button', class:'tautan', style:'font-size:.74rem;color:var(--biru);text-decoration:underline;cursor:pointer;padding:0 4px', text:'Multi', title:'Pilih banyak surah sekaligus', onclick:() => bukaModalSiswaTahfidz(s.nis, true)})
         );
         const controls = h('div', {class:'halaqah-controls tf-halaqah-controls'},
           selSurah,

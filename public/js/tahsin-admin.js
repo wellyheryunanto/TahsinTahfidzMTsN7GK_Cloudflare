@@ -149,7 +149,7 @@ function bukaModalBatchWA(p, daftarNis) {
   const renderAntrean = () => {
     if (indexAntrean >= targetSiswa.length) {
       $('modal').replaceChildren(h('div', {class:'lembar', style:'max-width:480px;text-align:center;padding:28px 20px'},
-        h('div', {style:'font-size:3.5rem;margin-bottom:8px'}, '✅'),
+        h('div', {style:'display:inline-flex;color:var(--hijau);margin-bottom:10px', html:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'}),
         h('h2', {text:'Pengiriman WA Selesai!'}),
         h('p', {class:'petunjuk', style:'margin:10px 0 20px', text:'Seluruh ' + targetSiswa.length + ' wali siswa yang dipilih telah selesai diproses.'}),
         h('button', {class:'tombol blok-penuh', type:'button', text:'Selesai & Tutup', onclick: () => {
@@ -181,7 +181,7 @@ function bukaModalBatchWA(p, daftarNis) {
 
     const infoNomor = nomor
       ? h('span', {style:'color:var(--hijau-tua);font-weight:700'}, 'WA: +' + nomor)
-      : h('span', {style:'color:var(--merah);font-weight:700'}, '⚠️ Nomor WA Belum Ada');
+      : h('span', {style:'color:var(--merah);font-weight:700'}, 'Nomor WA Belum Ada');
 
     const isiModal = h('div', {class:'lembar', style:'max-width:540px'},
       h('div', {class:'lembar-atas'},
@@ -215,7 +215,7 @@ function bukaModalBatchWA(p, daftarNis) {
             indexAntrean++;
             renderAntrean();
           }
-        }, 'Buka WA & Kirim (' + (indexAntrean + 1) + '/' + targetSiswa.length + ') ➔'))
+        }, 'Buka WA & Kirim (' + (indexAntrean + 1) + '/' + targetSiswa.length + ')'))
     );
 
     $('modal').replaceChildren(isiModal);
@@ -244,7 +244,7 @@ function buildPanelRincianKartu(siswaList, judulKartu, klsFilter, onTutup) {
   });
 
   const wadahCari = h('div', {style:'position:relative;display:flex;align-items:center;min-width:200px;max-width:340px;flex:1'},
-    h('span', {style:'position:absolute;left:11px;pointer-events:none;font-size:.85rem;color:var(--redup);line-height:1'}, '🔍'),
+    h('span', {style:'position:absolute;left:11px;pointer-events:none;font-size:.85rem;color:var(--redup);line-height:1'}, ''),
     inCariKartu
   );
 
@@ -289,7 +289,7 @@ function buildPanelRincianKartu(siswaList, judulKartu, klsFilter, onTutup) {
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--garis)'},
         h('span', {class:'kecil', style:'font-weight:600'},
           'Menampilkan ' + filtered.length + ' dari ' + siswaList.length + ' siswa' + (klsFilter ? ' • Kelas ' + klsFilter : '')),
-        filtered.length > 4 ? h('span', {class:'kecil', style:'color:var(--redup)'}, '💡 Gulir / scroll kotak di atas untuk melihat semua') : null
+        filtered.length > 4 ? h('span', {class:'kecil', style:'color:var(--redup)'}, 'Gulir / scroll kotak di atas untuk melihat semua') : null
       )
     );
   };
@@ -302,10 +302,10 @@ function buildPanelRincianKartu(siswaList, judulKartu, klsFilter, onTutup) {
   },
     h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px'},
       h('div', {style:'display:flex;align-items:center;gap:8px'},
-        h('span', {style:'font-size:1.15rem'}, '📋'),
+        h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.cetak}),
         h('strong', {style:'font-size:1rem;color:var(--biru-tua)'},
           judulKartu + ' — ' + siswaList.length + ' Siswa' + (klsFilter ? ' • Kelas ' + klsFilter : ''))),
-      h('button', {class:'tombol garis kecil', type:'button', text:'✕ Tutup Rincian', onclick: onTutup})
+      h('button', {class:'tombol garis kecil', type:'button', text:'Tutup Rincian', onclick: onTutup})
     ),
     wadahCari,
     wadahList,
@@ -364,7 +364,7 @@ function renderMonitoringAdmin(el, p) {
     style:'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:8px 14px;background:#F8FAFC;border:1.5px solid var(--garis);border-radius:12px'
   },
     h('div', {style:'display:flex;align-items:center;gap:6px'},
-      h('span', {style:'font-size:.95rem'}, '🏫'),
+      h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.kelola}),
       h('span', {class:'kecil', style:'font-weight:700;color:var(--ink)'}, 'Filter Kelas:')),
     h('div', {style:'display:flex;align-items:center;gap:8px;flex-wrap:nowrap'},
       selFilterKelasGrafik,
@@ -372,7 +372,7 @@ function renderMonitoringAdmin(el, p) {
         ? h('button', {
             class:'tombol garis kecil', type:'button',
             style:'font-size:.8rem;padding:5px 10px;white-space:nowrap;flex-shrink:0',
-            text:'✕ Reset',
+            text:'Reset',
             onclick: () => {
               state.filterKelasGrafik = '';
               state.batangGrafikTerpilih = null;
@@ -414,12 +414,12 @@ function renderMonitoringAdmin(el, p) {
     },
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px'},
         h('div', {style:'display:flex;align-items:center;gap:8px'},
-          h('span', {style:'font-size:1.1rem'}, '📌'),
+          h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.monitoring}),
           h('strong', {style:'font-size:1rem;color:var(--biru-tua)', text:'Daftar Siswa di Tahap ' + labelTahap + ' (' + siswaBatang.length + ' Siswa' + (state.filterKelasGrafik ? ' • Kelas ' + state.filterKelasGrafik : '') + ')'})),
         h('button', {
           class:'tombol garis kecil',
           type:'button',
-          text:'✕ Tutup Rincian',
+          text:'Tutup Rincian',
           onclick: () => {
             state.batangGrafikTerpilih = null;
             renderMonitoringAdmin(el, p);
@@ -520,7 +520,7 @@ function renderMonitoringAdmin(el, p) {
     });
 
     const wadahCari = h('div', {style:'position:relative;display:flex;align-items:center;min-width:210px;max-width:320px;flex:1'},
-      h('span', {style:'position:absolute;left:11px;pointer-events:none;font-size:.85rem;color:var(--redup);line-height:1'}, '🔍'),
+      h('span', {style:'position:absolute;left:11px;pointer-events:none;font-size:.85rem;color:var(--redup);line-height:1'}, ''),
       inCariPerhatian
     );
 
@@ -670,7 +670,7 @@ function renderMonitoringAdmin(el, p) {
         h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--oranye-100)'},
           h('span', {class:'kecil', style:'color:var(--oranye-teks);font-weight:600'},
             'Menampilkan ' + filtered.length + ' siswa perlu perhatian' + (klsFilter ? ' (Kelas ' + klsFilter + ')' : '')),
-          filtered.length > 3 ? h('span', {class:'kecil', style:'color:var(--redup)'}, '💡 Gulir / scroll kotak di atas untuk melihat seluruh siswa') : null
+          filtered.length > 3 ? h('span', {class:'kecil', style:'color:var(--redup)'}, 'Gulir / scroll kotak di atas untuk melihat seluruh siswa') : null
         )
       );
     };
@@ -684,7 +684,7 @@ function renderMonitoringAdmin(el, p) {
       class: 'tombol garis kecil',
       type: 'button',
       style: 'font-weight:700;color:var(--oranye-teks);border-color:#FED7AA;background:#FFF;',
-      text: '✕ Tutup Panel',
+      text: 'Tutup Panel',
       onclick: () => {
         state.subTabMonitoring = null;
         renderMonitoringAdmin(el, p);
@@ -717,7 +717,7 @@ function renderMonitoringAdmin(el, p) {
           class: 'tombol garis kecil',
           type: 'button',
           style: 'font-weight:700;',
-          text: '✕ Tutup Panel',
+          text: 'Tutup Panel',
           onclick: () => {
             state.subTabMonitoring = null;
             renderMonitoringAdmin(el, p);
@@ -731,7 +731,7 @@ function renderMonitoringAdmin(el, p) {
     class: 'tombol garis kecil',
     type: 'button',
     style: 'font-weight:700;',
-    text: '✕ Tutup Panel',
+    text: 'Tutup Panel',
     onclick: () => {
       state.subTabMonitoring = null;
       renderMonitoringAdmin(el, p);
@@ -993,7 +993,7 @@ function renderPlottingAdmin(el, p) {
             class:'tombol kecil',
             type:'button',
             style:'min-height:36px;padding:0 12px;font-size:.82rem',
-            text:'✓ Tugaskan',
+            text:'Tugaskan',
             onclick: async () => {
               const idG = selGuruInline.value;
               if (!idG) { toast('Pilih guru terlebih dahulu.'); return; }
@@ -1004,7 +1004,7 @@ function renderPlottingAdmin(el, p) {
                 const nisLama = guruTarget ? (p.siswa.filter(s2 => s2.idGuru === idG).map(s2 => s2.nis)) : [];
                 const nisKirim = Array.from(new Set([...nisLama, s.nis]));
                 const res = await run('apiPlottingBimbingan', state.identitas.NIP || state.identitas.ID_Guru, state.sandi, idG, nisKirim);
-                toast('✅ ' + s.nama + ' berhasil ditugaskan ke ' + (guruTarget ? guruTarget.nama : 'guru'));
+                toast(s.nama + ' berhasil ditugaskan ke ' + (guruTarget ? guruTarget.nama : 'guru'));
                 chipSiswaTerbuka = null;
                 tampilAdmin(res);
               } catch (e) { toast(e.message); }
@@ -1027,11 +1027,11 @@ function renderPlottingAdmin(el, p) {
   const bannerTanpaGuru = siswaTanpaGuru.length > 0
     ? h('div', {class:'panel', style:'background:var(--oranye-50);border-left:4px solid var(--oranye-tua);margin-bottom:16px;padding:14px'},
         h('div', {style:'display:flex;align-items:center;gap:8px'},
-          h('strong', {style:'color:var(--oranye-teks);font-size:1rem', text:'⚠️ Perhatian: ' + siswaTanpaGuru.length + ' Siswa Belum Memiliki Pembimbing Tahsin!'})),
+          h('strong', {style:'color:var(--oranye-teks);font-size:1rem', text:'Perhatian: ' + siswaTanpaGuru.length + ' Siswa Belum Memiliki Pembimbing Tahsin!'})),
         h('p', {class:'kecil', style:'margin:4px 0 8px;color:var(--oranye-teks)'}, 'Klik nama siswa di bawah untuk langsung menugaskan guru pembimbing:'),
         wadahChipSiswa)
     : h('div', {class:'panel', style:'background:var(--hijau-muda);border-left:4px solid var(--hijau);margin-bottom:16px;padding:12px 16px'},
-        h('strong', {style:'color:var(--hijau-tua);font-size:.95rem', text:'✅ Luar Biasa! Seluruh Siswa (' + p.siswa.length + ' Siswa) Telah Memiliki Guru Pembimbing.'}));
+        h('strong', {style:'color:var(--hijau-tua);font-size:.95rem', text:'Luar Biasa! Seluruh Siswa (' + p.siswa.length + ' Siswa) Telah Memiliki Guru Pembimbing.'}));
 
   if (siswaTanpaGuru.length > 0) renderChipSiswa();
 
@@ -1474,7 +1474,7 @@ function renderKelolaAdmin(el, p) {
   const selFilterPembimbing = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
     h('option', {value:'', text:'-- Semua Status Pembimbing --'}),
     h('option', {value:'ada', text:'Sudah Ada Pembimbing', selected: state.filterStatusPembimbing === 'ada'}),
-    h('option', {value:'belum', text:'⚠️ Belum Ada Pembimbing', selected: state.filterStatusPembimbing === 'belum'}));
+    h('option', {value:'belum', text:'Belum Ada Pembimbing', selected: state.filterStatusPembimbing === 'belum'}));
 
   const selPerHalSiswa = h('select', {class:'sel-ukuran-hal', style:'width:auto'},
     [10, 25, 50, 'semua'].map(n => h('option', {value:n, text: n === 'semua' ? 'Semua / hal' : n + ' / hal', selected: state.perHalSiswa === n})));
@@ -1513,7 +1513,7 @@ function renderKelolaAdmin(el, p) {
       h('td', {text:s.noWali || '—'}),
       h('td', null, s.idGuru
         ? h('span', {text:s.namaGuru})
-        : h('span', {style:'background:var(--oranye-50);color:var(--oranye-teks);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;border:1px solid var(--oranye-100)'}, '⚠️ Belum Ada Pembimbing')),
+        : h('span', {style:'background:var(--oranye-50);color:var(--oranye-teks);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;border:1px solid var(--oranye-100)'}, 'Belum Ada Pembimbing')),
       h('td', null, h('button', {class:'tautan', type:'button', text:'Edit', onclick:() => bukaFormSiswa(s)}))))
       : [h('tr', null, h('td', {colspan:7, style:'text-align:center;color:var(--redup)', text:'Tidak ada siswa yang cocok.'}))];
 
@@ -1663,7 +1663,7 @@ function renderKelolaAdmin(el, p) {
   },
     h('div', {class: 'admin-section-head'},
       h('div', {class: 'admin-section-judul'},
-        h('span', {class: 'ikon'}, '💾'),
+        h('span', {class:'ikon', style:'display:inline-flex;color:var(--biru)', html:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'}),
         h('span', {text: 'Backup & Restore Data'})
       )
     ),
@@ -1811,8 +1811,8 @@ function renderCetakAdmin(el, p) {
 
   const selStatusKelulusan = h('select', null,
     h('option', {value:'', text:'-- Semua Status Kelulusan --'}),
-    h('option', {value:'belum', text:'⏳ Perlu Percepatan (Belum Lulus)'}),
-    h('option', {value:'lulus', text:'🎓 Memenuhi Syarat Kelulusan'})
+    h('option', {value:'belum', text:'Perlu Percepatan (Belum Lulus)'}),
+    h('option', {value:'lulus', text:'Memenuhi Syarat Kelulusan'})
   );
 
   const wadahJenjang = h('div', {style:'flex:1;min-width:190px'},
@@ -2315,8 +2315,8 @@ function tampilLembarCetakTahunan(el, res) {
       h('tbody', null, h('tr', null,
         h('td', {text: total + ' Siswa'}),
         h('td', {text: siswaAktif + ' Siswa Aktif (' + pctAktif + '%)'}),
-        h('td', {text: totalSetor + ' Setoran (🏠 ' + setorRumah + ' • 🏫 ' + setorMadrasah + ')'}),
-        h('td', {text: (lulusIqro > 0 ? '🏅 ' + lulusIqro + ' Iqro 6 ' : '') + (lulusQuran > 0 ? '👑 ' + lulusQuran + ' Qur\'an' : (lulusIqro === 0 ? '0 Siswa' : ''))})))),
+        h('td', {text: totalSetor + ' Setoran (' + setorRumah + ' • ' + setorMadrasah + ')'}),
+        h('td', {text: (lulusIqro > 0 ? lulusIqro + ' Iqro 6 ' : '') + (lulusQuran > 0 ? lulusQuran + ' Qur\'an' : (lulusIqro === 0 ? '0 Siswa' : ''))})))),
     h('table', {class:'tabel-cetak'},
       h('thead', null, h('tr', null,
         ['No','NIS','Nama Siswa','Kelas','Pembimbing','Posisi Awal Periode','Posisi Akhir Periode','Peningkatan','Setoran Rumah','Halaqah Madrasah','Capaian Lencana','Predikat'].map(t => h('th', {text:t})))),
@@ -2376,8 +2376,8 @@ function tampilLembarCetakBulanan(el, res) {
     let ketAkhir = s.posAkhir && s.posAkhir.label ? s.posAkhir.label : '—';
 
     let badgeProgres = s.progres || 'Tetap';
-    if (s.khatamQuranBulan) badgeProgres = '👑 ' + badgeProgres;
-    else if (s.khatamIqroBulan) badgeProgres = '🏅 ' + badgeProgres;
+    if (s.khatamQuranBulan) badgeProgres = badgeProgres;
+    else if (s.khatamIqroBulan) badgeProgres = badgeProgres;
 
     let txtRumah = s.setorRumahCount > 0 ? (s.setorRumahCount + 'x (' + s.setorRumahHari + ' hari)') : '—';
     let txtMadrasah = s.setorMadrasahCount > 0 ? (s.setorMadrasahCount + 'x hadir') : '—';
@@ -2439,8 +2439,8 @@ function tampilLembarCetakBulanan(el, res) {
       h('tbody', null, h('tr', null,
         h('td', {text: total + ' Siswa'}),
         h('td', {text: siswaAktif + ' Siswa Aktif (' + pctAktif + '%)'}),
-        h('td', {text: totalSetor + ' Setoran (🏠 ' + setorRumah + ' • 🏫 ' + setorMadrasah + ')'}),
-        h('td', {text: (lulusIqro > 0 ? '🏅 ' + lulusIqro + ' Iqro 6 ' : '') + (lulusQuran > 0 ? '👑 ' + lulusQuran + ' Qur\'an' : (lulusIqro === 0 ? '0 Siswa' : ''))})))),
+        h('td', {text: totalSetor + ' Setoran (' + setorRumah + ' • ' + setorMadrasah + ')'}),
+        h('td', {text: (lulusIqro > 0 ? lulusIqro + ' Iqro 6 ' : '') + (lulusQuran > 0 ? lulusQuran + ' Qur\'an' : (lulusIqro === 0 ? '0 Siswa' : ''))})))),
     h('table', {class:'tabel-cetak'},
       h('thead', null, h('tr', null,
         ['No','NIS','Nama Siswa','Kelas','Pembimbing','Posisi Awal Bulan','Posisi Akhir Bulan','Peningkatan','Setoran Rumah','Halaqah Madrasah','Kelancaran'].map(t => h('th', {text:t})))),

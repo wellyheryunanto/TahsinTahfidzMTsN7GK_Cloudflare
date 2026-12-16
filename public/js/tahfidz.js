@@ -7,10 +7,10 @@ function renderGridTahfidz30_(ring, onPilihSurah) {
   const pelengkap = (ring.gridJuz30 || []).filter(x => !x.wajib);
 
   const buatKartu = (item) => {
-    const labelSt = item.status === 'lulus' ? '✅ Lulus'
-      : item.status === 'cicilan' ? '📖 Ayat ' + item.ayatTertinggi + '/' + item.maksAyat
-      : item.status === 'pending' ? '⏳ Siap Disimak'
-      : item.status === 'revisi' ? '🔁 Ulangi'
+    const labelSt = item.status === 'lulus' ? 'Lulus'
+      : item.status === 'cicilan' ? 'Ayat ' + item.ayatTertinggi + '/' + item.maksAyat
+      : item.status === 'pending' ? 'Siap Disimak'
+      : item.status === 'revisi' ? 'Ulangi'
       : 'Belum';
     return h('button', {
       type: 'button',
@@ -28,17 +28,17 @@ function renderGridTahfidz30_(ring, onPilihSurah) {
 
   return h('div', null,
     h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px'},
-      h('strong', {style:'font-size:.88rem;color:#065F46'}, '🎯 Target Minimal Kelulusan: An-Nas s.d. Al-Balad (' + ring.lulusWajib + '/25 Surah)'),
+      h('strong', {style:'font-size:.88rem;color:#065F46'}, 'Target Minimal Kelulusan: An-Nas s.d. Al-Balad (' + ring.lulusWajib + '/25 Surah)'),
       h('span', {class:'kecil', style:'color:var(--redup)'}, 'Klik kotak surah untuk langsung memilih')
     ),
     h('div', {class:'tahfidz-grid'}, wajib.map(buatKartu)),
     h('div', {style:'margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--garis-kuat)'},
-      h('strong', {style:'font-size:.88rem;color:var(--ink)'}, '🌟 Pelengkap Khatam Juz 30: Al-Fajr s.d. An-Naba\' (' + (ring.lulusJuz30 - ring.lulusWajib) + '/12 Surah)'),
+      h('strong', {style:'font-size:.88rem;color:var(--ink)'}, 'Pelengkap Khatam Juz 30: Al-Fajr s.d. An-Naba\' (' + (ring.lulusJuz30 - ring.lulusWajib) + '/12 Surah)'),
       h('div', {class:'tahfidz-grid'}, pelengkap.map(buatKartu))
     ),
     ring.juz1Terbuka
       ? h('div', {style:'margin-top:16px;padding:12px 14px;border-radius:12px;background:#ECFDF5;border:1.5px solid #10B981'},
-          h('strong', {style:'color:#065F46;display:block;margin-bottom:6px'}, '🔓 Khatam Juz 30! Juz 1 Sudah Terbuka (Setor Per Ayat)'),
+          h('strong', {style:'color:#065F46;display:block;margin-bottom:6px'}, 'Khatam Juz 30! Juz 1 Sudah Terbuka (Setor Per Ayat)'),
           h('div', {style:'display:flex;gap:8px;flex-wrap:wrap'},
             (ring.juz1Progress || []).map(j1 => h('button', {
               type:'button',
@@ -48,12 +48,12 @@ function renderGridTahfidz30_(ring, onPilihSurah) {
             },
               h('div', {class:'t-no'}, h('span', {text:'Juz 1 • QS ' + j1.no}), h('span', {text:'1-' + j1.maksAyat})),
               h('div', {class:'t-nama', text: j1.nama}),
-              h('div', {class:'t-sub', text: j1.status === 'lulus' ? '✅ Tuntas' : 'Ayat ' + j1.ayatTertinggi + '/' + j1.maksAyat})
+              h('div', {class:'t-sub', text: j1.status === 'lulus' ? 'Tuntas' : 'Ayat ' + j1.ayatTertinggi + '/' + j1.maksAyat})
             ))
           )
         )
       : h('div', {style:'margin-top:14px;padding:10px 14px;border-radius:10px;background:#F8FAFC;border:1px dashed #CBD5E1;color:#64748B;font-size:.82rem'},
-          '🔒 Juz 1 (Al-Fatihah & Al-Baqarah 1–141) akan otomatis terbuka setelah seluruh 37 surah Juz 30 tuntas disahkan guru (' + ring.lulusJuz30 + '/37).'
+          'Juz 1 (Al-Fatihah & Al-Baqarah 1–141) akan otomatis terbuka setelah seluruh 37 surah Juz 30 tuntas disahkan guru (' + ring.lulusJuz30 + '/37).'
         )
   );
 }
@@ -67,11 +67,11 @@ function renderTabTahfidzSiswa(p) {
     h('div', null,
       h('strong', {style:'font-size:1.02rem;display:block'},
         tf.memenuhiSyaratKelulusan
-          ? '🎓 Alhamdulillah! Memenuhi Syarat Kelulusan (Tahsin & Tahfidz)'
-          : '🌙 Tahfidz Juz 30 — Target Minimal Al-Balad'
+          ? 'Alhamdulillah! Memenuhi Syarat Kelulusan (Tahsin & Tahfidz)'
+          : 'Tahfidz Juz 30 — Target Minimal Al-Balad'
       ),
       h('div', {style:'font-size:.84rem;opacity:.92;margin-top:4px'},
-        'Tahsin: ' + (tf.lulusTahsin ? '✅ Lulus Iqro\' 6' : '⏳ Belum Khatam Iqro\' 6') +
+        'Tahsin: ' + (tf.lulusTahsin ? 'Lulus Iqro\' 6' : 'Belum Khatam Iqro\' 6') +
         '  •  Tahfidz Wajib: ' + ring.lulusWajib + '/25 Surah (' + ring.persenWajib + '%)' +
         '  •  Khatam Juz 30: ' + ring.lulusJuz30 + '/37'
       )
@@ -112,7 +112,7 @@ function renderTabTahfidzSiswa(p) {
     const daftar = Number(juzVal) === 1 ? (refT.juz1 || []) : (refT.juz30 || []);
     selSurah.innerHTML = '';
     daftar.forEach(s => {
-      const lbl = s.no + '. ' + s.nama + ' (' + s.maksAyat + ' ayat)' + (s.wajib ? ' ★' : '');
+      const lbl = s.no + '. ' + s.nama + ' (' + s.maksAyat + ' ayat)' + (s.wajib ? ' ' : '');
       selSurah.appendChild(h('option', {value: String(s.no), text: lbl}));
     });
     if (pilihNo && daftar.some(s => String(s.no) === String(pilihNo))) {
@@ -140,11 +140,11 @@ function renderTabTahfidzSiswa(p) {
   isiDaftarSurah(selJuz.value, saran.no);
 
   const formCard = h('div', {class:'siswa-card-section', style:'margin-top:16px'},
-    h('h2', {class:'siswa-card-title'}, h('span', null, '📝'), h('span', null, 'Kirim Setoran Hafalan / Muroja\'ah dari Rumah')),
+    h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.setor}), h('span', null, 'Kirim Setoran Hafalan / Muroja\'ah dari Rumah')),
     h('div', {class:'grid-2', style:'gap:10px'},
       h('div', null, h('label', {class:'label'}, 'Juz'), selJuz),
       h('div', null, h('label', {class:'label'}, 'Jenis Setoran'), selTipe),
-      h('div', null, h('label', {class:'label'}, 'Surah (★ Target Kelulusan)'), selSurah),
+      h('div', null, h('label', {class:'label'}, 'Surah (Target Kelulusan)'), selSurah),
       h('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},
         h('div', null, h('label', {class:'label'}, 'Ayat Awal'), inpAyatAwal),
         h('div', null, h('label', {class:'label'}, 'Ayat Akhir'), inpAyatAkhir)
@@ -177,7 +177,7 @@ function renderTabTahfidzSiswa(p) {
           } catch (e) { toast(e.message); }
           finally { busy(false); }
         }
-      }, '📤 Kirim Setoran Tahfidz')
+      }, 'Kirim Setoran Tahfidz')
     )
   );
 
@@ -186,10 +186,10 @@ function renderTabTahfidzSiswa(p) {
     const st = x.statusVerifikasi || 'Disetujui';
     const isPending = st.toLowerCase() === 'pending' || st.toLowerCase() === 'menunggu';
     const badge = isPending
-      ? h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E'}, '⏳ Menunggu Tes Guru')
+      ? h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E'}, 'Menunggu Tes Guru')
       : st === 'Revisi'
-      ? h('span', {class:'badge-status', style:'background:#FEE2E2;color:#991B1B'}, '🔁 Perlu Diulang')
-      : h('span', {class:'badge-status', style:'background:#DCFCE7;color:#166534'}, x.tuntasSurah ? '✅ Lulus Surah' : '✅ Disetujui');
+      ? h('span', {class:'badge-status', style:'background:#FEE2E2;color:#991B1B'}, 'Perlu Diulang')
+      : h('span', {class:'badge-status', style:'background:#DCFCE7;color:#166534'}, x.tuntasSurah ? 'Lulus Surah' : 'Disetujui');
     return h('div', {class:'siswa-riwayat-card'},
       h('div', {class:'siswa-riwayat-tgl'}, h('strong', {text: tglPendek(x.tanggal)}), h('small', {text: x.sumber})),
       h('div', {style:'flex:1'},
@@ -215,13 +215,13 @@ function renderTabTahfidzSiswa(p) {
             } catch (e) { toast(e.message); }
             finally { busy(false); }
           }
-        }, '🗑️ Batalkan') : null
+        }, 'Batalkan') : null
       )
     );
   });
 
   const gridCard = h('div', {class:'siswa-card-section'},
-    h('h2', {class:'siswa-card-title'}, h('span', null, '🗺️'), h('span', null, 'Peta Hafalan Juz 30')),
+    h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.peta}), h('span', null, 'Peta Hafalan Juz 30')),
     renderGridTahfidz30_(ring, (juzPick, noPick) => {
       selJuz.value = String(juzPick);
       isiDaftarSurah(juzPick, noPick);
@@ -230,7 +230,7 @@ function renderTabTahfidzSiswa(p) {
   );
 
   const riwCard = h('div', {class:'siswa-card-section', style:'margin-top:16px'},
-    h('h2', {class:'siswa-card-title'}, h('span', null, '📜'), h('span', null, 'Riwayat Setoran Tahfidz')),
+    h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.riwayat}), h('span', null, 'Riwayat Setoran Tahfidz')),
     riwList.length ? h('div', null, riwList) : h('p', {class:'kecil', style:'color:var(--redup)'}, 'Belum ada setoran tahfidz.')
   );
 
@@ -247,7 +247,7 @@ function renderTabTahfidzGuru(p) {
       const res = await run('apiAntreanVerifikasiTahfidz', state.identitas.ID_Guru || state.identitas.NIP, state.sandi);
       const list = res.antrean || [];
       if (!list.length) {
-        wadahAntrean.replaceChildren(h('p', {class:'kecil', style:'color:var(--redup);padding:10px 0'}, '✅ Tidak ada antrean setoran tahfidz dari rumah.'));
+        wadahAntrean.replaceChildren(h('p', {class:'kecil', style:'color:var(--redup);padding:10px 0'}, 'Tidak ada antrean setoran tahfidz dari rumah.'));
         return;
       }
       wadahAntrean.replaceChildren(h('div', {style:'display:grid;gap:8px'},
@@ -269,7 +269,7 @@ function renderTabTahfidzGuru(p) {
                 } catch (e) { toast(e.message); }
                 finally { busy(false); }
               }
-            }, '✅ Sahkan Lulus'),
+            }, 'Sahkan Lulus'),
             h('button', {
               type:'button', class:'tombol kecil garis', style:'color:#DC2626;border-color:#FCA5A5',
               onclick: async () => {
@@ -283,7 +283,7 @@ function renderTabTahfidzGuru(p) {
                 } catch (e) { toast(e.message); }
                 finally { busy(false); }
               }
-            }, '🔁 Minta Ulangi')
+            }, 'Minta Ulangi')
           )
         ))
       ));
@@ -336,7 +336,7 @@ function renderTabTahfidzGuru(p) {
   if (daftar.length) sinkronSiswa();
 
   const formMadrasah = h('div', {class:'panel', style:'margin-top:16px'},
-    h('h3', {style:'margin:0 0 12px'}, '⚡ Input Cepat Simakan Tahfidz di Madrasah'),
+    h('h3', {style:'margin:0 0 12px'}, 'Input Cepat Simakan Tahfidz di Madrasah'),
     h('div', {class:'grid-2', style:'gap:10px'},
       h('div', null, h('label', {class:'label'}, 'Pilih Santri (Saran Surah Otomatis)'), selSiswa),
       h('div', null, h('label', {class:'label'}, 'Juz'), selJuz),
@@ -374,12 +374,12 @@ function renderTabTahfidzGuru(p) {
           } catch (e) { toast(e.message); }
           finally { busy(false); }
         }
-      }, '💾 Simpan Simakan Tahfidz')
+      }, 'Simpan Simakan Tahfidz')
     )
   );
 
   const tabelProgres = h('div', {class:'panel', style:'margin-top:16px'},
-    h('h3', {style:'margin:0 0 10px'}, '📊 Progres Kelulusan Binaan (Tahsin + Tahfidz)'),
+    h('h3', {style:'margin:0 0 10px'}, 'Progres Kelulusan Binaan (Tahsin + Tahfidz)'),
     h('div', {style:'overflow-x:auto'},
       h('table', {class:'tabel'},
         h('thead', null, h('tr', null, h('th', null, 'Nama'), h('th', null, 'Kelas'), h('th', null, 'Tahsin'), h('th', null, 'Tahfidz (Min. Al-Balad)'), h('th', null, 'Kelulusan'), h('th', null, 'Aksi'))),
@@ -390,15 +390,15 @@ function renderTabTahfidzGuru(p) {
           return h('tr', null,
             h('td', null, h('strong', {text: s.nama})),
             h('td', {text: s.kelas}),
-            h('td', {text: s.lulusTahsin ? '✅ Lulus Iqro\' 6' : s.level.label}),
-            h('td', {text: rt.lulusWajib + '/25 Surah' + (rt.juz1Terbuka ? ' (🔓 Juz 1)' : '')}),
+            h('td', {text: s.lulusTahsin ? 'Lulus Iqro\' 6' : s.level.label}),
+            h('td', {text: rt.lulusWajib + '/25 Surah' + (rt.juz1Terbuka ? ' (Juz 1)' : '')}),
             h('td', null, s.memenuhiSyaratKelulusan
-              ? h('span', {class:'badge-status badge-aktif'}, '🎓 Memenuhi Syarat')
-              : h('span', {class:'badge-status badge-kurang'}, '⏳ Perlu Percepatan')),
+              ? h('span', {class:'badge-status badge-aktif'}, 'Memenuhi Syarat')
+              : h('span', {class:'badge-status badge-kurang'}, 'Perlu Percepatan')),
             h('td', null, s.noWali ? h('a', {
               class:'tombol kecil garis', target:'_blank',
               href:'https://wa.me/' + normWa(s.noWali) + '?text=' + encodeURIComponent(waTeks)
-            }, '💬 WA') : '-')
+            }, 'WA') : '-')
           );
         }))
       )
@@ -406,7 +406,7 @@ function renderTabTahfidzGuru(p) {
   );
 
   return h('div', {class:'guru-fade'},
-    h('div', {class:'panel'}, h('h3', {style:'margin:0'}, '📥 Antrean Verifikasi Tahfidz Daring'), wadahAntrean),
+    h('div', {class:'panel'}, h('h3', {style:'margin:0'}, 'Antrean Verifikasi Tahfidz Daring'), wadahAntrean),
     formMadrasah,
     tabelProgres
   );
@@ -431,8 +431,8 @@ function renderTahfidzAdmin(el, p) {
   selKelas.value = filterKelas;
 
   const selStatus = h('select', {class:'input', style:'max-width:260px'},
-    h('option', {value:'belum'}, '🚨 Perlu Percepatan (Belum Lulus)'),
-    h('option', {value:'lulus'}, '🎓 Memenuhi Syarat Kelulusan'),
+    h('option', {value:'belum'}, 'Perlu Percepatan (Belum Lulus)'),
+    h('option', {value:'lulus'}, 'Memenuhi Syarat Kelulusan'),
     h('option', {value:'semua'}, 'Semua Siswa (' + total + ')')
   );
   selStatus.value = filterStatus;
@@ -455,12 +455,12 @@ function renderTahfidzAdmin(el, p) {
             h('td', null, h('strong', {text: s.nama})),
             h('td', {text: s.kelas}),
             h('td', {text: s.namaGuru || '-'}),
-            h('td', {text: s.lulusTahsin ? '✅ Lulus Iqro\' 6' : s.level.label}),
+            h('td', {text: s.lulusTahsin ? 'Lulus Iqro\' 6' : s.level.label}),
             h('td', {text: rt.lulusWajib + '/25'}),
-            h('td', {text: rt.lulusJuz30 + '/37' + (rt.juz1Terbuka ? ' 🔓' : '')}),
+            h('td', {text: rt.lulusJuz30 + '/37' + (rt.juz1Terbuka ? ' ' : '')}),
             h('td', null, s.memenuhiSyaratKelulusan
-              ? h('span', {class:'badge-status badge-aktif'}, '🎓 Memenuhi Syarat')
-              : h('span', {class:'badge-status badge-kurang'}, '⏳ Percepatan'))
+              ? h('span', {class:'badge-status badge-aktif'}, 'Memenuhi Syarat')
+              : h('span', {class:'badge-status badge-kurang'}, 'Percepatan'))
           );
         }))
       )
@@ -472,14 +472,14 @@ function renderTahfidzAdmin(el, p) {
 
   el.replaceChildren(
     h('div', {class:'grid-4', style:'gap:12px;margin-bottom:14px'},
-      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, '🎓 Memenuhi Syarat'), h('div', {class:'kartu-stat-nilai'}, String(lulusKeduanya)), h('div', {class:'kartu-stat-sub'}, 'Tahsin + Tahfidz tuntas')),
-      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, '🏅 Lulus Tahsin'), h('div', {class:'kartu-stat-nilai'}, String(lulusTahsin)), h('div', {class:'kartu-stat-sub'}, 'Khatam Iqro\' 6')),
-      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, '🌙 Lulus Tahfidz'), h('div', {class:'kartu-stat-nilai'}, String(lulusTahfidz)), h('div', {class:'kartu-stat-sub'}, '25/25 (An-Nas → Al-Balad)')),
-      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, '🔓 Juz 1 Terbuka'), h('div', {class:'kartu-stat-nilai'}, String(bukaJuz1)), h('div', {class:'kartu-stat-sub'}, 'Khatam 37/37 Juz 30'))
+      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, 'Memenuhi Syarat'), h('div', {class:'kartu-stat-nilai'}, String(lulusKeduanya)), h('div', {class:'kartu-stat-sub'}, 'Tahsin + Tahfidz tuntas')),
+      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, 'Lulus Tahsin'), h('div', {class:'kartu-stat-nilai'}, String(lulusTahsin)), h('div', {class:'kartu-stat-sub'}, 'Khatam Iqro\' 6')),
+      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, 'Lulus Tahfidz'), h('div', {class:'kartu-stat-nilai'}, String(lulusTahfidz)), h('div', {class:'kartu-stat-sub'}, '25/25 (An-Nas → Al-Balad)')),
+      h('div', {class:'kartu-stat'}, h('div', {class:'kartu-stat-label'}, 'Juz 1 Terbuka'), h('div', {class:'kartu-stat-nilai'}, String(bukaJuz1)), h('div', {class:'kartu-stat-sub'}, 'Khatam 37/37 Juz 30'))
     ),
     h('div', {class:'panel'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px'},
-        h('h3', {style:'margin:0'}, '🎯 Monitoring Percepatan Kelulusan (Tahsin + Tahfidz)'),
+        h('h3', {style:'margin:0'}, 'Monitoring Percepatan Kelulusan (Tahsin + Tahfidz)'),
         h('div', {style:'display:flex;gap:8px;flex-wrap:wrap'}, selKelas, selStatus)
       ),
       wadahTabel
@@ -709,11 +709,11 @@ function tampilGuruTahfidz(p) {
           ),
           h('td', null,
             h('div', {style:'font-weight:700;color:var(--ink);font-size:.9rem'}, rt.lulusWajib + '/25 Surah (Al-Balad)'),
-            rt.juz1Terbuka ? h('div', {style:'margin-top:3px'}, h('span', {class:'lencana iqro', style:'font-size:.7rem;padding:1px 6px'}, '🔓 Juz 1 Terbuka')) : null,
+            rt.juz1Terbuka ? h('div', {style:'margin-top:3px'}, h('span', {class:'lencana iqro', style:'font-size:.7rem;padding:1px 6px'}, 'Juz 1 Terbuka')) : null,
             h('div', {class:'mini-bar', style:'width:90px;margin-top:4px'}, h('i', {style:'width:' + Math.min(100, rt.persenWajib) + '%'}))
           ),
           h('td', {style:'text-align:center'},
-            h('span', {class:badgeCls}, s.lulusTahfidz ? '🎯 Lulus Al-Balad' : '⏳ Percepatan')
+            h('span', {class:badgeCls}, s.lulusTahfidz ? 'Lulus Al-Balad' : 'Percepatan')
           ),
           h('td', {style:'text-align:center;font-size:.85rem'},
             h('strong', {text: rt.lulusJuz30 + '/37'}),
@@ -727,14 +727,14 @@ function tampilGuruTahfidz(p) {
               h('button', {
                 class:'tombol kecil garis',
                 type:'button',
-                text:'📝 Simak',
+                text:'Simak',
                 onclick: () => bukaModalSiswaTahfidz(s.nis)
               }),
               s.noWali ? h('a', {
                 class:'tombol wa-sm',
                 target:'_blank',
                 href:'https://wa.me/' + normWa(s.noWali) + '?text=' + encodeURIComponent(waTeks),
-                text:'💬 WA'
+                text:'WA'
               }) : null
             )
           )
@@ -746,7 +746,7 @@ function tampilGuruTahfidz(p) {
     const inputCari = h('input', {
       class:'binaan-search-input',
       type:'text',
-      placeholder:'🔍 Cari siswa (nama, kelas, NIS)...',
+      placeholder:'Cari siswa (nama, kelas, NIS)...',
       value: state.cariBinaan || '',
       oninput: (e) => {
         state.cariBinaan = e.target.value;
@@ -779,7 +779,7 @@ function tampilGuruTahfidz(p) {
         class:'tombol kecil garis',
         type:'button',
         onclick: () => { state.guruTabAktif = 'dashboard'; tampilGuru(p); }
-      }, '📊 Kembali ke Dashboard')
+      }, 'Kembali ke Dashboard')
     );
 
     return h('div', {class:'guru-fade'},
@@ -814,9 +814,9 @@ function tampilGuruTahfidz(p) {
     const updateCounter = () => {
       _hadirCount = 0; _absenCount = 0;
       listRow.forEach(r => { if (r._isHadir === true) _hadirCount++; else if (r._isHadir === false) _absenCount++; });
-      spanHadir.textContent = '✅ Hadir: ' + _hadirCount;
-      spanAbsen.textContent = '❌ Absen: ' + _absenCount;
-      if (btnSimpanSemua) btnSimpanSemua.textContent = '💾 Simpan (' + _hadirCount + ' hadir)';
+      spanHadir.textContent = 'Hadir: ' + _hadirCount;
+      spanAbsen.textContent = 'Absen: ' + _absenCount;
+      if (btnSimpanSemua) btnSimpanSemua.textContent = 'Simpan (' + _hadirCount + ' hadir)';
     };
 
     p.daftar.forEach((s) => {
@@ -883,7 +883,7 @@ function tampilGuruTahfidz(p) {
       const inpCat = h('input', {type:'text', placeholder:'Catatan (opsional)'});
       const catWrap = h('div', {class:'halaqah-cat-wrap'}, inpCat);
       let catOpen = false;
-      const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'📝 Catatan'});
+      const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'Catatan'});
       catBtn.onclick = () => { catOpen = !catOpen; catWrap.style.maxHeight = catOpen ? '48px' : '0'; catWrap.style.opacity = catOpen ? '1' : '0'; };
 
       const namaRow = h('div', {class:'halaqah-nama'},
@@ -962,7 +962,7 @@ function tampilGuruTahfidz(p) {
       h('div', {class:'halaqah-panel'},
         h('div', {class:'panel'},
           h('div', {class:'halaqah-head'},
-            h('h2', {text:'⚡ Setoran Halaqah Tahfidz'}),
+            h('h2', {text:'Setoran Halaqah Tahfidz'}),
             h('span', {class:'kecil', text: listRow.length + ' siswa binaan'})
           ),
           h('div', {class:'halaqah-toolbar'},
@@ -1007,7 +1007,7 @@ function tampilGuruTahfidz(p) {
                     } catch (e) { toast(e.message); }
                     finally { busy(false); }
                   }
-                }, '✅ Sahkan Lulus'),
+                }, 'Sahkan Lulus'),
                 h('button', {
                   type:'button', class:'tombol kecil garis', style:'color:#DC2626;border-color:#FCA5A5',
                   onclick: async () => {
@@ -1021,16 +1021,16 @@ function tampilGuruTahfidz(p) {
                     } catch (e) { toast(e.message); }
                     finally { busy(false); }
                   }
-                }, '🔁 Minta Ulangi')
+                }, 'Minta Ulangi')
               )
             )
           ))
-        : h('div', {style:'text-align:center;padding:32px;color:var(--redup)'}, '✅ Tidak ada antrean verifikasi tahfidz dari rumah.');
+        : h('div', {style:'text-align:center;padding:32px;color:var(--redup)'}, 'Tidak ada antrean verifikasi tahfidz dari rumah.');
 
       wadah.replaceChildren(
         heroCardGuru,
         h('div', {class:'panel', style:'margin-top:16px'},
-          h('h3', {style:'margin:0 0 12px'}, '📥 Antrean Verifikasi Tahfidz Daring (' + list.length + ')'),
+          h('h3', {style:'margin:0 0 12px'}, 'Antrean Verifikasi Tahfidz Daring (' + list.length + ')'),
           isiPanel
         )
       );
@@ -1114,7 +1114,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   const inpCat = h('input', {type:'text', class:'input', placeholder:'Catatan simakan (opsional)'});
 
   const panelSimakan = h('div', {class:'panel', style:'margin-top:12px'},
-    h('h3', {style:'margin:0 0 12px'}, '📝 Catat Simakan Tahfidz Madrasah'),
+    h('h3', {style:'margin:0 0 12px'}, 'Catat Simakan Tahfidz Madrasah'),
     h('div', {class:'tf-form-grid'},
       h('div', null, h('label', {class:'label'}, 'Surah'), selSurah),
       h('div', null, h('label', {class:'label'}, 'Tipe'), selTipe),
@@ -1146,7 +1146,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
           } catch (e) { toast(e.message); }
           finally { busy(false); }
         }
-      }, '💾 Simpan Simakan')
+      }, 'Simpan Simakan')
     )
   );
 
@@ -1174,10 +1174,10 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     h('option', {value:'Lancar'}, 'Lancar')
   );
   const inpCatMulti = h('input', {type:'text', class:'input', style:'height:34px;font-size:.82rem', placeholder:'Catatan (misal: rekap catatan manual guru)'});
-  const btnSimpanMulti = h('button', {type:'button', class:'tombol kecil', text:'💾 Simpan (0 Surah)'});
+  const btnSimpanMulti = h('button', {type:'button', class:'tombol kecil', text:'Simpan (0 Surah)'});
 
   const refreshGridDanTombol = () => {
-    btnSimpanMulti.textContent = '💾 Simpan (' + terpilihSet.size + ' Surah)';
+    btnSimpanMulti.textContent = 'Simpan (' + terpilihSet.size + ' Surah)';
     const gridEl = renderGridTahfidz30_(ring, (juzPick, noPick) => {
       if (modeMulti && juzPick === 30) {
         const info = (ring.gridJuz30 || []).find(x => x.no === noPick);
@@ -1228,10 +1228,10 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   if (isAdmin) {
     wadahBarMulti.replaceChildren(
       h('div', {style:'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px'},
-        h('span', {class:'kecil', style:'font-weight:700;color:#1E3A8A'}, '⚡ Pilih Cepat:'),
+        h('span', {class:'kecil', style:'font-weight:700;color:#1E3A8A'}, 'Pilih Cepat:'),
         h('button', {
           type:'button', class:'tombol kecil garis',
-          text:'🎯 25 Wajib (s.d. Al-Balad)',
+          text:'25 Wajib (s.d. Al-Balad)',
           onclick: () => {
             (ring.gridJuz30 || []).forEach(it => { if (it.wajib && it.status !== 'lulus') terpilihSet.add(it.no); });
             refreshGridDanTombol();
@@ -1260,13 +1260,13 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   const btnToggleMulti = isAdmin ? h('button', {
     type:'button',
     class:'tombol kecil ' + (modeMulti ? '' : 'garis'),
-    text: modeMulti ? '✕ Tutup Mode' : '☑️ Pilih Banyak Surah',
+    text: modeMulti ? 'Tutup Mode' : 'Pilih Banyak Surah',
     onclick: () => {
       modeMulti = !modeMulti;
       wadahBarMulti.style.display = modeMulti ? 'block' : 'none';
       panelSimakan.style.display = modeMulti ? 'none' : 'block';
       btnToggleMulti.className = 'tombol kecil ' + (modeMulti ? '' : 'garis');
-      btnToggleMulti.textContent = modeMulti ? '✕ Tutup Mode' : '☑️ Pilih Banyak Surah';
+      btnToggleMulti.textContent = modeMulti ? 'Tutup Mode' : 'Pilih Banyak Surah';
       refreshGridDanTombol();
     }
   }) : null;
@@ -1290,7 +1290,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     panelKoreksi = h('div', {class:'panel', style:'margin-top:12px;background:#FFF7ED;border:1.5px solid #FED7AA;display:none'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px'},
         h('h3', {style:'margin:0;color:#9A3412'}, '⏪ Koreksi / Mundurkan Capaian Hafalan'),
-        h('button', {type:'button', class:'tombol kecil garis', text:'✕ Tutup', onclick: () => {
+        h('button', {type:'button', class:'tombol kecil garis', text:'Tutup', onclick: () => {
           koreksiTerbuka = false;
           panelKoreksi.style.display = 'none';
           if (btnToggleKoreksi) btnToggleKoreksi.className = 'tombol kecil garis';
@@ -1338,7 +1338,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
   const riwList = (tf.riwayat || []).slice(0, 15);
   const isi = h('div', {class:'lembar'},
     h('div', {class:'tf-modal-top'},
-      h('span', {class:'badge-status ' + (tf.lulusTahfidz ? 'badge-aktif' : 'badge-kurang')}, tf.lulusTahfidz ? '🎯 Lulus Al-Balad (25/25)' : '⏳ ' + ring.lulusWajib + '/25 Surah'),
+      h('span', {class:'badge-status ' + (tf.lulusTahfidz ? 'badge-aktif' : 'badge-kurang')}, tf.lulusTahfidz ? 'Lulus Al-Balad (25/25)' : '' + ring.lulusWajib + '/25 Surah'),
       h('div', {class:'tf-modal-top-aksi'},
         btnToggleKoreksi,
         h('button', {
@@ -1356,7 +1356,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     panelKoreksi,
     h('div', {class:'panel', style:'margin-top:12px'},
       isAdmin ? h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px'},
-        h('strong', {class:'kecil', style:'color:var(--ink)'}, modeMulti ? '☑️ Pilih Banyak Surah' : '🗺️ Peta Hafalan Juz 30'),
+        h('strong', {class:'kecil', style:'color:var(--ink)'}, modeMulti ? 'Pilih Banyak Surah' : 'Peta Hafalan Juz 30'),
         btnToggleMulti
       ) : null,
       wadahGridPeta,
@@ -1364,7 +1364,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
     ),
     panelSimakan,
     h('div', {class:'panel', style:'margin-top:12px'},
-      h('h3', {style:'margin:0 0 8px'}, '📜 Riwayat Tahfidz Terakhir' + (riwList.length > 5 ? ' (' + riwList.length + ' terbaru • gulir)' : '')),
+      h('h3', {style:'margin:0 0 8px'}, 'Riwayat Tahfidz Terakhir' + (riwList.length > 5 ? ' (' + riwList.length + ' terbaru • gulir)' : '')),
       riwList.length
         ? h('div', {class:'tf-riwayat-scroll'}, riwList.map(x =>
             h('div', {class:'kecil', style:'padding:6px 10px;background:#F8FAFC;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap'},
@@ -1376,7 +1376,7 @@ function tampilModalSiswaTahfidz(p, autoMultiAdmin) {
                   class:'tautan',
                   style:'color:#DC2626;font-size:.76rem;cursor:pointer;padding:2px 4px',
                   title:'Hapus setoran ini',
-                  text:'🗑️',
+                  text:'Hapus',
                   onclick: async () => {
                     if (!confirm('Hapus setoran QS ' + x.namaSurah + ' (' + x.tanggal + ')?')) return;
                     try {
@@ -1416,10 +1416,10 @@ function tampilSiswaTahfidz(p) {
   const tabAktif = (state.siswaTabAktif && ['progres','peta','setor','riwayat'].indexOf(state.siswaTabAktif) >= 0) ? state.siswaTabAktif : 'progres';
 
   const menuSiswaTahfidz = [
-    { id: 'progres', ikon: '📊', label: 'Capaian & Progres' },
-    { id: 'peta',    ikon: '🗺️', label: 'Peta Hafalan' },
-    { id: 'setor',   ikon: '📝', label: 'Setor Mandiri' },
-    { id: 'riwayat', ikon: '📜', label: 'Riwayat Setoran' }
+    { id: 'progres', ikon: SB_ICONS.dashboard, label: 'Capaian & Progres' },
+    { id: 'peta',    ikon: SB_ICONS.peta,      label: 'Peta Hafalan' },
+    { id: 'setor',   ikon: SB_ICONS.setor,     label: 'Setor Mandiri' },
+    { id: 'riwayat', ikon: SB_ICONS.riwayat,   label: 'Riwayat Setoran' }
   ];
 
   buatSidebar();
@@ -1580,7 +1580,7 @@ function tampilSiswaTahfidz(p) {
     if (ring.juz1Terbuka) {
       (refT.juz1 || []).forEach(it => semuaPilihan.push({ juz: 1, no: it.no, nama: 'Juz 1 • ' + it.nama + ' (' + it.maksAyat + ' ayat)', maksAyat: it.maksAyat }));
     }
-    (refT.juz30 || []).forEach(it => semuaPilihan.push({ juz: 30, no: it.no, nama: it.no + '. ' + it.nama + ' (' + it.maksAyat + ' ayat)' + (it.wajib ? ' ★' : ''), maksAyat: it.maksAyat }));
+    (refT.juz30 || []).forEach(it => semuaPilihan.push({ juz: 30, no: it.no, nama: it.no + '. ' + it.nama + ' (' + it.maksAyat + ' ayat)' + (it.wajib ? ' ' : ''), maksAyat: it.maksAyat }));
 
     const selSurah = h('select', {class:'input'});
     semuaPilihan.forEach(it => selSurah.appendChild(h('option', {value: it.juz + ':' + it.no, text: it.nama})));
@@ -1620,9 +1620,9 @@ function tampilSiswaTahfidz(p) {
 
     return h('div', {class:'siswa-fade'},
       h('div', {class:'siswa-card-section'},
-        h('h2', {class:'siswa-card-title'}, h('span', null, '📝'), h('span', null, 'Formulir Setoran Hafalan Mandiri')),
+        h('h2', {class:'siswa-card-title'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.setor}), h('span', null, 'Formulir Setoran Hafalan Mandiri')),
         h('div', {class:'tf-form-grid'},
-          h('div', null, h('label', {class:'label'}, 'Pilih Surah (★ Target Minimal Al-Balad)'), selSurah),
+          h('div', null, h('label', {class:'label'}, 'Pilih Surah (Target Minimal Al-Balad)'), selSurah),
           h('div', null, h('label', {class:'label'}, 'Jenis Setoran'), selTipe),
           h('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},
             h('div', null, h('label', {class:'label'}, 'Ayat Awal'), inpAw),
@@ -1657,7 +1657,7 @@ function tampilSiswaTahfidz(p) {
               } catch (e) { toast(e.message); }
               finally { busy(false); }
             }
-          }, '📤 Kirim Setoran Hafalan')
+          }, 'Kirim Setoran Hafalan')
         )
       )
     );
@@ -1678,20 +1678,20 @@ function tampilSiswaTahfidz(p) {
 
     const pillFilter = h('div', {class:'pill-group', style:'margin-bottom:14px'},
       h('button', {class:'pill-btn' + (fR === '' ? ' aktif' : ''), type:'button', text:'Semua', onclick:() => { state.filterRiwayatTahfidz = ''; tampilSiswa(p); }}),
-      h('button', {class:'pill-btn' + (fR === 'madrasah' ? ' aktif' : ''), type:'button', text:'🏫 Madrasah', onclick:() => { state.filterRiwayatTahfidz = 'madrasah'; tampilSiswa(p); }}),
-      h('button', {class:'pill-btn' + (fR === 'rumah' ? ' aktif' : ''), type:'button', text:'🏠 Rumah', onclick:() => { state.filterRiwayatTahfidz = 'rumah'; tampilSiswa(p); }}),
-      h('button', {class:'pill-btn' + (fR === 'pending' ? ' aktif' : ''), type:'button', text:'⏳ Menunggu', onclick:() => { state.filterRiwayatTahfidz = 'pending'; tampilSiswa(p); }})
+      h('button', {class:'pill-btn' + (fR === 'madrasah' ? ' aktif' : ''), type:'button', text:'Madrasah', onclick:() => { state.filterRiwayatTahfidz = 'madrasah'; tampilSiswa(p); }}),
+      h('button', {class:'pill-btn' + (fR === 'rumah' ? ' aktif' : ''), type:'button', text:'Rumah', onclick:() => { state.filterRiwayatTahfidz = 'rumah'; tampilSiswa(p); }}),
+      h('button', {class:'pill-btn' + (fR === 'pending' ? ' aktif' : ''), type:'button', text:'Menunggu', onclick:() => { state.filterRiwayatTahfidz = 'pending'; tampilSiswa(p); }})
     );
 
     const cards = riwFiltered.map(x => {
       const st = x.statusVerifikasi || 'Disetujui';
       const isPending = st.toLowerCase() === 'pending' || st.toLowerCase() === 'menunggu';
-      const badgeSumber = h('span', {class:'badge-sumber ' + (x.sumber === 'Madrasah' ? 'madrasah' : 'rumah')}, x.sumber === 'Madrasah' ? '🏫 Madrasah' : '🏠 Rumah');
+      const badgeSumber = h('span', {class:'badge-sumber ' + (x.sumber === 'Madrasah' ? 'madrasah' : 'rumah')}, x.sumber === 'Madrasah' ? 'Madrasah' : 'Rumah');
       const badgeStatus = isPending
-        ? h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E'}, '⏳ Menunggu Guru')
+        ? h('span', {class:'badge-status', style:'background:#FEF3C7;color:#92400E'}, 'Menunggu Guru')
         : st === 'Revisi'
-        ? h('span', {class:'badge-status', style:'background:#FEE2E2;color:#991B1B'}, '🔁 Muroja\'ah Ulang')
-        : h('span', {class:'badge-status', style:'background:#DCFCE7;color:#166534'}, x.tuntasSurah ? '✅ Lulus Surah' : '✅ Disetujui');
+        ? h('span', {class:'badge-status', style:'background:#FEE2E2;color:#991B1B'}, 'Muroja\'ah Ulang')
+        : h('span', {class:'badge-status', style:'background:#DCFCE7;color:#166534'}, x.tuntasSurah ? 'Lulus Surah' : 'Disetujui');
 
       return h('div', {class:'siswa-riwayat-card'},
         h('div', {class:'siswa-riwayat-tgl'},
@@ -1725,7 +1725,7 @@ function tampilSiswaTahfidz(p) {
               } catch (e) { toast(e.message); }
               finally { busy(false); }
             }
-          }, '🗑️ Batalkan Setoran') : null
+          }, 'Batalkan Setoran') : null
         )
       );
     });
@@ -1733,8 +1733,8 @@ function tampilSiswaTahfidz(p) {
     return h('div', {class:'siswa-fade'},
       h('div', {class:'siswa-card-section'},
         h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px'},
-          h('h2', {class:'siswa-card-title', style:'margin:0'}, h('span', null, '📜'), h('span', null, 'Jejak Rekam & Riwayat Tahfidz')),
-          h('button', {class:'tombol kecil garis', type:'button', onclick: () => { state.siswaTabAktif = 'setor'; tampilSiswa(p); }}, '➕ Tambah Setoran')
+          h('h2', {class:'siswa-card-title', style:'margin:0'}, h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.riwayat}), h('span', null, 'Jejak Rekam & Riwayat Tahfidz')),
+          h('button', {class:'tombol kecil garis', type:'button', onclick: () => { state.siswaTabAktif = 'setor'; tampilSiswa(p); }}, 'Tambah Setoran')
         ),
         pillFilter,
         cards.length
@@ -1798,7 +1798,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       renderMonitoringAdminTahfidz(el, p);
     }
   },
-    h('option', {value:'', text:'🏫 Semua Kelas (' + (p.siswa || []).length + ' Siswa)', selected: !klsFilter}),
+    h('option', {value:'', text:'Semua Kelas (' + (p.siswa || []).length + ' Siswa)', selected: !klsFilter}),
     daftarKelasSiswa.map(k => {
       const jmlK = (p.siswa || []).filter(s => s.kelas === k).length;
       return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: klsFilter === k});
@@ -1809,14 +1809,14 @@ function renderMonitoringAdminTahfidz(el, p) {
     style:'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:8px 14px;background:#F8FAFC;border:1.5px solid var(--garis);border-radius:12px'
   },
     h('div', {style:'display:flex;align-items:center;gap:6px'},
-      h('span', {style:'font-size:.95rem'}, '🏫'),
+      h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.kelola}),
       h('span', {class:'kecil', style:'font-weight:700;color:var(--ink)'}, 'Filter Kelas:')),
     h('div', {style:'display:flex;align-items:center;gap:8px;flex-wrap:nowrap'},
       selFilterKelas,
       klsFilter ? h('button', {
         class:'tombol garis kecil', type:'button',
         style:'font-size:.8rem;padding:5px 10px;white-space:nowrap;flex-shrink:0',
-        text:'✕ Reset',
+        text:'Reset',
         onclick: () => {
           state.filterKelasGrafik = '';
           state.batangTahfidzTerpilih = null;
@@ -1832,7 +1832,7 @@ function renderMonitoringAdminTahfidz(el, p) {
     const inpCari = h('input', {
       type:'search', class:'binaan-search-input',
       style:'width:100%;max-width:340px;margin-bottom:10px',
-      placeholder:'🔍 Cari nama, NIS, kelas, atau pembimbing...'
+      placeholder:'Cari nama, NIS, kelas, atau pembimbing...'
     });
     const wadahList = h('div', {style:'max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px'});
     const lblCount = h('div', {class:'kecil', style:'margin-top:8px;color:var(--redup);font-weight:600'});
@@ -1873,11 +1873,11 @@ function renderMonitoringAdminTahfidz(el, p) {
     return h('div', {style:'margin-top:16px;background:#F8FAFC;border:1.5px solid var(--biru-100);border-radius:14px;padding:14px;animation:fadeInDown .18s ease'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px'},
         h('div', {style:'display:flex;align-items:center;gap:8px'},
-          h('span', {style:'font-size:1.1rem'}, '📋'),
+          h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.cetak}),
           h('strong', {style:'font-size:1rem;color:var(--biru-tua)', text: judul + ' — ' + siswaList.length + ' Siswa' + (klsFilter ? ' • Kelas ' + klsFilter : '')})),
         h('div', {style:'display:flex;gap:8px'},
-          siswaList.length ? h('button', {class:'tombol wa-sm', type:'button', text:'💬 Batch WA', onclick: () => bukaModalBatchWA(p, siswaList.map(x => x.nis))}) : null,
-          h('button', {class:'tombol garis kecil', type:'button', text:'✕ Tutup Rincian', onclick: onTutup})
+          siswaList.length ? h('button', {class:'tombol wa-sm', type:'button', text:'Batch WA', onclick: () => bukaModalBatchWA(p, siswaList.map(x => x.nis))}) : null,
+          h('button', {class:'tombol garis kecil', type:'button', text:'Tutup Rincian', onclick: onTutup})
         )
       ),
       inpCari,
@@ -2002,7 +2002,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       renderMonitoringAdminTahfidz(el, p);
     }
   },
-    h('span', null, '👥 Rekapitulasi Tim Guru'),
+    h('span', null, 'Rekapitulasi Tim Guru'),
     h('span', {style:'font-size:.78rem;padding:2px 8px;border-radius:10px;font-weight:700;background:rgba(0,0,0,.06)'}, guruFiltered.length + ' Guru')
   );
 
@@ -2026,7 +2026,7 @@ function renderMonitoringAdminTahfidz(el, p) {
       renderMonitoringAdminTahfidz(el, p);
     });
   } else if (state.subTabMonitoringTahfidz === 'guru') {
-    const inpCariGuru = h('input', {type:'search', class:'binaan-search-input', style:'max-width:300px', placeholder:'🔍 Cari nama guru atau murid...'});
+    const inpCariGuru = h('input', {type:'search', class:'binaan-search-input', style:'max-width:300px', placeholder:'Cari nama guru atau murid...'});
     const tbodyGuru = h('tbody');
     const renderGuruRows = () => {
       const q = inpCariGuru.value.trim().toLowerCase();
@@ -2061,10 +2061,10 @@ function renderMonitoringAdminTahfidz(el, p) {
 
     panelSubKonten = h('div', {class:'panel', style:'margin-top:16px;animation:fadeInDown .18s ease'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px'},
-        h('h2', {style:'margin:0'}, '👥 Rekapitulasi Pembinaan Tahfidz per Guru'),
+        h('h2', {style:'margin:0'}, 'Rekapitulasi Pembinaan Tahfidz per Guru'),
         h('div', {style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},
           inpCariGuru,
-          h('button', {class:'tombol garis kecil', type:'button', text:'✕ Tutup Rincian', onclick:() => { state.subTabMonitoringTahfidz = null; renderMonitoringAdminTahfidz(el, p); }})
+          h('button', {class:'tombol garis kecil', type:'button', text:'Tutup Rincian', onclick:() => { state.subTabMonitoringTahfidz = null; renderMonitoringAdminTahfidz(el, p); }})
         )
       ),
       h('div', {style:'overflow-x:auto'},
@@ -2213,7 +2213,7 @@ function tampilLembarCetakKelulusan(el, res) {
     h('td', {text:s.nama}),
     h('td', {style:'text-align:center', text:s.kelas}),
     h('td', {text:s.namaGuru}),
-    h('td', {text:(s.lulusTahsin ? '✅ Lulus Iqro\' 6' : '⏳ ' + s.tahsinLabel)}),
+    h('td', {text:(s.lulusTahsin ? 'Lulus Iqro\' 6' : '' + s.tahsinLabel)}),
     h('td', {style:'text-align:center', text:s.tahfidzWajib + '/25 Surah (' + s.tahfidzJuz30 + '/37 Juz 30)'}),
     h('td', {style:'text-align:center;font-weight:700', text:s.memenuhiSyarat ? 'MEMENUHI SYARAT' : 'BELUM MEMENUHI'})
   ));

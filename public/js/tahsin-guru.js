@@ -182,7 +182,7 @@ function tampilGuru(p) {
               h('span', {text:'NIS: ' + s.nis}),
               s.noWali ? h('span', {style:'margin-left:8px', text:'• WA: ' + s.noWali}) : null
             ),
-            s.perhatian ? h('div', {style:'color:#B45309;font-size:.78rem;font-weight:600;margin-top:3px'}, '⚠️ ' + s.alasan) : null
+            s.perhatian ? h('div', {style:'color:#B45309;font-size:.78rem;font-weight:600;margin-top:3px'}, s.alasan) : null
           ),
           h('td', {style:'text-align:center'},
             h('span', {style:'display:inline-block;padding:2px 8px;background:var(--biru-50);color:var(--biru-tua);font-weight:700;border-radius:6px;font-size:.85rem'}, s.kelas)
@@ -829,7 +829,7 @@ function tampilGuru(p) {
       wrap.replaceChildren(
         h('div', {class:'siswa-card-section'},
           h('h2', {class:'siswa-card-title'},
-            h('span', {style:'font-size:1.3rem'}, '📥'),
+            h('span', {style:'display:inline-flex;color:var(--biru)', html: SB_ICONS.verifikasi}),
             h('span', {text:'Verifikasi Setoran Daring'})
           ),
           h('p', {class:'petunjuk'}, total
@@ -838,7 +838,7 @@ function tampilGuru(p) {
           batchBar,
           kartuVerif.length
             ? h('div', null, kartuVerif)
-            : h('div', {style:'text-align:center;padding:36px;color:var(--hijau);font-weight:700;background:#F0FDF4;border-radius:14px'}, '✅ Antrean kosong')
+            : h('div', {style:'text-align:center;padding:36px;color:var(--hijau);font-weight:700;background:#F0FDF4;border-radius:14px'}, 'Antrean kosong')
         )
       );
     } catch (e) {
@@ -871,7 +871,7 @@ function tampilGuru(p) {
       kartuList.length
         ? h('div', {class:'grid-kartu', style:'margin-top:12px'}, kartuList)
         : h('div', {style:'text-align:center;padding:36px;color:var(--redup);background:var(--putih);border-radius:16px;border:1.5px dashed var(--garis);margin-top:12px'},
-            h('div', {style:'font-size:2rem;margin-bottom:8px'}, '📖'),
+            h('div', {style:'display:inline-flex;color:var(--redup);margin-bottom:8px', html: SB_ICONS.tahsin}),
             h('p', {style:'font-weight:600;margin:0'}, 'Tidak ada siswa pada filter ini.')
           )
     );
@@ -919,7 +919,7 @@ function tampilModalSiswa(p) {
   const idGuru = state.identitas.ID_Guru || 'ADM01';
 
   const bannerKhatamIqro = r.khatamIqro ? h('div', {class:'panel-apresiasi iqro'},
-    h('div', {style:'font-size:1.8rem;line-height:1'}, '🏅'),
+    h('div', {style:'color:#047857;display:flex;align-items:center;flex:none'}, h('span', {html:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'})),
     h('div', null,
       h('strong', {style:'color:#065F46;font-size:.95rem;display:block'}, 'Alhamdulillah! Telah Lulus Seluruh Jilid Iqro\''),
       h('p', {class:'kecil', style:'color:#047857;margin:2px 0 0'}, 'Siswa telah menuntaskan Iqro\' 1 s.d. 6 dan melangkah ke jenjang Al-Qur\'an.'))
@@ -934,7 +934,7 @@ function tampilModalSiswa(p) {
 
   const hariElModal = r.hari7 ? h('div', {class:'hari'}, r.hari7.map((d, i) =>
     h('div', {class:i === r.hari7.length - 1 ? 'ini' : ''},
-      h('span', {class:'titik' + (d.ada ? ' selesai' : ''), text:d.ada ? '✓' : ''}),
+      h('span', {class:'titik' + (d.ada ? ' selesai' : ''), text:d.ada ? '' : ''}),
       h('b', {text:hariDari(d.t)})))) : null;
 
   const formMadrasah = buatFormSetoran({
@@ -1004,8 +1004,8 @@ function tampilModalSiswa(p) {
       p.riwayat && p.riwayat.length ? h('ul', {class:'buku'}, p.riwayat.map(x => {
         const pos = x.jenis === "Iqro'" ? "Iqro' " + x.jilid + ' hal. ' + x.halaman : x.surah + ' ayat ' + x.ayat + (x.juz ? ' (Juz ' + x.juz + ')' : '');
         const badgeSumber = x.sumber === 'Madrasah'
-          ? h('span', {class:'sumber-tag madrasah'}, '🏫 Madrasah')
-          : h('span', {class:'sumber-tag rumah'}, '🏠 Rumah');
+          ? h('span', {class:'sumber-tag madrasah'}, 'Madrasah')
+          : h('span', {class:'sumber-tag rumah'}, 'Rumah');
 
         return h('li', null,
           h('div', {class:'tgl'}, tglPendek(x.tanggal), h('small', {text:hariDari(x.tanggal)})),

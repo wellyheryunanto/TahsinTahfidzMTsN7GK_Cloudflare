@@ -589,8 +589,8 @@ function kirimWA(noWali, namaSiswa, status, levelLabel) {
 // Komponen Posisi & Jalur
 function posisiBesar(lv, khatamIqro, khatamQuran) {
   const lencanaList = [];
-  if (khatamIqro) lencanaList.push(h('span', {class:'lencana iqro'}, '🏅 Khatam Iqro\' (Target Pokok)'));
-  if (khatamQuran) lencanaList.push(h('span', {class:'lencana quran'}, '👑 Khatam Al-Qur\'an'));
+  if (khatamIqro) lencanaList.push(h('span', {class:'lencana iqro'}, 'Khatam Iqro\' (Target Pokok)'));
+  if (khatamQuran) lencanaList.push(h('span', {class:'lencana quran'}, 'Khatam Al-Qur\'an'));
 
   let teksPos = '';
   if (lv.tahap === 'iqro') teksPos = lv.hal > 0 ? "Iqro' " + lv.jilid + ', halaman ' + lv.hal : "Iqro' " + lv.jilid + ' (baru mulai)';
@@ -608,7 +608,7 @@ function jalur(lv) {
   const stasiun = h('ol', {class:'stasiun'}, LANGKAH.map((t, i) => {
     const st = i < idx ? 'selesai' : i === idx ? 'kini' : 'nanti';
     return h('li', {class:st},
-      h('span', {class:'titik' + (st === 'selesai' ? ' selesai' : ''), text: st === 'selesai' ? '✓' : ''}),
+      h('span', {class:'titik' + (st === 'selesai' ? ' selesai' : ''), text: st === 'selesai' ? '' : ''}),
       h('span', {style:'font-size:.8rem', text: i < 6 ? String(i + 1) : "Qur'an"}));
   }));
   const el = h('div', {class:'jalur'}, h('div', {class:'rel'}, isi), stasiun);
@@ -739,13 +739,13 @@ function renderMatriks(lv, riwayat, onPilihHal, opsi) {
       h('button', {
         class:'matriks-tab' + (tabMode === 'quran' ? ' aktif' : ''),
         type:'button',
-        text:'📖 Tracker Al-Qur\'an (30 Juz)',
+        text:'Tracker Al-Qur\'an (30 Juz)',
         onclick:() => { tabMode = 'quran'; renderIsi(); }
       }),
       h('button', {
         class:'matriks-tab' + (tabMode === 'iqro' ? ' aktif' : ''),
         type:'button',
-        text:'🏅 Peta 32 Halaman Iqro\' (Lulus)',
+        text:'Peta 32 Halaman Iqro\' (Lulus)',
         onclick:() => { tabMode = 'iqro'; renderIsi(); }
       })
     ) : null;
@@ -765,7 +765,7 @@ function renderMatriks(lv, riwayat, onPilihHal, opsi) {
 
       const kidsQ = [
         h('div', {class:'matriks-header'},
-          h('h3', null, '👑 Tracker 30 Juz Al-Qur\'an'),
+          h('h3', null, 'Tracker 30 Juz Al-Qur\'an'),
           h('span', {class:'kecil', text:'Posisi: ' + (lv.label || 'Juz ' + curJuz)})),
         tabModeBar,
         h('div', {class:'juz-grid'}, juzBoxes),
@@ -780,7 +780,7 @@ function renderMatriks(lv, riwayat, onPilihHal, opsi) {
 
     const tabsJilid = [1, 2, 3, 4, 5, 6].map(j => {
       const isCur = lv.tahap === 'iqro' && lv.jilid === j;
-      const label = 'Jilid ' + j + (isCur ? ' 🎯' : '');
+      const label = 'Jilid ' + j + (isCur ? ' (Aktif)' : '');
       return h('button', {
         class:'matriks-tab' + (jilidAktif === j ? ' aktif' : ''),
         type:'button',
@@ -891,7 +891,7 @@ function renderMatriks(lv, riwayat, onPilihHal, opsi) {
 
     const kidsI = [
       h('div', {class:'matriks-header'},
-        h('h3', null, '🎯 Peta Progres Iqro\' (32 Halaman)'),
+        h('h3', null, 'Peta Progres Iqro\' (32 Halaman)'),
         h('span', {class:'kecil', text: petunjukPeta})),
       tabModeBar,
       h('div', {class:'matriks-tab-grup'}, tabsJilid),
