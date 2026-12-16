@@ -7,6 +7,10 @@
 import { str_ } from './util.js';
 import { authSiswa_, authPendidik_, authAdmin_ } from './auth.js';
 import { statistikLogin, paketSiswa_, paketGuru_, paketAdmin_ } from './paket.js';
+import {
+  apiSimpanSetoran, apiHapusSetoranPending, apiSetoranMadrasah, apiBatchSetoranMadrasah,
+  apiAntreanVerifikasi, apiVerifikasiSetoran, apiTambahCatatan, apiDetailSiswa
+} from './setoran.js';
 
 export const PORTED = {
   apiStatistikLogin: async ({ db }) => statistikLogin(db),
@@ -32,7 +36,17 @@ export const PORTED = {
   apiPaketAdmin: async ({ db, args }) => {
     await authAdmin_(db, args[0], args[1]);
     return paketAdmin_(db);
-  }
+  },
+
+  // --- Setoran Tahsin (jalur tulis) ---
+  apiSimpanSetoran: ({ db, args }) => apiSimpanSetoran(db, args[0], args[1], args[2]),
+  apiHapusSetoranPending: ({ db, args }) => apiHapusSetoranPending(db, args[0], args[1], args[2]),
+  apiSetoranMadrasah: ({ db, args }) => apiSetoranMadrasah(db, args[0], args[1], args[2], args[3]),
+  apiBatchSetoranMadrasah: ({ db, args }) => apiBatchSetoranMadrasah(db, args[0], args[1], args[2]),
+  apiAntreanVerifikasi: ({ db, args }) => apiAntreanVerifikasi(db, args[0], args[1]),
+  apiVerifikasiSetoran: ({ db, args }) => apiVerifikasiSetoran(db, args[0], args[1], args[2]),
+  apiTambahCatatan: ({ db, args }) => apiTambahCatatan(db, args[0], args[1], args[2], args[3]),
+  apiDetailSiswa: ({ db, args }) => apiDetailSiswa(db, args[0], args[1], args[2])
 };
 
 export const PORTED_NAMES = Object.keys(PORTED);

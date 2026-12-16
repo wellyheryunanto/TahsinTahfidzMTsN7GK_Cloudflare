@@ -27,6 +27,7 @@ wrangler.jsonc     -> konfigurasi Worker + static assets
 | `meta.js` | Peta kolom aplikasi <-> kolom Supabase |
 | `auth.js` | Login santri & pendidik (salinan `auth*_` di Code.gs) |
 | `paket.js` | `paketSiswa_`, `paketGuru_`, `paketAdmin_`, statistik login |
+| `setoran.js` | Setoran Tahsin: validasi, simpan, hapus pending, verifikasi |
 | `ringkas.js` | Ringkasan Tahsin & Tahfidz, evaluasi kelulusan |
 | `ref.js` | Posisi Iqro'/Al-Qur'an, referensi surah & juz |
 | `quran.js` | Data 114 surah + jumlah ayat + awal juz (disalin dari Code.gs) |
@@ -80,8 +81,12 @@ Kalau dikosongkan, Worker hanya melayani fungsi yang sudah dipindahkan.
 | `apiStatistikLogin` | **Worker -> Supabase** |
 | `apiLoginSiswa`, `apiLoginPendidik` | **Worker -> Supabase** |
 | `apiPaketGuru`, `apiPaketAdmin` | **Worker -> Supabase** |
-| Setoran, verifikasi, catatan, laporan | lewat jembatan GAS |
-| Port penuh ke Supabase langsung | sedang berjalan |
+| `apiSimpanSetoran`, `apiHapusSetoranPending` | **Worker -> Supabase** |
+| `apiSetoranMadrasah`, `apiBatchSetoranMadrasah` | **Worker -> Supabase** |
+| `apiAntreanVerifikasi`, `apiVerifikasiSetoran` | **Worker -> Supabase** |
+| `apiDetailSiswa`, `apiTambahCatatan` | **Worker -> Supabase** |
+| Tahfidz (setoran, verifikasi, multi surah) | lewat jembatan GAS |
+| Laporan (harian, bulanan, tahunan, statistik) | lewat jembatan GAS |
 
 ## Catatan keamanan
 

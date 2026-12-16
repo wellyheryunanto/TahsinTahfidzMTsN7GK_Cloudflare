@@ -173,5 +173,9 @@ export function createDb(env) {
     return req(SB_META[nama].table + '?' + filterQuery, 'delete', null, { Prefer: 'return=minimal' });
   }
 
-  return { select, prefetch, rows, insert, patch, remove, fetchAll, req, mapRow: mapRowFromDb_ };
+  function invalidate(nama) {
+    delete cache[nama];
+  }
+
+  return { select, prefetch, rows, insert, patch, remove, fetchAll, req, mapRow: mapRowFromDb_, invalidate };
 }
