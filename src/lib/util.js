@@ -47,9 +47,13 @@ export function hariIni_() {
 }
 
 /** yyyy-MM-dd HH:mm:ss menurut zona waktu Asia/Jakarta. */
-export function waktu_() {
-  const p = fmtParts(WAKTU, new Date());
+export function formatWaktu_(d) {
+  const p = fmtParts(WAKTU, d);
   return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute + ':' + p.second;
+}
+
+export function waktu_() {
+  return formatWaktu_(new Date());
 }
 
 export function tgl_(v) {

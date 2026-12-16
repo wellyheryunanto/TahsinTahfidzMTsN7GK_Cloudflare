@@ -168,6 +168,16 @@ export function createDb(env) {
     return req(SB_META[nama].table + '?' + filterQuery, 'patch', patchObj, { Prefer: 'return=minimal' });
   }
 
+  async function upsert(nama, onConflictCol, rowsObj) {
+    delete cache[nama];
+    return req(
+      SB_META[nama].table + '?on_conflict=' + encodeURIComponent(onConflictCol),
+      'post',
+      rowsObj,
+      { Prefer: 'resolution=merge-duplicates,return=minimal' }
+    );
+  }
+
   async function remove(nama, filterQuery) {
     delete cache[nama];
     return req(SB_META[nama].table + '?' + filterQuery, 'delete', null, { Prefer: 'return=minimal' });
@@ -177,5 +187,5 @@ export function createDb(env) {
     delete cache[nama];
   }
 
-  return { select, prefetch, rows, insert, patch, remove, fetchAll, req, mapRow: mapRowFromDb_, invalidate };
+  return { select, prefetch, rows, insert, patch, upsert, remove, fetchAll, req, mapRow: mapRowFromDb_, invalidate };
 }

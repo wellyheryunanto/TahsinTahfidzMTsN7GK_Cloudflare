@@ -21,6 +21,9 @@ import {
   apiDataLaporanTahfidz, apiDataLaporanBulananTahfidz, apiDataLaporanTahunanTahfidz,
   apiDataLaporanStatistikTahfidz, apiDataLaporanKelulusan
 } from './laporan.js';
+import {
+  apiSimpanGuru, apiSimpanSiswa, apiPlottingBimbingan, apiBackupData, apiRestoreData
+} from './admin.js';
 
 export const PORTED = {
   apiStatistikLogin: async ({ db }) => statistikLogin(db),
@@ -78,7 +81,14 @@ export const PORTED = {
   apiDataLaporanBulananTahfidz: ({ db, args }) => apiDataLaporanBulananTahfidz(db, args[0], args[1], args[2]),
   apiDataLaporanTahunanTahfidz: ({ db, args }) => apiDataLaporanTahunanTahfidz(db, args[0], args[1], args[2]),
   apiDataLaporanStatistikTahfidz: ({ db, args }) => apiDataLaporanStatistikTahfidz(db, args[0], args[1], args[2]),
-  apiDataLaporanKelulusan: ({ db, args }) => apiDataLaporanKelulusan(db, args[0], args[1], args[2])
+  apiDataLaporanKelulusan: ({ db, args }) => apiDataLaporanKelulusan(db, args[0], args[1], args[2]),
+
+  // --- Administrasi: guru, siswa, plotting, backup & restore ---
+  apiSimpanGuru: ({ db, args }) => apiSimpanGuru(db, args[0], args[1], args[2]),
+  apiSimpanSiswa: ({ db, args }) => apiSimpanSiswa(db, args[0], args[1], args[2]),
+  apiPlottingBimbingan: ({ db, args }) => apiPlottingBimbingan(db, args[0], args[1], args[2], args[3]),
+  apiBackupData: ({ db, args }) => apiBackupData(db, args[0], args[1]),
+  apiRestoreData: ({ db, args }) => apiRestoreData(db, args[0], args[1], args[2])
 };
 
 export const PORTED_NAMES = Object.keys(PORTED);

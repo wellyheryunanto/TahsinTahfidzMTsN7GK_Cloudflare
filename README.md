@@ -30,6 +30,7 @@ wrangler.jsonc     -> konfigurasi Worker + static assets
 | `setoran.js` | Setoran Tahsin: validasi, simpan, hapus pending, verifikasi |
 | `tahfidz.js` | Setoran Tahfidz Juz 30/1, verifikasi, multi surah, reset mundur |
 | `laporan.js` | Laporan Tahsin & Tahfidz: harian, bulanan, tahunan, statistik, kelulusan |
+| `admin.js` | CRUD guru/siswa, plotting bimbingan, backup & restore |
 | `ringkas.js` | Ringkasan Tahsin & Tahfidz, evaluasi kelulusan |
 | `ref.js` | Posisi Iqro'/Al-Qur'an, referensi surah & juz |
 | `quran.js` | Data 114 surah + jumlah ayat + awal juz (disalin dari Code.gs) |
@@ -93,7 +94,8 @@ Kalau dikosongkan, Worker hanya melayani fungsi yang sudah dipindahkan.
 | `apiSimpanMultiSurahTahfidz`, `apiHapusSetoranTahfidzPendidik`, `apiResetMundurTahfidz` | **Worker -> Supabase** |
 | Laporan Tahsin (harian, bulanan, tahunan, statistik) | **Worker -> Supabase** |
 | Laporan Tahfidz (bulanan, tahunan, statistik) & Kelulusan | **Worker -> Supabase** |
-| CRUD guru/siswa, plotting bimbingan, backup/restore | lewat jembatan GAS |
+| `apiSimpanGuru`, `apiSimpanSiswa`, `apiPlottingBimbingan` | **Worker -> Supabase** |
+| `apiBackupData`, `apiRestoreData` | **Worker -> Supabase** |
 
 ## Catatan keamanan
 
