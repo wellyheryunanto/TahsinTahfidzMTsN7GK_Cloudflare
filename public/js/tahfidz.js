@@ -2254,21 +2254,145 @@ function tampilLembarCetakTahunanTahfidz(el, res) {
 }
 
 function tampilLembarCetakStatistikTahfidz(el, res) {
-  const rows = (res.rekap || []).map(r => h('tr', null,
-    h('td', {style:'font-weight:700', text:r.tingkat}),
-    h('td', {style:'text-align:center', text:r.total}),
-    h('td', {style:'text-align:center', text:r.belumMulai}),
-    h('td', {style:'text-align:center', text:r.proses1_10}),
-    h('td', {style:'text-align:center', text:r.proses11_24}),
-    h('td', {style:'text-align:center;font-weight:700', text:r.lulusBalad}),
-    h('td', {style:'text-align:center;font-weight:700', text:r.khatamJuz30})
-  ));
+  const tot = res.totalSiswa || 0;
+  const pctProses = tot ? Math.round(((res.totalProses || 0) / tot) * 100) : 0;
+  const pctBalad = tot ? Math.round(((res.totalLulusBalad || 0) / tot) * 100) : 0;
+  const pctKhatam = tot ? Math.round(((res.totalKhatamJuz30 || 0) / tot) * 100) : 0;
+  const sk = res.statusKeaktifan || {};
+
+  let totK7 = 0, totK8 = 0, totK9 = 0, totSemua = 0;
+  const barisJenjang = (res.rekapJenjang || []).map((r, i) => {
+    totK7 += (r.k7 || 0);
+    totK8 += (r.k8 || 0);
+    totK9 += (r.k9 || 0);
+    totSemua += (r.total || 0);
+    const pct = tot ? Math.round((r.total / tot) * 100) : 0;
+    return h('tr', null,
+      h('td', {style:'text-align:center', text: i + 1}),
+      h('td', {style:'font-weight:700', text: r.label}),
+      h('td', {style:'text-align:center', text: r.k7 + ' siswa'}),
+      h('td', {style:'text-align:center', text: r.k8 + ' siswa'}),
+      h('td', {style:'text-align:center', text: r.k9 + ' siswa'}),
+      h('td', {style:'text-align:center;font-weight:700', text: r.total + ' siswa'}),
+      h('td', {style:'text-align:center;font-weight:700', text: pct + '%'})
+    );
+  });
+  barisJenjang.push(
+    h('tr', {style:'background:#F1F5F9;font-weight:800'},
+      h('td', {style:'text-align:center', text:'\u2014'}),
+      h('td', {text:'Total Keseluruhan'}),
+      h('td', {style:'text-align:center', text: totK7 + ' siswa'}),
+      h('td', {style:'text-align:center', text: totK8 + ' siswa'}),
+      h('td', {style:'text-align:center', text: totK9 + ' siswa'}),
+      h('td', {style:'text-align:center', text: totSemua + ' siswa'}),
+      h('td', {style:'text-align:center', text: (totSemua ? 100 : 0) + '%'})
+    )
+  );
+
+  const barisKeaktifan = [
+    { label: 'Aktif', ket: 'Menyetorkan hafalan/muroja\'ah dalam rentang 3 hari terakhir', jml: sk.aktif || 0 },
+    { label: 'Kurang Aktif', ket: 'Setoran terakhir berada di antara 4 sampai 7 hari yang lalu', jml: sk.kurang || 0 },
+    { label: 'Pasif', ket: 'Lebih dari 7 hari tanpa setoran Tahfidz', jml: sk.pasif || 0 },
+    { label: 'Belum Pernah', ket: 'Belum memiliki catatan setoran Tahfidz', jml: sk.belum || 0 }
+  ].map(k => {
+    const pct = tot ? Math.round((k.jml / tot) * 100) : 0;
+    return h('tr', null,
+      h('td', {style:'font-weight:700', text: k.label}),
+      h('td', {text: k.ket}),
+      h('td', {style:'text-align:center;font-weight:700', text: k.jml + ' siswa'}),
+      h('td', {style:'text-align:center;font-weight:700', text: pct + '%'})
+    );
+  });
+  barisKeaktifan.push(
+    h('tr', {style:'background:#F1F5F9;font-weight:800'},
+      h('td', {text:'Total'}),
+      h('td', {text:'Seluruh Santri Terdata'}),
+      h('td', {style:'text-align:center', text: tot + ' siswa'}),
+      h('td', {style:'text-align:center', text: (tot ? 100 : 0) + '%'})
+    )
+  );
+
+  const sa = res.siswaAktif || [];
+  const barisAktif = sa.length ? sa.map((s, i) => {
+    const badgeStatus = s.status === 'aktif'
+      ? h('span', {style:'color:#15803d;font-weight:700'}, 'Aktif')
+      : h('span', {style:'color:#b45309;font-weight:700'}, 'Kurang Aktif');
+    let txtTerakhir = '\u2014';
+    if (s.terakhir) {
+      if (s.jarak === 0) txtTerakhir = 'Hari ini (' + s.terakhir + ')';
+      else if (s.jarak === 1) txtTerakhir = 'Kemarin (' + s.terakhir + ')';
+      else if (s.jarak !== null && s.jarak !== undefined) txtTerakhir = s.jarak + ' hari lalu (' + s.terakhir + ')';
+      else txtTerakhir = s.terakhir;
+    }
+    return h('tr', null,
+      h('td', {style:'text-align:center', text: i + 1}),
+      h('td', {text: s.nis}),
+      h('td', {style:'font-weight:700', text: s.nama}),
+      h('td', {style:'text-align:center', text: s.kelas}),
+      h('td', {text: s.namaGuru}),
+      h('td', {text: s.posisi}),
+      h('td', {style:'text-align:center;font-weight:600', text: s.tujuhHari + ' dari 7 hari'}),
+      h('td', {style:'text-align:center', text: txtTerakhir}),
+      h('td', {style:'text-align:center'}, badgeStatus)
+    );
+  }) : [
+    h('tr', null, h('td', {colspan:9, style:'text-align:center;padding:14px;color:var(--redup)'}, 'Belum ada santri dengan catatan setoran Tahfidz dalam 7 hari terakhir.'))
+  ];
+
+  const sp = res.siswaPerhatian || [];
+  const barisPerhatian = sp.length ? sp.map((p, i) => h('tr', null,
+    h('td', {style:'text-align:center', text: i + 1}),
+    h('td', {text: p.nis}),
+    h('td', {style:'font-weight:700', text: p.nama}),
+    h('td', {style:'text-align:center', text: p.kelas}),
+    h('td', {text: p.namaGuru}),
+    h('td', {text: p.posisi}),
+    h('td', {style:'text-align:center', text: p.tujuhHari + ' dari 7 hari'}),
+    h('td', {style:'color:#b91c1c;font-weight:600', text: p.alasan})
+  )) : [
+    h('tr', null, h('td', {colspan:8, style:'text-align:center;padding:14px;color:var(--hijau);font-weight:700'}, 'Alhamdulillah, seluruh santri berada dalam progres hafalan yang baik.'))
+  ];
+
+  let infoFilter = 'Tanggal: ' + fmtTglResmi(res.hariIni) + ' \u2022 Pencetak: ' + res.guruPencetak;
+  if (res.filter && res.filter.kelas) infoFilter += ' \u2022 Kelas: ' + res.filter.kelas;
+
   el.replaceChildren(
-    ...kopResmiDoc_('LAPORAN STATISTIK JENJANG HAFALAN TAHFIDZ JUZ 30', 'Tanggal Cetak: ' + fmtTglResmi(res.hariIni) + ' • Total Santri: ' + (res.totalSiswa || 0)),
+    ...kopResmiDoc_('LAPORAN STATISTIK JENJANG HAFALAN & KEAKTIFAN SANTRI TAHFIDZ', infoFilter),
+    h('table', {class:'tabel-mini-rekap'},
+      h('thead', null, h('tr', null,
+        ['Total Santri Terdata','Proses (< 25 Surah)','Lulus Al-Balad (≥ 25)','Khatam Juz 30 (37/37)'].map(t => h('th', {text:t})))),
+      h('tbody', null, h('tr', null,
+        h('td', {text: tot + ' Siswa'}),
+        h('td', {text: (res.totalProses || 0) + ' Siswa (' + pctProses + '%)'}),
+        h('td', {text: (res.totalLulusBalad || 0) + ' Siswa (' + pctBalad + '%)'}),
+        h('td', {text: (res.totalKhatamJuz30 || 0) + ' Siswa (' + pctKhatam + '%)'})))),
+
+    h('h3', {style:'margin-top:16px;margin-bottom:6px;font-size:1rem;font-weight:800;color:var(--biru-tua)'}, 'I. Distribusi Santri Berdasarkan Jenjang Hafalan & Tingkat Kelas'),
     h('table', {class:'tabel-cetak'},
-      h('thead', null, h('tr', null, ['Tingkat','Total Santri','Belum Mulai (0)','1–10 Surah','11–24 Surah','Lulus Al-Balad (25–36)','Khatam Juz 30 (37/37)'].map(t => h('th', {text:t})))),
-      h('tbody', null, rows)
-    ),
+      h('thead', null, h('tr', null,
+        ['No','Jenjang Hafalan Santri','Kelas 7','Kelas 8','Kelas 9','Total Siswa','Persentase'].map(t => h('th', {text:t})))),
+      h('tbody', null, barisJenjang)),
+
+    h('h3', {style:'margin-top:20px;margin-bottom:6px;font-size:1rem;font-weight:800;color:var(--biru-tua)'}, 'II. Rekapitulasi Status Keaktifan Setoran Tahfidz (7 Hari Terakhir)'),
+    h('table', {class:'tabel-cetak'},
+      h('thead', null, h('tr', null,
+        ['Kategori Keaktifan','Parameter / Keterangan','Jumlah Santri','Persentase'].map(t => h('th', {text:t})))),
+      h('tbody', null, barisKeaktifan)),
+
+    h('h3', {style:'margin-top:20px;margin-bottom:6px;font-size:1rem;font-weight:800;color:var(--biru-tua)'}, 'III. Daftar Santri yang Terpantau Aktif Setoran Tahfidz (7 Hari Terakhir)'),
+    h('p', {style:'font-size:0.8rem;color:var(--redup);margin-bottom:6px'}, 'Memuat seluruh santri yang menyetorkan hafalan/muroja\'ah dalam 7 hari terakhir: Kategori Aktif (1\u20133 hari terakhir) dan Kurang Aktif (4\u20137 hari terakhir).'),
+    h('table', {class:'tabel-cetak'},
+      h('thead', null, h('tr', null,
+        ['No','NIS','Nama Santri','Kelas','Pembimbing','Capaian Hafalan','Keaktifan (7 Hari)','Setoran Terakhir','Status Keaktifan'].map(t => h('th', {text:t})))),
+      h('tbody', null, barisAktif)),
+
+    h('h3', {style:'margin-top:20px;margin-bottom:6px;font-size:1rem;font-weight:800;color:var(--biru-tua)'}, 'IV. Daftar Santri yang Memerlukan Percepatan / Pendampingan Khusus'),
+    h('p', {style:'font-size:0.8rem;color:var(--redup);margin-bottom:6px'}, 'Meliputi santri Kelas 9 yang belum lulus Al-Balad, santri pasif (> 7 hari tanpa setoran), atau yang belum pernah menyetor Tahfidz.'),
+    h('table', {class:'tabel-cetak'},
+      h('thead', null, h('tr', null,
+        ['No','NIS','Nama Santri','Kelas','Pembimbing','Capaian Hafalan','Keaktifan (7 Hari)','Fokus / Alasan Pendampingan'].map(t => h('th', {text:t})))),
+      h('tbody', null, barisPerhatian)),
+
     ttdResmiDoc_(res)
   );
 }
@@ -2282,12 +2406,12 @@ function tampilLembarCetakKelulusan(el, res) {
     h('td', {text:s.namaGuru}),
     h('td', {text:(s.lulusTahsin ? 'Lulus Iqro\' 6' : '' + s.tahsinLabel)}),
     h('td', {style:'text-align:center', text:s.tahfidzWajib + '/25 Surah (' + s.tahfidzJuz30 + '/37 Juz 30)'}),
-    h('td', {style:'text-align:center;font-weight:700', text:s.memenuhiSyarat ? 'MEMENUHI SYARAT' : 'BELUM MEMENUHI'})
+    h('td', {style:'text-align:center;font-weight:700', text:s.memenuhiSyarat ? 'LULUS' : 'BELUM LULUS'})
   ));
   el.replaceChildren(
     ...kopResmiDoc_('LAPORAN REKAPITULASI SYARAT KELULUSAN TAHSIN & TAHFIDZ', 'Standar Kelulusan: Khatam Iqro\' 6 & Hafal Minimal Surah Al-Balad (25/25) • Tanggal: ' + fmtTglResmi(res.hariIni)),
     h('table', {class:'tabel-cetak'},
-      h('thead', null, h('tr', null, ['No','NIS','Nama Siswa','Kelas','Pembimbing','Syarat Tahsin','Syarat Tahfidz','Status Kelulusan'].map(t => h('th', {text:t})))),
+      h('thead', null, h('tr', null, ['No','NIS','Nama Siswa','Kelas','Pembimbing','Tahsin','Tahfidz','Status Kelulusan'].map(t => h('th', {text:t})))),
       h('tbody', null, rows.length ? rows : [h('tr', null, h('td', {colspan:8, style:'text-align:center;padding:16px'}, 'Tidak ada data siswa sesuai filter.'))])
     ),
     ttdResmiDoc_(res)

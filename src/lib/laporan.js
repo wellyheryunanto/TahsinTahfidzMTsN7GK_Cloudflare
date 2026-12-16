@@ -5,7 +5,7 @@
  */
 
 import {
-  str_, tgl_, hariIni_, urut_, petaNis_, kunciNis_,
+  str_, tgl_, hariIni_, tambahHari_, selisihHari_, urut_, petaNis_, kunciNis_,
   tingkatKelas_, cocokKelasFilter_, bandingKelas_, statusDisahkan_,
   NAMA_BULAN_
 } from './util.js';
@@ -863,13 +863,122 @@ export async function apiDataLaporanTahunanTahfidz(db, idPengguna, sandi, filter
 
 export async function apiDataLaporanStatistikTahfidz(db, idPengguna, sandi, filter) {
   const ctx = await kumpulkanDataTahfidzLaporan_(db, idPengguna, sandi, filter);
+  const hariIni = hariIni_();
   const perTingkat = { 'VII': [], 'VIII': [], 'IX': [] };
 
+  const jenjangKeys = ['belum', 'proses_1_10', 'proses_11_24', 'lulus_balad', 'khatam_juz30'];
+  const jenjangLabels = {
+    belum: 'Belum Mulai (0 Surah)',
+    proses_1_10: 'Tahap Awal (1–10 Surah)',
+    proses_11_24: 'Tahap Menengah (11–24 Surah)',
+    lulus_balad: 'Lulus Al-Balad (25–36 Surah)',
+    khatam_juz30: 'Khatam Juz 30 (37/37 Surah)'
+  };
+  const rekapJenjang = {};
+  jenjangKeys.forEach(k => {
+    rekapJenjang[k] = { key: k, label: jenjangLabels[k], k7: 0, k8: 0, k9: 0, total: 0 };
+  });
+
+  let totalBelum = 0, totalProses = 0, totalLulusBalad = 0, totalKhatamJuz30 = 0, totalJuz1 = 0;
+  const statusKeaktifan = { aktif: 0, kurang: 0, pasif: 0, belum: 0 };
+  const siswaAktif = [];
+  const siswaPerhatian = [];
+
   ctx.siswaFiltered.forEach(s => {
-    const rt = ringkasTahfidz_(s, urut_(ctx.perT[str_(s.NIS)] || []));
+    const rowsT = urut_(ctx.perT[str_(s.NIS)] || []);
+    const rt = ringkasTahfidz_(s, rowsT);
     const t = tingkatKelas_(str_(s.Kelas));
     const key = t === 7 ? 'VII' : t === 8 ? 'VIII' : t === 9 ? 'IX' : 'VII';
     perTingkat[key].push(rt);
+
+    let jk = 'belum';
+    if (rt.khatamJuz30) {
+      jk = 'khatam_juz30';
+      totalKhatamJuz30++;
+      totalLulusBalad++;
+    } else if (rt.lulusTahfidzMinBalad) {
+      jk = 'lulus_balad';
+      totalLulusBalad++;
+    } else if (rt.lulusWajib >= 11) {
+      jk = 'proses_11_24';
+      totalProses++;
+    } else if (rt.lulusWajib >= 1 || rt.lulusJuz30 > 0) {
+      jk = 'proses_1_10';
+      totalProses++;
+    } else {
+      totalBelum++;
+    }
+    if (rt.juz1Terbuka) totalJuz1++;
+
+    if (t === 7) rekapJenjang[jk].k7++;
+    else if (t === 8) rekapJenjang[jk].k8++;
+    else if (t === 9) rekapJenjang[jk].k9++;
+    rekapJenjang[jk].total++;
+
+    // Hitung keaktifan setoran Tahfidz 7 hari terakhir
+    const hariSetor = {};
+    rowsT.forEach(r => {
+      const tg = tgl_(r.Tanggal);
+      if (tg) hariSetor[tg] = true;
+    });
+    let tujuhHari = 0;
+    for (let i = 6; i >= 0; i--) {
+      if (hariSetor[tambahHari_(hariIni, -i)]) tujuhHari++;
+    }
+    const terakhir = Object.keys(hariSetor).sort().pop() || '';
+    const jarak = terakhir ? selisihHari_(terakhir, hariIni) : null;
+    const stAktif = !terakhir ? 'belum' : jarak <= 3 ? 'aktif' : jarak <= 7 ? 'kurang' : 'pasif';
+    statusKeaktifan[stAktif]++;
+
+    const posisiLabel = rt.lulusWajib + '/25 Wajib (' + rt.lulusJuz30 + '/37 Juz 30)';
+    if (stAktif === 'aktif' || stAktif === 'kurang') {
+      siswaAktif.push({
+        nis: str_(s.NIS),
+        nama: str_(s.Nama),
+        kelas: str_(s.Kelas),
+        namaGuru: str_(s['Nama Guru']) || 'Belum ditentukan',
+        posisi: posisiLabel,
+        status: stAktif,
+        tujuhHari: tujuhHari,
+        terakhir: terakhir,
+        jarak: jarak
+      });
+    }
+
+    const alasan = [];
+    if (t === 9 && !rt.lulusTahfidzMinBalad) {
+      alasan.push('Kelas 9 belum mencapai target Al-Balad (' + rt.lulusWajib + '/25)');
+    } else if (!rt.lulusTahfidzMinBalad && stAktif === 'belum') {
+      alasan.push('Belum pernah setor Tahfidz');
+    } else if (!rt.lulusTahfidzMinBalad && stAktif === 'pasif') {
+      alasan.push('Pasif > 7 hari & belum lulus Al-Balad');
+    } else if (!rt.lulusTahfidzMinBalad && rt.lulusWajib < 10) {
+      alasan.push('Capaian masih rendah (' + rt.lulusWajib + '/25 surah)');
+    }
+    if (alasan.length) {
+      siswaPerhatian.push({
+        nis: str_(s.NIS),
+        nama: str_(s.Nama),
+        kelas: str_(s.Kelas),
+        namaGuru: str_(s['Nama Guru']) || 'Belum ditentukan',
+        posisi: posisiLabel,
+        status: stAktif,
+        tujuhHari: tujuhHari,
+        alasan: alasan.join('; ')
+      });
+    }
+  });
+
+  siswaAktif.sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'aktif' ? -1 : 1;
+    if (b.tujuhHari !== a.tujuhHari) return b.tujuhHari - a.tujuhHari;
+    return a.nama.localeCompare(b.nama);
+  });
+  siswaPerhatian.sort((a, b) => {
+    const tkA = tingkatKelas_(a.kelas);
+    const tkB = tingkatKelas_(b.kelas);
+    if (tkA !== tkB) return tkB - tkA;
+    return a.nama.localeCompare(b.nama);
   });
 
   const rekap = ['VII', 'VIII', 'IX'].map(tk => {
@@ -886,14 +995,24 @@ export async function apiDataLaporanStatistikTahfidz(db, idPengguna, sandi, filt
   });
 
   return {
-    hariIni: hariIni_(),
+    hariIni: hariIni,
     totalSiswa: ctx.siswaFiltered.length,
+    totalBelum: totalBelum,
+    totalProses: totalProses,
+    totalLulusBalad: totalLulusBalad,
+    totalKhatamJuz30: totalKhatamJuz30,
+    totalJuz1: totalJuz1,
     guruPencetak: str_(ctx.g.Nama),
     nipPencetak: str_(ctx.g.NIP),
     namaPembimbing: ctx.namaPembimbing,
     nipPembimbing: ctx.nipPembimbing,
     jabatanPembimbing: ctx.jabatanPembimbing,
-    rekap: rekap
+    filter: { kelas: filter && filter.kelas ? str_(filter.kelas) : '' },
+    rekap: rekap,
+    rekapJenjang: jenjangKeys.map(k => rekapJenjang[k]),
+    statusKeaktifan: statusKeaktifan,
+    siswaAktif: siswaAktif,
+    siswaPerhatian: siswaPerhatian
   };
 }
 
