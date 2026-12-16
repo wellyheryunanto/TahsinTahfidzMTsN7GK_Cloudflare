@@ -31,27 +31,27 @@ function tampilAdmin(p) {
     const pctK9T = k9All.length ? Math.round((k9LulusT / k9All.length) * 100) : 0;
 
     adminHeroCard = h('div', {class:'admin-hero-card no-print'},
-      h('div', {style:'position:relative;z-index:2'},
-        h('div', {style:'font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:4px'}, 'Sistem Informasi Tahfidz Al-Qur\'an — MTsN 7 Gunungkidul'),
+      h('div', null,
+        h('div', {style:'font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:4px'}, 'Sistem Informasi Tahfidz Al-Qur\'an — MTsN 7 Gunungkidul'),
         h('h1', {class:'admin-hero-nama', text: 'Panel Eksekutif Kepala Madrasah (Tahfidz)'}),
         h('div', {class:'admin-hero-tags'},
-          h('span', {class:'admin-hero-tag'}, '👥 ' + totalSiswa + ' Total Santri'),
-          h('span', {class:'admin-hero-tag'}, '👳 ' + totalGuru + ' Pembimbing'),
-          h('span', {class:'admin-hero-tag'}, '🎯 ' + totalLulusBalad + ' Lulus Al-Balad (' + pctBalad + '%)'),
-          h('span', {class:'admin-hero-tag'}, '🎓 ' + totalMemenuhi + ' Siap Lulus (Tahsin+Tahfidz)'),
-          totalJuz1 > 0 ? h('span', {class:'admin-hero-tag'}, '🔓 ' + totalJuz1 + ' Juz 1 Terbuka') : null,
+          h('span', {class:'admin-hero-tag'}, totalSiswa + ' Total Santri'),
+          h('span', {class:'admin-hero-tag'}, totalGuru + ' Pembimbing'),
+          h('span', {class:'admin-hero-tag'}, totalLulusBalad + ' Lulus Al-Balad (' + pctBalad + '%)'),
+          h('span', {class:'admin-hero-tag'}, totalMemenuhi + ' Siap Lulus (Tahsin+Tahfidz)'),
+          totalJuz1 > 0 ? h('span', {class:'admin-hero-tag'}, totalJuz1 + ' Juz 1 Terbuka') : null,
           h('span', {
             class:'admin-hero-tag',
             style: 'background:' + (pctK9T >= 80 ? 'rgba(16,185,129,.35)' : pctK9T >= 50 ? 'rgba(245,158,11,.35)' : 'rgba(239,68,68,.35)') +
                    ';border-color:rgba(255,255,255,.45);font-weight:800'
-          }, '🚨 Kelas 9 Lulus Al-Balad ' + pctK9T + '% (' + k9SisaT + ' sisa)')
+          }, 'Kelas 9 Lulus Al-Balad ' + pctK9T + '% (' + k9SisaT + ' sisa)')
         ),
         h('div', {style:'display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.82rem;opacity:.9'},
           h('span', {text: 'Sinkronisasi terakhir: ' + (state.waktuSync || 'Baru saja')}),
           h('button', {
             class:'tautan', type:'button',
             style:'color:#FFFFFF;text-decoration:underline;font-weight:700;font-size:.82rem;cursor:pointer;padding:0',
-            text:'🔄 Segarkan Data Admin',
+            text:'Segarkan Data Admin',
             onclick: async () => {
               try {
                 busy(true);
@@ -73,19 +73,19 @@ function tampilAdmin(p) {
     const pctK9 = k9All.length ? Math.round((k9Lulus / k9All.length) * 100) : 0;
 
     adminHeroCard = h('div', {class:'admin-hero-card no-print'},
-      h('div', {style:'position:relative;z-index:2'},
-        h('div', {style:'font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:4px'}, 'Sistem Informasi Tahsin Al-Qur\'an — MTsN 7 Gunungkidul'),
+      h('div', null,
+        h('div', {style:'font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:4px'}, 'Sistem Informasi Tahsin Al-Qur\'an — MTsN 7 Gunungkidul'),
         h('h1', {class:'admin-hero-nama', text: 'Panel Eksekutif Kepala Madrasah'}),
         h('div', {class:'admin-hero-tags'},
-          h('span', {class:'admin-hero-tag'}, '👥 ' + totalSiswa + ' Total Santri'),
-          h('span', {class:'admin-hero-tag'}, '👳 ' + totalGuru + ' Guru Pembimbing'),
-          h('span', {class:'admin-hero-tag'}, '🏅 ' + totalKhatamIqro + ' Lulus Iqro (' + pctKhatam + '%)'),
-          h('span', {class:'admin-hero-tag'}, '📖 ' + totalQuran + ' Tilawah Al-Qur\'an'),
+          h('span', {class:'admin-hero-tag'}, totalSiswa + ' Total Santri'),
+          h('span', {class:'admin-hero-tag'}, totalGuru + ' Guru Pembimbing'),
+          h('span', {class:'admin-hero-tag'}, totalKhatamIqro + ' Lulus Iqro (' + pctKhatam + '%)'),
+          h('span', {class:'admin-hero-tag'}, totalQuran + ' Tilawah Al-Qur\'an'),
           h('span', {
             class:'admin-hero-tag',
             style: 'background:' + (pctK9 >= 80 ? 'rgba(16,185,129,.35)' : pctK9 >= 50 ? 'rgba(245,158,11,.35)' : 'rgba(239,68,68,.35)') +
                    ';border-color:rgba(255,255,255,.45);font-weight:800'
-          }, '🎯 Kelas 9 Lulus Iqro\' ' + pctK9 + '% (' + k9Masih + ' sisa)')
+          }, 'Kelas 9 Lulus Iqro\' ' + pctK9 + '% (' + k9Masih + ' sisa)')
         ),
         h('div', {style:'display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.82rem;opacity:.9'},
           h('span', {text: 'Sinkronisasi terakhir: ' + (state.waktuSync || 'Baru saja')}),
@@ -93,7 +93,7 @@ function tampilAdmin(p) {
             class:'tautan',
             type:'button',
             style:'color:#FFFFFF;text-decoration:underline;font-weight:700;font-size:.82rem;cursor:pointer;padding:0',
-            text:'🔄 Segarkan Data Admin',
+            text:'Segarkan Data Admin',
             onclick: async () => {
               try {
                 busy(true);
@@ -352,7 +352,7 @@ function renderMonitoringAdmin(el, p) {
       renderMonitoringAdmin(el, p);
     }
   },
-    h('option', {value:'', text:'🏫 Semua Kelas (' + p.siswa.length + ' Siswa)', selected: !state.filterKelasGrafik}),
+    h('option', {value:'', text:'Semua Kelas (' + p.siswa.length + ' Siswa)', selected: !state.filterKelasGrafik}),
     daftarKelasSiswa.map(k => {
       const jmlK = p.siswa.filter(s => s.kelas === k).length;
       return h('option', {value:k, text:'Kelas ' + k + ' (' + jmlK + ' siswa)', selected: state.filterKelasGrafik === k});
@@ -575,14 +575,14 @@ function renderMonitoringAdmin(el, p) {
           type:'button',
           class:'pill-btn' + (filterAlasan === 'pasif' ? ' aktif' : ''),
           style:'font-size:.8rem;padding:4px 10px',
-          text:'⚠️ Pasif > 7 Hari (' + countPasif + ')',
+          text:'Pasif > 7 Hari (' + countPasif + ')',
           onclick: () => { state.filterAlasanPerhatian = 'pasif'; updatePerhatian(); }
         }),
         h('button', {
           type:'button',
           class:'pill-btn' + (filterAlasan === 'kelas9' ? ' aktif' : ''),
           style:'font-size:.8rem;padding:4px 10px',
-          text:'🚨 Kelas 9 di Iqro\' (' + countKelas9 + ')',
+          text:'Kelas 9 di Iqro\' (' + countKelas9 + ')',
           onclick: () => { state.filterAlasanPerhatian = 'kelas9'; updatePerhatian(); }
         })
       );
@@ -614,7 +614,7 @@ function renderMonitoringAdmin(el, p) {
           if (terpilihSet.size === 0) return;
           bukaModalBatchWA(p, Array.from(terpilihSet));
         }
-      }, '📲 Hubungi (' + terpilihSet.size + ') Wali via WA');
+      }, 'Hubungi (' + terpilihSet.size + ') Wali via WA');
 
       wadahAksiBatch.replaceChildren(btnToggleSemua, btnBatchWA);
 
@@ -711,7 +711,7 @@ function renderMonitoringAdmin(el, p) {
     panelPerhatian = h('div', {class:'panel', style:'margin-top:16px;border-left:4px solid var(--hijau);background:var(--hijau-muda)'},
       h('div', {style:'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px'},
         h('div', null,
-          h('strong', {style:'color:var(--hijau-tua);font-size:1rem', text:'✅ Luar Biasa! Tidak Ada Siswa yang Memerlukan Perhatian Khusus Saat Ini.'}),
+          h('strong', {style:'color:var(--hijau-tua);font-size:1rem', text:'Tidak Ada Siswa Perlu Perhatian Khusus Saat Ini.'}),
           h('p', {class:'kecil', style:'color:var(--hijau-tua);margin:4px 0 0', text: (klsFilter ? 'Seluruh siswa di Kelas ' + klsFilter + ' aktif dan sesuai target.' : 'Seluruh siswa aktif menyetor dan tidak ada siswa kelas 9 yang tertinggal di tahapan Iqro\'.') })),
         h('button', {
           class: 'tombol garis kecil',
@@ -765,7 +765,7 @@ function renderMonitoringAdmin(el, p) {
       renderMonitoringAdmin(el, p);
     }
   },
-    h('span', null, '⚠️ Perhatian Khusus'),
+    h('span', null, 'Perhatian Khusus'),
     h('span', {
       style: 'font-size:.78rem;padding:2px 8px;border-radius:10px;font-weight:700;' +
              (state.subTabMonitoring === 'perhatian' ? 'background:rgba(255,255,255,0.25);color:#FFF;' : 'background:var(--oranye-50);color:var(--oranye-teks);border:1px solid #FED7AA;')
@@ -782,7 +782,7 @@ function renderMonitoringAdmin(el, p) {
       renderMonitoringAdmin(el, p);
     }
   },
-    h('span', null, '👥 Rekapitulasi Tim Guru'),
+    h('span', null, 'Rekapitulasi Tim Guru'),
     h('span', {
       style: 'font-size:.78rem;padding:2px 8px;border-radius:10px;font-weight:700;' +
              (state.subTabMonitoring === 'guru' ? 'background:rgba(255,255,255,0.25);color:#FFF;' : 'background:var(--biru-50);color:var(--biru);border:1px solid var(--biru-100);')
@@ -2168,12 +2168,12 @@ function renderCetakAdmin(el, p) {
     muatDataLaporan();
   });
   const kartuCetakDef = [
-    { id: 'sekarang',  ikon: '📄', judul: 'Progres Terkini',       sub: isTahfidz ? 'Leger capaian Al-Balad & Juz 30 real-time' : 'Leger capaian dan posisi bacaan real-time' },
-    { id: 'bulanan',   ikon: '📅', judul: 'Rekap Bulanan',         sub: isTahfidz ? 'Setoran Ziyadah/Muroja\'ah & surah lulus bulanan' : 'Laporan keaktifan & setoran santri per bulan' },
-    { id: 'tahunan',   ikon: '📚', judul: 'Semesteran / Tahunan',  sub: isTahfidz ? 'Ketuntasan hafalan per semester & predikat' : 'Laporan ketuntasan semester dan buku induk' },
-    { id: 'jenjang',   ikon: '📊', judul: 'Statistik Jenjang',     sub: isTahfidz ? 'Sebaran capaian hafalan per tingkat kelas' : 'Sebaran jenjang Iqro 1-6 & Al-Qur\'an 30 Juz' },
-    { id: 'kelulusan', ikon: '🎓', judul: 'Syarat Kelulusan',      sub: 'Rekap gabungan Tahsin (Iqro\' 6) + Tahfidz (Al-Balad)' },
-    { id: 'skl',       ikon: '📜', judul: 'Cetak SKL Resmi',       sub: 'Surat Keterangan Lulus Tahsin & Tahfidz Kemenag' }
+    { id: 'sekarang',  ikon: SB_ICONS.cetak,      judul: 'Progres Terkini',       sub: isTahfidz ? 'Leger capaian Al-Balad & Juz 30 real-time' : 'Leger capaian dan posisi bacaan real-time' },
+    { id: 'bulanan',   ikon: SB_ICONS.riwayat,    judul: 'Rekap Bulanan',         sub: isTahfidz ? 'Setoran Ziyadah/Muroja\'ah & surah lulus bulanan' : 'Laporan keaktifan & setoran santri per bulan' },
+    { id: 'tahunan',   ikon: SB_ICONS.tahsin,     judul: 'Semesteran / Tahunan',  sub: isTahfidz ? 'Ketuntasan hafalan per semester & predikat' : 'Laporan ketuntasan semester dan buku induk' },
+    { id: 'jenjang',   ikon: SB_ICONS.dashboard,  judul: 'Statistik Jenjang',     sub: isTahfidz ? 'Sebaran capaian hafalan per tingkat kelas' : 'Sebaran jenjang Iqro 1-6 & Al-Qur\'an 30 Juz' },
+    { id: 'kelulusan', ikon: SB_ICONS.monitoring, judul: 'Syarat Kelulusan',      sub: 'Rekap gabungan Tahsin (Iqro\' 6) + Tahfidz (Al-Balad)' },
+    { id: 'skl',       ikon: SB_ICONS.setor,      judul: 'Cetak SKL Resmi',       sub: 'Surat Keterangan Lulus Tahsin & Tahfidz Kemenag' }
   ];
 
   const updateKartuCetakAktif = () => {
@@ -2194,7 +2194,7 @@ function renderCetakAdmin(el, p) {
         muatDataLaporan();
       }
     },
-      h('div', {class:'kartu-cetak-ikon'}, c.ikon),
+      h('div', {class:'kartu-cetak-ikon', style:'display:inline-flex;color:var(--biru)', html: c.ikon}),
       h('div', {class:'kartu-cetak-judul'}, c.judul),
       h('div', {class:'kartu-cetak-sub'}, c.sub)
     ))
@@ -2230,8 +2230,8 @@ function renderCetakAdmin(el, p) {
         wadahJenjang,
         wadahStatusKelulusan,
         h('div', {style:'display:flex;gap:8px'},
-          h('button', {class:'tombol', type:'button', text:'🖨️ Cetak / PDF', onclick:() => window.print()}),
-          h('button', {class:'tombol hijau', type:'button', text:'📥 Unduh CSV', onclick:unduhCSV})))),
+          h('button', {class:'tombol', type:'button', text:'Cetak / PDF', onclick:() => window.print()}),
+          h('button', {class:'tombol hijau', type:'button', text:'Unduh CSV', onclick:unduhCSV})))),
     areaCetak
   );
   muatDataLaporan();

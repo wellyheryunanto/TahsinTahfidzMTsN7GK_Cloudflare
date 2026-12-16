@@ -140,12 +140,12 @@ function renderHalaqahAdmin(el, p) {
   const opsiGuru = [{ value:'', label:'-- Semua Guru Pembimbing --', search:'semua guru' }].concat(
     daftarGuru.map(g => ({ value: g.idGuru, label: g.nama + ' (' + (g.jumlahSiswa || 0) + ' siswa)', search: g.nama + ' ' + g.idGuru }))
   );
-  const selGuru = buatSearchSelect(opsiGuru, state.adminHalaqahGuru, '🔍 Cari guru pembimbing...', () => renderDaftarHalaqah(), 'max-width:290px');
+  const selGuru = buatSearchSelect(opsiGuru, state.adminHalaqahGuru, 'Cari guru pembimbing...', () => renderDaftarHalaqah(), 'max-width:290px');
   const selKelas = h('select', {class:'input', style:'max-width:170px'},
     h('option', {value:''}, '-- Semua Kelas --'),
     daftarKelas.map(k => h('option', {value:k, text:'Kelas ' + k, selected: state.adminHalaqahKelas === k}))
   );
-  const inpCari = h('input', {type:'search', class:'input', style:'max-width:230px', placeholder:'🔍 Cari nama / NIS...', value: state.adminHalaqahCari});
+  const inpCari = h('input', {type:'search', class:'input', style:'max-width:230px', placeholder:'Cari nama / NIS...', value: state.adminHalaqahCari});
   const chkHideDone = h('input', {type:'checkbox', checked: !!state.adminHalaqahHideDone});
 
   const wadahHalaqah = h('div', {style:'margin-top:14px'});
@@ -163,7 +163,7 @@ function renderHalaqahAdmin(el, p) {
     if (!idG && !kls && !q) {
       wadahHalaqah.replaceChildren(
         h('div', {class:'panel', style:'text-align:center;padding:28px;color:var(--redup)'},
-          '👆 Pilih ', h('strong', null, 'Guru Pembimbing'), ' atau ', h('strong', null, 'Kelas'), ' (atau ketik nama siswa) di atas untuk menampilkan lembar Setoran Cepat Halaqah.')
+          'Pilih ', h('strong', null, 'Guru Pembimbing'), ' atau ', h('strong', null, 'Kelas'), ' (atau ketik nama siswa) di atas untuk menampilkan lembar Setoran Cepat Halaqah.')
       );
       return;
     }
@@ -189,7 +189,7 @@ function renderHalaqahAdmin(el, p) {
       wadahHalaqah.replaceChildren(
         h('div', {class:'panel', style:'text-align:center;padding:28px;color:var(--redup)'},
           tersaringSemua.length && hideDone
-            ? '🎉 Semua siswa pada filter ini sudah diinput hari ini!'
+            ? 'Semua siswa pada filter ini sudah diinput hari ini.'
             : 'Tidak ada siswa aktif yang sesuai filter.')
       );
       return;
@@ -203,9 +203,9 @@ function renderHalaqahAdmin(el, p) {
     const updateCounter = () => {
       _hadirCount = 0; _absenCount = 0;
       listRow.forEach(r => { if (r._isHadir === true) _hadirCount++; else if (r._isHadir === false) _absenCount++; });
-      spanHadir.textContent = '✅ Hadir: ' + _hadirCount;
-      spanAbsen.textContent = '❌ Absen: ' + _absenCount;
-      if (btnSimpanSemua) btnSimpanSemua.textContent = '💾 Simpan (' + _hadirCount + ' hadir)';
+      spanHadir.textContent = 'Hadir: ' + _hadirCount;
+      spanAbsen.textContent = 'Absen: ' + _absenCount;
+      if (btnSimpanSemua) btnSimpanSemua.textContent = 'Simpan (' + _hadirCount + ' hadir)';
     };
 
     const refT = p.refTahfidz || { juz30: [], juz1: [] };
@@ -218,7 +218,7 @@ function renderHalaqahAdmin(el, p) {
       rowDiv._isHadir = chk.checked;
       rowDiv.chkSiswa = chk;
 
-      const badgeDone = doneToday ? h('span', {class:'halaqah-badge-done', text:'✅ Hari ini'}) : null;
+      const badgeDone = doneToday ? h('span', {class:'halaqah-badge-done', text:'Selesai hari ini'}) : null;
       const badgeEdit = h('span', {class:'halaqah-badge-edit', text:'● Diubah', style:'display:' + (dr ? 'inline-block' : 'none')});
       const markEdited = () => {
         rowDiv.classList.add('is-edited');
@@ -276,7 +276,7 @@ function renderHalaqahAdmin(el, p) {
         const catWrap = h('div', {class:'halaqah-cat-wrap'}, inpCat, _buatCatatanChips(inpCat, markEdited));
         let catOpen = !!(dr && dr.catatan);
         if (catOpen) { catWrap.style.maxHeight = '110px'; catWrap.style.opacity = '1'; }
-        const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'📝 Catatan'});
+        const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'Catatan'});
         catBtn.onclick = () => { catOpen = !catOpen; catWrap.style.maxHeight = catOpen ? '110px' : '0'; catWrap.style.opacity = catOpen ? '1' : '0'; };
 
         const namaRow = h('div', {class:'halaqah-nama'},
@@ -331,7 +331,7 @@ function renderHalaqahAdmin(el, p) {
         const catWrap = h('div', {class:'halaqah-cat-wrap'}, inpCat, _buatCatatanChips(inpCat, markEdited));
         let catOpen = !!(dr && dr.catatan);
         if (catOpen) { catWrap.style.maxHeight = '110px'; catWrap.style.opacity = '1'; }
-        const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'📝 Catatan'});
+        const catBtn = h('button', {type:'button', class:'halaqah-cat-btn', text:'Catatan'});
         catBtn.onclick = () => { catOpen = !catOpen; catWrap.style.maxHeight = catOpen ? '110px' : '0'; catWrap.style.opacity = catOpen ? '1' : '0'; };
 
         const controlsWrap = h('div', {class:'halaqah-controls'});
@@ -445,7 +445,7 @@ function renderHalaqahAdmin(el, p) {
     const btnNaikSemua = !isTahfidz ? h('button', {
       type:'button', class:'tombol kecil garis',
       style:'font-size:.74rem;padding:4px 10px;min-height:0',
-      text:'⚡ +1 Hal/Ayat (Hadir)',
+      text:'+1 Hal/Ayat (Hadir)',
       title:'Naikkan 1 halaman/ayat untuk semua siswa yang dicentang hadir',
       onclick: () => {
         let cnt = 0;
@@ -458,7 +458,7 @@ function renderHalaqahAdmin(el, p) {
     const btnResetDraft = adaDraft ? h('button', {
       type:'button', class:'tautan',
       style:'font-size:.74rem;color:#dc2626;text-decoration:underline;cursor:pointer',
-      text:'🗑️ Reset Draft',
+      text:'Reset Draft',
       onclick: () => {
         if (!confirm('Hapus draft isian sementara yang belum disimpan?')) return;
         _clearDraftMap(modeKey, hariIni);
@@ -500,7 +500,7 @@ function renderHalaqahAdmin(el, p) {
       h('div', {class:'halaqah-panel'},
         h('div', {class:'panel'},
           h('div', {class:'halaqah-head'},
-            h('h2', {text:'⚡ Setoran Halaqah ' + (isTahfidz ? 'Tahfidz' : 'Tahsin')}),
+            h('h2', {text:'Setoran Halaqah ' + (isTahfidz ? 'Tahfidz' : 'Tahsin')}),
             h('span', {class:'kecil', text: listRow.length + ' siswa tampil'})
           ),
           h('div', {class:'halaqah-toolbar'},
@@ -521,7 +521,7 @@ function renderHalaqahAdmin(el, p) {
 
   el.replaceChildren(
     h('div', {class:'panel'},
-      h('h3', {style:'margin:0 0 10px'}, '⚡ Percepatan Setoran Halaqah oleh Admin (' + (isTahfidz ? 'Mode Tahfidz' : 'Mode Tahsin') + ')'),
+      h('h3', {style:'margin:0 0 10px'}, 'Percepatan Setoran Halaqah oleh Admin (' + (isTahfidz ? 'Mode Tahfidz' : 'Mode Tahsin') + ')'),
       h('div', {style:'display:flex;flex-wrap:wrap;gap:10px;align-items:center'},
         selGuru,
         selKelas,
