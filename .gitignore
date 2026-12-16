@@ -1,0 +1,12 @@
+# Rahasia lokal (jangan pernah di-commit)
+.dev.vars
+.env
+.env.*
+
+# Cache & build Cloudflare
+.wrangler/
+.vercel/
+node_modules/
+
+# Log
+*.log

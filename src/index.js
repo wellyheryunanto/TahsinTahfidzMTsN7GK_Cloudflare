@@ -1,3 +1,25 @@
+/**
+ * Cloudflare Worker — Tahsin & Tahfidz MTsN 7 Gunungkidul
+ * ------------------------------------------------------
+ * Tugas:
+ *   1. Melayani file statis dari folder `public/`.
+ *   2. Menangani semua panggilan frontend lewat POST /api.
+ *
+ * Environment variables (Settings -> Variables and Secrets):
+ *   SUPABASE_URL  : https://xxxx.supabase.co        (untuk /ping dan port bertahap)
+ *   SUPABASE_KEY  : secret/service_role key         (JANGAN pernah ditaruh di repo)
+ *   GAS_URL       : URL Web App Apps Script         (jembatan sementara ke backend lama)
+ *
+ * Kalau GAS_URL diisi, semua fungsi yang belum dipindahkan akan diteruskan
+ * ke Apps Script. Setelah porting selesai, hapus GAS_URL.
+ */
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -6,50 +28,113 @@ export default {
       return handleApi(request, env);
     }
 
-    // Selain /api → layani file statis dari folder public/
+    // Selain /api -> layani file statis dari folder public/
     return env.ASSETS.fetch(request);
   }
 };
 
 async function handleApi(request, env) {
-  const cors = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS'
-  };
-  if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { headers: CORS });
+  }
+
+  // Health check sederhana: buka /api di browser.
+  if (request.method === 'GET') {
+    return json({
+      ok: true,
+      data: {
+        service: 'tahsin-tahfidz-api',
+        bridge: env.GAS_URL ? 'gas' : 'belum diset'
+      }
+    });
+  }
+
+  if (request.method !== 'POST') {
+    return json({ ok: false, error: 'Gunakan POST' }, 405);
+  }
 
   let body;
   try {
     body = await request.json();
   } catch {
-    return json({ ok: false, error: 'Body harus JSON' }, 400, cors);
+    return json({ ok: false, error: 'Body harus JSON' }, 400);
+  }
+
+  const fn = typeof body.fn === 'string' ? body.fn : '';
+  const args = Array.isArray(body.args) ? body.args : [];
+  if (!fn) {
+    return json({ ok: false, error: 'Parameter fn wajib diisi' }, 400);
   }
 
   try {
-    if (body.fn === 'ping') {
-      const res = await fetch(
-        env.SUPABASE_URL + '/rest/v1/guru?select=id_guru&limit=1',
-        { headers: sbHeaders(env) }
-      );
-      const rows = await res.json();
-      return json({ ok: true, data: { db: 'tersambung', contoh: rows } }, 200, cors);
-    }
-    return json({ ok: false, error: 'Fungsi tidak dikenal: ' + body.fn }, 404, cors);
+    if (fn === 'ping') return await ping(env);
+    if (env.GAS_URL) return await gasForward(env, fn, args);
+    return json({ ok: false, error: 'Fungsi belum dipindahkan: ' + fn }, 501);
   } catch (e) {
-    return json({ ok: false, error: e.message }, 500, cors);
+    return json({ ok: false, error: e && e.message ? e.message : String(e) }, 500);
   }
+}
+
+/** Cek koneksi Supabase. Hapus setelah porting selesai kalau tidak diperlukan. */
+async function ping(env) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_KEY) {
+    return json({ ok: false, error: 'SUPABASE_URL / SUPABASE_KEY belum diisi' }, 500);
+  }
+
+  const res = await fetch(env.SUPABASE_URL + '/rest/v1/guru?select=id_guru&limit=1', {
+    headers: sbHeaders(env)
+  });
+  const text = await res.text();
+
+  if (!res.ok) {
+    return json({ ok: false, error: 'Supabase HTTP ' + res.status + ': ' + text.slice(0, 300) }, 502);
+  }
+
+  let rows;
+  try {
+    rows = JSON.parse(text);
+  } catch {
+    rows = text;
+  }
+  return json({ ok: true, data: { db: 'tersambung', contoh: rows } });
+}
+
+/** Teruskan panggilan ke Web App Apps Script (jembatan sementara). */
+async function gasForward(env, fn, args) {
+  const res = await fetch(env.GAS_URL, {
+    method: 'POST',
+    // text/plain sengaja: Apps Script tidak menerima preflight CORS.
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fn, args: args }),
+    redirect: 'follow'
+  });
+
+  const text = await res.text();
+
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return json({
+      ok: false,
+      error: 'Balasan GAS tidak valid (HTTP ' + res.status + '). ' +
+        'Pastikan Web App di-deploy ulang dan aksesnya "Anyone". Cuplikan: ' + text.slice(0, 160)
+    }, 502);
+  }
+
+  return json(parsed);
 }
 
 function sbHeaders(env) {
   const key = env.SUPABASE_KEY;
   const h = { apikey: key, 'Content-Type': 'application/json' };
-  if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
+  // Kunci format lama (JWT) wajib memakai Authorization Bearer.
+  if (key && key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
   return h;
 }
 
-const json = (obj, status, headers) =>
+const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,
-    headers: { 'Content-Type': 'application/json', ...headers }
+    headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS }
   });
