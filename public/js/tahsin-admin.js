@@ -1951,7 +1951,97 @@ function renderCetakAdmin(el, p) {
     }
   };
 
+  const unduhFileCsv = (csvStr, namaFile, pesan) => {
+    const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = namaFile;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast(pesan || 'File CSV berhasil diunduh!');
+  };
+
   const unduhCSV = () => {
+    const jenis = selJenisLaporan.value;
+    if (jenis === 'kelulusan') {
+      if (!dataTerakhirLaporan || !dataTerakhirLaporan.siswa || !dataTerakhirLaporan.siswa.length) {
+        toast('Tidak ada data kelulusan untuk diunduh.');
+        return;
+      }
+      let csv = '\uFEFFNo,NIS,Nama Siswa,Kelas,Pembimbing,Tahsin,Tahfidz,Status Kelulusan\n';
+      dataTerakhirLaporan.siswa.forEach((s, idx) => {
+        const tahsinTxt = s.lulusTahsin ? "Lulus Iqro' 6" : (s.tahsinLabel || '-');
+        const tahfidzTxt = s.tahfidzWajib + '/25 Surah (' + s.tahfidzJuz30 + '/37 Juz 30)';
+        csv += [
+          idx + 1,
+          '="' + s.nis + '"',
+          '"' + String(s.nama || '').replace(/"/g, '""') + '"',
+          '"' + (s.kelas || '') + '"',
+          '"' + String(s.namaGuru || '-').replace(/"/g, '""') + '"',
+          '"' + tahsinTxt.replace(/"/g, '""') + '"',
+          '"' + tahfidzTxt + '"',
+          '"' + (s.memenuhiSyarat ? 'LULUS' : 'BELUM LULUS') + '"'
+        ].join(',') + '\n';
+      });
+      unduhFileCsv(csv, 'Laporan_Kelulusan_MTsN7_' + state.hariIni + '.csv', 'File CSV Kelulusan berhasil diunduh!');
+      return;
+    }
+
+    if (isTahfidz) {
+      if (!dataTerakhirLaporan) {
+        toast('Data laporan Tahfidz belum dimuat.');
+        return;
+      }
+      if (jenis === 'jenjang') {
+        const rj = dataTerakhirLaporan.rekapJenjang || [];
+        if (!rj.length) { toast('Tidak ada data statistik Tahfidz.'); return; }
+        let csv = '\uFEFF=== STATISTIK JENJANG HAFALAN TAHFIDZ MTsN 7 GUNUNGKIDUL ===\n';
+        csv += 'Tanggal: ' + (dataTerakhirLaporan.hariIni || '-') + ',Total Santri: ' + (dataTerakhirLaporan.totalSiswa || 0) + '\n\n';
+        csv += 'No,Jenjang Hafalan,Kelas 7,Kelas 8,Kelas 9,Total Siswa\n';
+        rj.forEach((r, idx) => {
+          csv += [idx + 1, '"' + r.label + '"', r.k7 || 0, r.k8 || 0, r.k9 || 0, r.total || 0].join(',') + '\n';
+        });
+        const sp = dataTerakhirLaporan.siswaPerhatian || [];
+        if (sp.length) {
+          csv += '\n=== SANTRI PERLU PERCEPATAN TAHFIDZ ===\n';
+          csv += 'No,NIS,Nama,Kelas,Pembimbing,Capaian,Alasan\n';
+          sp.forEach((p, idx) => {
+            csv += [idx + 1, '="' + p.nis + '"', '"' + p.nama.replace(/"/g, '""') + '"', '"' + p.kelas + '"', '"' + p.namaGuru.replace(/"/g, '""') + '"', '"' + p.posisi + '"', '"' + p.alasan.replace(/"/g, '""') + '"'].join(',') + '\n';
+          });
+        }
+        unduhFileCsv(csv, 'Statistik_Tahfidz_MTsN7_' + state.hariIni + '.csv', 'File CSV Statistik Tahfidz berhasil diunduh!');
+        return;
+      }
+      const listTf = dataTerakhirLaporan.siswa || [];
+      if (!listTf.length) { toast('Tidak ada data laporan Tahfidz untuk diunduh.'); return; }
+      if (jenis === 'bulanan') {
+        let csv = '\uFEFFNo,NIS,Nama Siswa,Kelas,Pembimbing,Awal Bulan,Akhir Bulan,Tambah Surah,Ziyadah,Murojaah,Kelancaran\n';
+        listTf.forEach((s, idx) => {
+          csv += [idx + 1, '="' + s.nis + '"', '"' + s.nama.replace(/"/g, '""') + '"', '"' + s.kelas + '"', '"' + s.namaGuru.replace(/"/g, '""') + '"', s.wajibAwal + '/25', s.wajibAkhir + '/25', '+' + s.tambahanSurah, s.ziyadahCount, s.murojaahCount, '"' + (s.kelancaranDominan || '-') + '"'].join(',') + '\n';
+        });
+        unduhFileCsv(csv, 'Rekap_Bulanan_Tahfidz_MTsN7_' + state.hariIni + '.csv', 'File CSV Bulanan Tahfidz berhasil diunduh!');
+        return;
+      }
+      if (jenis === 'tahunan') {
+        let csv = '\uFEFFNo,NIS,Nama Siswa,Kelas,Pembimbing,Awal Periode,Akhir Periode,Tambah Surah,Total Setoran,Predikat\n';
+        listTf.forEach((s, idx) => {
+          csv += [idx + 1, '="' + s.nis + '"', '"' + s.nama.replace(/"/g, '""') + '"', '"' + s.kelas + '"', '"' + s.namaGuru.replace(/"/g, '""') + '"', s.juz30Awal + '/37', s.juz30Akhir + '/37', '+' + s.tambahanSurah, s.totalSetoran, '"' + (s.predikat || '-') + '"'].join(',') + '\n';
+        });
+        unduhFileCsv(csv, 'Rekap_Tahunan_Tahfidz_MTsN7_' + state.hariIni + '.csv', 'File CSV Tahunan Tahfidz berhasil diunduh!');
+        return;
+      }
+      let csv = '\uFEFFNo,NIS,Nama Siswa,Kelas,Pembimbing,Wajib (Al-Balad),Juz 30,Setoran Terakhir,Status\n';
+      listTf.forEach((s, idx) => {
+        const trk = s.terakhir ? ('QS ' + s.terakhir.namaSurah + ' (' + s.terakhir.ayatAwal + '-' + s.terakhir.ayatAkhir + ')') : '-';
+        csv += [idx + 1, '="' + s.nis + '"', '"' + s.nama.replace(/"/g, '""') + '"', '"' + s.kelas + '"', '"' + s.namaGuru.replace(/"/g, '""') + '"', s.lulusWajib + '/25', s.lulusJuz30 + '/37', '"' + trk + '"', '"' + (s.lulusTahfidz ? 'LULUS AL-BALAD' : 'PERCEPATAN') + '"'].join(',') + '\n';
+      });
+      unduhFileCsv(csv, 'Laporan_Progres_Tahfidz_MTsN7_' + state.hariIni + '.csv', 'File CSV Progres Tahfidz berhasil diunduh!');
+      return;
+    }
+
     if (selJenisLaporan.value === 'bulanan') {
       if (!dataTerakhirLaporan || !dataTerakhirLaporan.siswa || !dataTerakhirLaporan.siswa.length) {
         toast('Tidak ada data rekap bulanan untuk diunduh.');

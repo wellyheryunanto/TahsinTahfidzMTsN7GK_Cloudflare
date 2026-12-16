@@ -169,9 +169,11 @@ function debounce(fn, ms) {
 }
 
 async function run(fn, ...args) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.token) headers.Authorization = 'Bearer ' + state.token;
   const res = await fetch('/api', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ fn, args })
   });
 
@@ -237,7 +239,7 @@ function keluar() {
   localStorage.removeItem('tahsin_session');
   document.body.classList.remove('app-aktif');
   tutupSidebarMobile();
-  state.peran = ''; state.identitas = null; state.sandi = '';
+  state.peran = ''; state.identitas = null; state.sandi = ''; state.token = '';
   state.siswaTabAktif = 'progres'; state.guruTabAktif = 'dashboard';
   $('pin').value = ''; $('sandi-pendidik').value = '';
   tutupModal();
@@ -323,12 +325,12 @@ window.addEventListener('DOMContentLoaded', async () => {
       busy(true);
       if (sesi.peran === 'siswa') {
         const p = await run('apiLoginSiswa', sesi.identitas.nis, sesi.identitas.pin);
-        state.peran = 'siswa'; state.identitas = sesi.identitas;
+        state.peran = 'siswa'; state.identitas = sesi.identitas; state.token = p.sessionToken || sesi.token || '';
         tampilBadge('Siswa: ' + p.siswa.nama);
         tampilSiswa(p);
       } else {
         const res = await run('apiLoginPendidik', sesi.identitas.NIP || sesi.identitas.ID_Guru, sesi.sandi);
-        state.peran = res.peran; state.identitas = res.guru; state.sandi = sesi.sandi;
+        state.peran = res.peran; state.identitas = res.guru; state.sandi = sesi.sandi; state.token = res.sessionToken || sesi.token || '';
         if (res.peran === 'admin') {
           tampilBadge('Kepala Madrasah / Admin');
           tampilAdmin(res.paket);
@@ -423,8 +425,8 @@ $('f-siswa').onsubmit = async ev => {
   try {
     busy(true);
     const p = await run('apiLoginSiswa', nis, pin);
-    state.peran = 'siswa'; state.identitas = { nis: nis, pin: pin };
-    localStorage.setItem('tahsin_session', JSON.stringify({ peran:'siswa', identitas:{ nis:nis, pin:pin } }));
+    state.peran = 'siswa'; state.identitas = { nis: nis, pin: pin }; state.token = p.sessionToken || '';
+    localStorage.setItem('tahsin_session', JSON.stringify({ peran:'siswa', identitas:{ nis:nis, pin:pin }, token: state.token }));
     tampilBadge('Siswa: ' + p.siswa.nama);
     tampilSiswa(p);
   } catch (e) { tampilLoginErr(e.message); }
@@ -442,7 +444,8 @@ $('f-pendidik').onsubmit = async ev => {
     state.peran = res.peran;
     state.identitas = res.guru;
     state.sandi = sandi;
-    localStorage.setItem('tahsin_session', JSON.stringify({ peran:res.peran, identitas:res.guru, sandi:sandi }));
+    state.token = res.sessionToken || '';
+    localStorage.setItem('tahsin_session', JSON.stringify({ peran:res.peran, identitas:res.guru, sandi:sandi, token: state.token }));
     if (res.peran === 'admin') {
       tampilBadge('Kepala Madrasah / Admin');
       tampilAdmin(res.paket);
