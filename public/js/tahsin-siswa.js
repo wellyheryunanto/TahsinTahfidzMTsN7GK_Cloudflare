@@ -47,10 +47,10 @@ function tampilSiswa(p) {
   ) : null;
 
   const bannerKhatamQuran = r.khatamQuran ? h('div', {class:'panel-apresiasi quran'},
-    h('div', {style:'font-size:1.8rem;line-height:1'}, '👑'),
+    h('div', {style:'color:#0F766E;display:flex;align-items:center;flex:none'}, h('span', {html:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'})),
     h('div', null,
-      h('strong', {style:'color:#5B21B6;font-size:.95rem;display:block'}, 'Maa Syaa Allah! Khatam Al-Qur\'an 30 Juz'),
-      h('p', {class:'kecil', style:'color:#6D28D9;margin:2px 0 0'}, 'Telah menuntaskan tilawah Al-Qur\'an 30 Juz. Terus istiqomah membaca dan mentadabburi kalam-Nya.'))
+      h('strong', {style:'color:#115E59;font-size:.95rem;display:block'}, 'Maa Syaa Allah! Khatam Al-Qur\'an 30 Juz'),
+      h('p', {class:'kecil', style:'color:#0F766E;margin:2px 0 0'}, 'Telah menuntaskan tilawah Al-Qur\'an 30 Juz. Terus istiqomah membaca dan mentadabburi kalam-Nya.'))
   ) : null;
 
   // Form Setoran

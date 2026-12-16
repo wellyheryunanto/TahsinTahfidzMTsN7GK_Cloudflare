@@ -55,6 +55,7 @@ function h(tag, attrs, ...kids) {
     const v = attrs[k];
     if (k === 'class') e.className = v;
     else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
     else if (k.slice(0,2) === 'on') e.addEventListener(k.slice(2), v);
     else if (v !== false && v !== null && v !== undefined) e.setAttribute(k, v === true ? '' : v);
   }

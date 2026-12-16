@@ -35,8 +35,8 @@ body.app-aktif .nav-admin{display:none!important}
 
 /* Tampilan Guru & Kartu Binaan */
 .grid-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:16px}
-.kartu-siswa{border:1.5px solid var(--garis);border-radius:16px;padding:16px;background:var(--putih);transition:border-color .15s}
-.kartu-siswa:hover{border-color:var(--biru)}
+.kartu-siswa{border:1.5px solid var(--garis);border-radius:12px;padding:16px;background:var(--putih);transition:border-color 150ms cubic-bezier(.2,.8,.2,1),transform 150ms cubic-bezier(.2,.8,.2,1)}
+.kartu-siswa:hover{border-color:var(--biru);transform:translateY(-2px)}
 .status{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .status.aktif{background:var(--hijau-100);color:var(--hijau)}
@@ -48,7 +48,7 @@ body.app-aktif .nav-admin{display:none!important}
 
 /* Tabel Guru & Siswa Admin */
 .tabel-data{width:100%;border-collapse:collapse;margin-top:14px}
-.tabel-data th{padding:10px 12px;border-bottom:2px solid var(--garis-kuat);text-align:left;font-size:.85rem;font-weight:700;color:var(--redup)}
+.tabel-data th{padding:11px 12px;border-bottom:2px solid var(--garis);background:#F8FAFC;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;font-weight:700;color:var(--redup)}
 .tabel-data td{padding:12px;border-bottom:1px solid var(--garis);vertical-align:middle;font-size:.95rem}
 .tabel-data tr:hover{background:var(--biru-50)}
 
@@ -86,7 +86,7 @@ body.app-aktif .nav-admin{display:none!important}
 
 /* Drawer Modal dengan Sticky Header & Animasi Halus */
 #modal{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end;background:rgba(15,37,71,.5);transition:opacity .2s ease}
-#modal .lembar{width:min(580px,100%);height:100%;overflow-y:auto;padding:22px;background:var(--putih);box-shadow:-8px 0 24px rgba(0,0,0,.15);animation:slideModal .25s ease-out}
+#modal .lembar{width:min(580px,100%);height:100%;overflow-y:auto;padding:22px;background:var(--putih);box-shadow:-4px 0 20px rgba(15,37,71,.12);animation:slideModal 220ms cubic-bezier(.22,1,.36,1)}
 @keyframes slideModal{from{transform:translateX(100%)}to{transform:translateX(0)}}
 .lembar-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--garis);position:sticky;top:-22px;background:var(--putih);z-index:10;padding-top:4px}
 
@@ -202,12 +202,12 @@ body.app-aktif .nav-admin{display:none!important}
   gap: 12px;
 }
 .panel-apresiasi.iqro {
-  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  background: #ECFDF5;
   border: 1.5px solid #10B981;
 }
 .panel-apresiasi.quran {
-  background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
-  border: 1.5px solid #8B5CF6;
+  background: #F0FDFA;
+  border: 1.5px solid #0F766E;
 }
 
 /* Tombol Melayang Kembali ke Atas */
@@ -974,9 +974,9 @@ body:not(.app-aktif) #bottom-nav {
 .kartu-stat {
   background: var(--putih);
   border: 1.5px solid var(--garis);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 18px 20px;
-  transition: box-shadow .2s, border-color .2s, transform .15s;
+  transition: box-shadow 150ms cubic-bezier(.2,.8,.2,1), border-color 150ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1);
   cursor: pointer;
   user-select: none;
   position: relative;
@@ -988,17 +988,17 @@ body:not(.app-aktif) #bottom-nav {
   top: 0; left: 0; right: 0;
   height: 3px;
   background: var(--kartu-aksen, var(--biru));
-  border-radius: 16px 16px 0 0;
+  border-radius: 12px 12px 0 0;
 }
 .kartu-stat:hover {
-  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  box-shadow: 0 4px 14px rgba(15,37,71,.07);
   transform: translateY(-2px);
   border-color: var(--kartu-aksen, var(--biru));
 }
 .kartu-stat.aktif {
   border-color: var(--kartu-aksen, var(--biru));
   background: var(--kartu-bg, var(--biru-50));
-  box-shadow: 0 4px 20px rgba(0,0,0,.10);
+  box-shadow: 0 4px 14px rgba(15,37,71,.09);
   transform: translateY(-2px);
 }
 .kartu-stat-label {
@@ -1088,7 +1088,7 @@ body:not(.app-aktif) #bottom-nav {
 }
 .wadah-tabel-modern {
   border: 1.5px solid var(--garis);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1123,7 +1123,7 @@ body:not(.app-aktif) #bottom-nav {
 .admin-section {
   background: var(--putih);
   border: 1.5px solid var(--garis);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -1373,7 +1373,7 @@ body:not(.app-aktif) #bottom-nav {
 
 /* Badges Tambahan */
 .badge-belum { background: #F1F5F9; color: var(--redup); }
-.badge-quran { background: var(--ungu-bg, #F5F3FF); color: var(--ungu, #7C3AED); }
+.badge-quran { background: var(--ungu-bg, #CCFBF1); color: var(--ungu, #0F766E); }
 
 /* Animasi Fade Guru Tab */
 .guru-fade {

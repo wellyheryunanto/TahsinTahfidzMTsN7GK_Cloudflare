@@ -1506,10 +1506,10 @@ function tampilSiswaTahfidz(p) {
   ) : null;
 
   const bannerKhatamJuz30 = ring.juz1Terbuka ? h('div', {class:'panel-apresiasi quran', style:'margin-top:14px'},
-    h('div', {style:'font-size:1.8rem;line-height:1'}, '🔓'),
+    h('div', {style:'color:#0F766E;display:flex;align-items:center;flex:none'}, h('span', {html:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>'})),
     h('div', null,
-      h('strong', {style:'color:#5B21B6;font-size:.95rem;display:block'}, 'Maa Syaa Allah! Khatam Juz 30 — Juz 1 Terbuka'),
-      h('p', {class:'kecil', style:'color:#6D28D9;margin:2px 0 0'}, 'Seluruh 37 surah Juz 30 telah tuntas. Sekarang Anda bisa menyetor Juz 1 per ayat!'))
+      h('strong', {style:'color:#115E59;font-size:.95rem;display:block'}, 'Maa Syaa Allah! Khatam Juz 30 — Juz 1 Terbuka'),
+      h('p', {class:'kecil', style:'color:#0F766E;margin:2px 0 0'}, 'Seluruh 37 surah Juz 30 telah tuntas. Sekarang Anda bisa menyetor Juz 1 per ayat!'))
   ) : null;
 
   // Card Progres Kelulusan & Hafalan
