@@ -107,6 +107,10 @@ textarea{min-height:84px;resize:vertical}
   --navy: #0F2547;
   --navy-deep: #091933;
   --navy-mid: #1E3A8A;
+  --m-ease: cubic-bezier(.2, .8, .2, 1);
+  --m-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --m-slide: 240ms;
+  --m-panel: 200ms;
 }
 
 /* Wrapper full-screen saat login */
@@ -227,8 +231,9 @@ textarea{min-height:84px;resize:vertical}
   line-height: 1.45;
 }
 
-/* Segmented Tab Control */
+/* Segmented Tab Control (indikator geser GPU) */
 .seg-ctrl {
+  position: relative;
   display: flex;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
@@ -237,10 +242,29 @@ textarea{min-height:84px;resize:vertical}
   gap: 3px;
   margin-bottom: 24px;
 }
+.seg-ctrl::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 9px) / 2);
+  background: var(--putih);
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  transition: transform var(--m-slide) var(--m-ease-io);
+  pointer-events: none;
+  z-index: 0;
+}
+.seg-ctrl[data-idx="1"]::before {
+  transform: translateX(calc(100% + 3px));
+}
 .seg-ctrl button {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 40px;
-  border: 1px solid transparent;
+  border: 0;
   padding: 8px 12px;
   border-radius: 7px;
   font-family: inherit;
@@ -249,7 +273,7 @@ textarea{min-height:84px;resize:vertical}
   color: #475569;
   background: transparent;
   cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  transition: color .15s var(--m-ease), transform 90ms var(--m-ease);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -257,12 +281,12 @@ textarea{min-height:84px;resize:vertical}
 }
 .seg-ctrl button:hover:not(.aktif) {
   color: var(--ink);
-  background: rgba(255,255,255,.6);
+}
+.seg-ctrl button:active {
+  transform: scale(.985);
 }
 .seg-ctrl button.aktif {
-  background: var(--putih);
   color: var(--biru-tua);
-  border-color: #CBD5E1;
 }
 .seg-ctrl.emerald button.aktif {
   color: var(--emerald);
@@ -271,6 +295,29 @@ textarea{min-height:84px;resize:vertical}
   width: 16px;
   height: 16px;
   flex: none;
+}
+
+@keyframes panelSwap {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.login-panel-swap {
+  animation: panelSwap var(--m-panel) var(--m-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-ctrl::before,
+  .seg-ctrl button,
+  .tombol-login,
+  .input-wrap input,
+  .input-eye {
+    transition: none !important;
+  }
+  .login-panel-swap,
+  .fade-in-main,
+  .login-err-card {
+    animation: none !important;
+  }
 }
 
 /* Input dengan Icon SVG */
@@ -2852,8 +2899,16 @@ $('btn-keluar').onclick = keluar;
 function pilihTabLogin(tab) {
   $('tab-btn-siswa').className = tab === 'siswa' ? 'aktif' : '';
   $('tab-btn-pendidik').className = tab === 'pendidik' ? 'aktif' : '';
-  $('f-siswa').hidden = tab !== 'siswa';
-  $('f-pendidik').hidden = tab !== 'pendidik';
+  const seg = document.getElementById('seg-ctrl-login');
+  if (seg) seg.dataset.idx = tab === 'pendidik' ? '1' : '0';
+  const fSiswa = $('f-siswa');
+  const fPendidik = $('f-pendidik');
+  fSiswa.hidden = tab !== 'siswa';
+  fPendidik.hidden = tab !== 'pendidik';
+  const aktifForm = tab === 'pendidik' ? fPendidik : fSiswa;
+  aktifForm.classList.remove('login-panel-swap');
+  void aktifForm.offsetWidth;
+  aktifForm.classList.add('login-panel-swap');
   tampilLoginErr('');
 }
 
@@ -8736,12 +8791,21 @@ function renderTahfidzAdmin(el, p) {
 function pilihModeAppLogin(mode) {
   state.modeApp = (mode === 'tahfidz') ? 'tahfidz' : 'tahsin';
   try { localStorage.setItem('tahsin_mode_app', state.modeApp); } catch(e) {}
+  const seg = document.getElementById('seg-ctrl-app');
+  if (seg) seg.dataset.idx = state.modeApp === 'tahfidz' ? '1' : '0';
   const b1 = document.getElementById('app-btn-tahsin');
   const b2 = document.getElementById('app-btn-tahfidz');
   if (b1) b1.classList.toggle('aktif', state.modeApp === 'tahsin');
   if (b2) b2.classList.toggle('aktif', state.modeApp === 'tahfidz');
   const lbl = state.modeApp === 'tahfidz' ? "Tahfidz Al-Qur'an" : "Tahsin Al-Qur'an";
-  document.querySelectorAll('.lmh-nama, .lk-judul').forEach(el => { el.textContent = lbl; });
+  document.querySelectorAll('.lmh-nama, .lk-judul').forEach(el => {
+    if (el.textContent !== lbl) {
+      el.textContent = lbl;
+      el.classList.remove('login-panel-swap');
+      void el.offsetWidth;
+      el.classList.add('login-panel-swap');
+    }
+  });
 }
 
 (function initModeAppLogin(){
