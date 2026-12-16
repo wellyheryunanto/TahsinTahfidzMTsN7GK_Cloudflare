@@ -11,6 +11,11 @@ import {
   apiSimpanSetoran, apiHapusSetoranPending, apiSetoranMadrasah, apiBatchSetoranMadrasah,
   apiAntreanVerifikasi, apiVerifikasiSetoran, apiTambahCatatan, apiDetailSiswa
 } from './setoran.js';
+import {
+  apiSimpanSetoranTahfidz, apiHapusSetoranTahfidzPending, apiSetoranTahfidzMadrasah,
+  apiBatchSetoranTahfidzMadrasah, apiAntreanVerifikasiTahfidz, apiVerifikasiSetoranTahfidz,
+  apiSimpanMultiSurahTahfidz, apiHapusSetoranTahfidzPendidik, apiResetMundurTahfidz
+} from './tahfidz.js';
 
 export const PORTED = {
   apiStatistikLogin: async ({ db }) => statistikLogin(db),
@@ -46,7 +51,18 @@ export const PORTED = {
   apiAntreanVerifikasi: ({ db, args }) => apiAntreanVerifikasi(db, args[0], args[1]),
   apiVerifikasiSetoran: ({ db, args }) => apiVerifikasiSetoran(db, args[0], args[1], args[2]),
   apiTambahCatatan: ({ db, args }) => apiTambahCatatan(db, args[0], args[1], args[2], args[3]),
-  apiDetailSiswa: ({ db, args }) => apiDetailSiswa(db, args[0], args[1], args[2])
+  apiDetailSiswa: ({ db, args }) => apiDetailSiswa(db, args[0], args[1], args[2]),
+
+  // --- Tahfidz Juz 30 & Juz 1 ---
+  apiSimpanSetoranTahfidz: ({ db, args }) => apiSimpanSetoranTahfidz(db, args[0], args[1], args[2]),
+  apiHapusSetoranTahfidzPending: ({ db, args }) => apiHapusSetoranTahfidzPending(db, args[0], args[1], args[2]),
+  apiSetoranTahfidzMadrasah: ({ db, args }) => apiSetoranTahfidzMadrasah(db, args[0], args[1], args[2], args[3]),
+  apiBatchSetoranTahfidzMadrasah: ({ db, args }) => apiBatchSetoranTahfidzMadrasah(db, args[0], args[1], args[2]),
+  apiAntreanVerifikasiTahfidz: ({ db, args }) => apiAntreanVerifikasiTahfidz(db, args[0], args[1]),
+  apiVerifikasiSetoranTahfidz: ({ db, args }) => apiVerifikasiSetoranTahfidz(db, args[0], args[1], args[2]),
+  apiSimpanMultiSurahTahfidz: ({ db, args }) => apiSimpanMultiSurahTahfidz(db, args[0], args[1], args[2], args[3], args[4]),
+  apiHapusSetoranTahfidzPendidik: ({ db, args }) => apiHapusSetoranTahfidzPendidik(db, args[0], args[1], args[2], args[3]),
+  apiResetMundurTahfidz: ({ db, args }) => apiResetMundurTahfidz(db, args[0], args[1], args[2], args[3])
 };
 
 export const PORTED_NAMES = Object.keys(PORTED);

@@ -28,6 +28,7 @@ wrangler.jsonc     -> konfigurasi Worker + static assets
 | `auth.js` | Login santri & pendidik (salinan `auth*_` di Code.gs) |
 | `paket.js` | `paketSiswa_`, `paketGuru_`, `paketAdmin_`, statistik login |
 | `setoran.js` | Setoran Tahsin: validasi, simpan, hapus pending, verifikasi |
+| `tahfidz.js` | Setoran Tahfidz Juz 30/1, verifikasi, multi surah, reset mundur |
 | `ringkas.js` | Ringkasan Tahsin & Tahfidz, evaluasi kelulusan |
 | `ref.js` | Posisi Iqro'/Al-Qur'an, referensi surah & juz |
 | `quran.js` | Data 114 surah + jumlah ayat + awal juz (disalin dari Code.gs) |
@@ -85,8 +86,12 @@ Kalau dikosongkan, Worker hanya melayani fungsi yang sudah dipindahkan.
 | `apiSetoranMadrasah`, `apiBatchSetoranMadrasah` | **Worker -> Supabase** |
 | `apiAntreanVerifikasi`, `apiVerifikasiSetoran` | **Worker -> Supabase** |
 | `apiDetailSiswa`, `apiTambahCatatan` | **Worker -> Supabase** |
-| Tahfidz (setoran, verifikasi, multi surah) | lewat jembatan GAS |
+| `apiSimpanSetoranTahfidz`, `apiHapusSetoranTahfidzPending` | **Worker -> Supabase** |
+| `apiSetoranTahfidzMadrasah`, `apiBatchSetoranTahfidzMadrasah` | **Worker -> Supabase** |
+| `apiAntreanVerifikasiTahfidz`, `apiVerifikasiSetoranTahfidz` | **Worker -> Supabase** |
+| `apiSimpanMultiSurahTahfidz`, `apiHapusSetoranTahfidzPendidik`, `apiResetMundurTahfidz` | **Worker -> Supabase** |
 | Laporan (harian, bulanan, tahunan, statistik) | lewat jembatan GAS |
+| CRUD guru/siswa, plotting bimbingan, backup/restore | lewat jembatan GAS |
 
 ## Catatan keamanan
 

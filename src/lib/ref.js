@@ -8,6 +8,7 @@ import { str_ } from './util.js';
 
 export const IQRO_JILID = 6;
 export const IQRO_HAL = 32;
+export const MAKS_MUNDUR_HARI = 7;
 export const TARGET_MIN_TAHFIDZ = 25; // An-Nas (114) s.d. Al-Balad (90)
 export const TOTAL_SURAH_JUZ30 = 37;  // An-Nas (114) s.d. An-Naba' (78)
 export const KELANCARAN = ['Lancar', 'Cukup lancar', 'Perlu diulang'];

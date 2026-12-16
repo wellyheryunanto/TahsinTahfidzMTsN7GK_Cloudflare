@@ -5,18 +5,16 @@
  */
 
 import {
-  str_, tgl_, hariIni_, waktu_, bersih_, hapusNol_, samaAngka_
+  str_, tgl_, hariIni_, waktu_, bersih_, hapusNol_, samaAngka_, tambahHari_
 } from './util.js';
 import {
-  IQRO_JILID, IQRO_HAL, KELANCARAN, PENDAMPING,
+  IQRO_JILID, IQRO_HAL, KELANCARAN, PENDAMPING, MAKS_MUNDUR_HARI,
   nomorSurah_, juzDari_
 } from './ref.js';
 import { NAMA_SURAH, AYAT_SURAH } from './quran.js';
 import { mapBarisToDb_ } from './db.js';
 import { authSiswa_, authPendidik_ } from './auth.js';
 import { paketSiswa_, paketGuru_, paketAdmin_ } from './paket.js';
-
-const MAKS_MUNDUR_HARI = 7;
 
 /** Validasi isian setoran; melempar pesan yang sama seperti versi GAS. */
 export function validasi_(d, sumber) {
@@ -25,10 +23,10 @@ export function validasi_(d, sumber) {
   if (jenis !== "Iqro'" && jenis !== "Al-Qur'an") throw new Error("Pilih jenis bacaan: Iqro' atau Al-Qur'an.");
 
   const tanggal = str_(d.tanggal);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal) || tambahHari(tanggal, 0) !== tanggal) throw new Error('Tanggal tidak valid.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal) || tambahHari_(tanggal, 0) !== tanggal) throw new Error('Tanggal tidak valid.');
   const hari = hariIni_();
   if (tanggal > hari) throw new Error('Tanggal tidak boleh di masa depan.');
-  if (tanggal < tambahHari(hari, -MAKS_MUNDUR_HARI)) throw new Error('Pengisian mundur maksimal ' + MAKS_MUNDUR_HARI + ' hari.');
+  if (tanggal < tambahHari_(hari, -MAKS_MUNDUR_HARI)) throw new Error('Pengisian mundur maksimal ' + MAKS_MUNDUR_HARI + ' hari.');
 
   let jilid = '', halaman = '', surah = '', ayat = '', juz = '';
   if (jenis === "Iqro'") {
@@ -62,11 +60,6 @@ export function validasi_(d, sumber) {
   };
 }
 
-function tambahHari(ymd, n) {
-  const p = String(ymd).split('-').map(Number);
-  return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10);
-}
-
 async function simpan_(db, s, v, sumber, idGuru) {
   const isMadrasah = (sumber === 'Madrasah');
   const statusVerifikasi = isMadrasah ? 'Disetujui' : (v.statusVerifikasi || 'Pending');
@@ -81,7 +74,8 @@ async function simpan_(db, s, v, sumber, idGuru) {
   ])]);
 }
 
-async function cariSiswa_(db, nis) {
+/** Cari satu santri berdasarkan NIS (dipakai juga oleh modul Tahfidz). */
+export async function cariSiswa_(db, nis) {
   const nisStr = str_(nis);
   let s = (await db.select('Siswa', 'nis=eq.' + encodeURIComponent(nisStr) + '&limit=1'))[0];
   if (!s) {
