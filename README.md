@@ -12,11 +12,34 @@ public/            -> dikirim ke browser (statis)
   _headers
 
 src/index.js       -> Worker: melayani statis + POST /api
+src/lib/           -> modul API: db, auth, paket, ringkas, util, ref
 
 gas/Bridge.gs      -> tempel ke Apps Script (jembatan sementara)
 
 wrangler.jsonc     -> konfigurasi Worker + static assets
 ```
+
+## Modul `src/lib/`
+
+| File | Isi |
+|---|---|
+| `db.js` | Klien Supabase REST (paginasi, prefetch, insert/patch/delete) |
+| `meta.js` | Peta kolom aplikasi <-> kolom Supabase |
+| `auth.js` | Login santri & pendidik (salinan `auth*_` di Code.gs) |
+| `paket.js` | `paketSiswa_`, `paketGuru_`, `paketAdmin_`, statistik login |
+| `ringkas.js` | Ringkasan Tahsin & Tahfidz, evaluasi kelulusan |
+| `ref.js` | Posisi Iqro'/Al-Qur'an, referensi surah & juz |
+| `quran.js` | Data 114 surah + jumlah ayat + awal juz (disalin dari Code.gs) |
+| `util.js` | Tanggal (Asia/Jakarta), teks, pengurutan kelas |
+
+Menambah fungsi baru: tulis handler di `src/lib/api.js`, lalu masukkan namanya
+ke objek `PORTED`. Fungsi yang tidak ada di `PORTED` tetap diteruskan ke GAS.
+
+## Pengaman saat transisi
+
+Kalau `SUPABASE_KEY` belum diisi, fungsi yang sudah dipindah **otomatis
+kembali lewat GAS** (selama `GAS_URL` ada). Artinya login tidak akan mati
+hanya karena kunci database belum dipasang.
 
 ## Environment variables
 
@@ -54,8 +77,11 @@ Kalau dikosongkan, Worker hanya melayani fungsi yang sudah dipindahkan.
 | Router `/api` + health check | selesai |
 | `run()` frontend (fetch, tanpa `google.script.run`) | selesai |
 | Logo dipisah dari HTML (base64 -> `logo.png`) | selesai |
-| Login siswa/guru, paket data, setoran, laporan | **lewat jembatan GAS** |
-| Port penuh ke Supabase langsung | belum |
+| `apiStatistikLogin` | **Worker -> Supabase** |
+| `apiLoginSiswa`, `apiLoginPendidik` | **Worker -> Supabase** |
+| `apiPaketGuru`, `apiPaketAdmin` | **Worker -> Supabase** |
+| Setoran, verifikasi, catatan, laporan | lewat jembatan GAS |
+| Port penuh ke Supabase langsung | sedang berjalan |
 
 ## Catatan keamanan
 

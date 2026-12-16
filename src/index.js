@@ -82,13 +82,22 @@ async function handleApi(request, env) {
     if (fn === 'ping') return await ping(env);
 
     const lokal = PORTED[fn];
-    if (lokal) {
+    const adaDb = !!(env.SUPABASE_URL && env.SUPABASE_KEY);
+    if (lokal && adaDb) {
       const db = createDb(env);
       const data = await lokal({ db, args });
       return json({ ok: true, data });
     }
 
     if (env.GAS_URL) return await gasForward(env, fn, args);
+
+    if (lokal) {
+      return json({
+        ok: false,
+        error: 'Database belum tersambung: SUPABASE_URL / SUPABASE_KEY belum diisi di server. ' +
+          'Isi di Cloudflare -> Worker -> Settings -> Variables and Secrets (bagian Production), lalu Deploy.'
+      }, 503);
+    }
 
     return json({
       ok: false,
