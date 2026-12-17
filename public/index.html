@@ -37,6 +37,38 @@
   --display-tracking-xl: -0.045em;
   --ly-scale: .98;
 }
+/* Floating Pill Navbar + Auto-Hide saat Scroll (gaya tasteskill.dev) */
+header.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 12px 16px 0;
+  background: transparent;
+  border-bottom: 0;
+  pointer-events: none;
+  transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1), opacity .28s ease;
+}
+header.nav.is-hidden {
+  transform: translateY(calc(-100% - 16px));
+  opacity: 0;
+}
+header.nav .nav__bar {
+  pointer-events: auto;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  box-shadow: 0 8px 28px -14px rgba(0, 0, 0, 0.16);
+}
+main#top {
+  padding-top: 76px;
+}
 .brand-logo { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; display: block; flex: none; }
 
 /* Tombol Masuk pojok kanan atas ringkas & proporsional */
@@ -49,7 +81,10 @@
   white-space: nowrap;
 }
 @media (max-width: 639px) {
-  .nav__logo { font-size: 0.95rem; gap: 8px; }
+  header.nav { padding: 10px 12px 0; }
+  header.nav .nav__bar { padding: 6px 8px 6px 12px; }
+  main#top { padding-top: 66px; }
+  .nav__logo { font-size: 0.92rem; gap: 7px; }
   .nav__actions .nav-login-btn {
     padding: 5px 12px;
     min-height: 30px;
@@ -180,28 +215,46 @@
 .closing-glow__meta {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: var(--s-7);
-  padding-bottom: var(--s-6);
+  padding-bottom: var(--s-5);
+}
+.closing-glow__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-6);
+  align-items: start;
+}
+.closing-glow__brand { grid-column: 1 / span 6; display: grid; gap: 10px; }
+.closing-glow__cols {
+  grid-column: 7 / span 6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+}
+@media (max-width: 767px) {
+  .closing-glow__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .closing-glow__brand, .closing-glow__cols { grid-column: 1 / -1; }
 }
 .closing-glow .nav__logo { color: #ffffff; }
-.closing-glow .footer__lede { color: rgba(248, 248, 248, 0.65); max-width: 38ch; font-size: var(--t-small); }
-.closing-glow .footer__col h4 { color: rgba(248, 248, 248, 0.92); font-size: var(--t-small); font-weight: 600; margin-bottom: 12px; }
-.closing-glow .footer__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.closing-glow .footer__col a { color: rgba(248, 248, 248, 0.64); text-decoration: none; font-size: var(--t-small); transition: color .2s ease; }
+.closing-glow .footer__lede { color: rgba(248, 248, 248, 0.65); max-width: 38ch; font-size: var(--t-small); margin: 0; }
+.closing-glow .footer__col h4 { color: rgba(248, 248, 248, 0.95); font-size: var(--t-small); font-weight: 600; margin: 0 0 12px; }
+.closing-glow .footer__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.closing-glow .footer__col a { color: rgba(248, 248, 248, 0.68); text-decoration: none; font-size: var(--t-small); transition: color .2s ease; }
 .closing-glow .footer__col a:hover { color: #ffffff; }
 .closing-glow .footer__legal {
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
-  padding: var(--s-5) 0 var(--s-6);
+  margin-top: var(--s-7);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--s-5) 0 var(--s-4);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 16px;
   font-size: 0.8125rem;
-  color: rgba(248, 248, 248, 0.56);
+  color: rgba(248, 248, 248, 0.58);
 }
 .wordmark-wrap {
   position: relative;
   z-index: 1;
-  padding: 8px 16px 0;
+  padding: 16px 14px 0;
   overflow: hidden;
   user-select: none;
 }
@@ -210,15 +263,15 @@
   text-align: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 11.4vw, 9.5rem);
-  line-height: 0.88;
+  font-size: clamp(2.1rem, 10.6vw, 9.2rem);
+  line-height: 0.9;
   letter-spacing: -0.048em;
   white-space: nowrap;
   background: linear-gradient(180deg, #ffffff 0%, #d8efe0 65%, rgba(216, 239, 224, 0.55) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transform: translateY(8%);
+  transform: translateY(6%);
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -380,13 +433,15 @@
       <h2 id="close-h">Pantau bacaan &amp; hafalan dengan rapi.</h2>
     </div>
     <div class="closing-glow__meta" data-reveal style="--rev-delay: 100ms">
-      <div class="grid">
-        <div class="span-6 stack-5">
+      <div class="closing-glow__grid">
+        <div class="closing-glow__brand">
           <a class="nav__logo" href="#top"><img class="brand-logo" src="logo.png" alt="Logo Kemenag" width="24" height="24">Mutqin MTsN7GK</a>
           <p class="footer__lede">Blembeman, Natah, Nglipar, Gunungkidul · Kementerian Agama RI</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h4>Program</h4><ul><li><a href="#fitur">Peta Iqro' 1–6</a></li><li><a href="#fitur">Tahfidz Juz 30</a></li><li><a href="#peran">Tiga Peran</a></li></ul></div>
-        <div class="span-3 footer__col"><h4>Navigasi</h4><ul><li><a href="#top">Kembali ke atas</a></li><li><a href="#fitur">Fitur Portal</a></li></ul></div>
+        <div class="closing-glow__cols">
+          <div class="footer__col"><h4>Program</h4><ul><li><a href="#fitur">Peta Iqro' 1–6</a></li><li><a href="#fitur">Tahfidz Juz 30</a></li><li><a href="#peran">Tiga Peran</a></li></ul></div>
+          <div class="footer__col"><h4>Navigasi</h4><ul><li><a href="#top">Kembali ke atas</a></li><li><a href="#fitur">Fitur Portal</a></li><li><a href="#peran">Akses Peran</a></li></ul></div>
+        </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 MTsN 7 Gunungkidul</span>
@@ -401,6 +456,21 @@
 
 <script>
 (() => {
+  const nav = document.querySelector('header.nav');
+  if (nav) {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const menuOpen = nav.classList.contains('is-open');
+      if (!menuOpen && y > 80 && y > lastY + 6) {
+        nav.classList.add('is-hidden');
+      } else if (y < lastY - 6 || y <= 40) {
+        nav.classList.remove('is-hidden');
+      }
+      lastY = y;
+    }, { passive: true });
+  }
+
   const els = Array.from(document.querySelectorAll('[data-reveal]'));
   const show = (el) => el.classList.add('is-in');
   if ('IntersectionObserver' in window) {
