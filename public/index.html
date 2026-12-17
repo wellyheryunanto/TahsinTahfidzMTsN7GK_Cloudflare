@@ -260,11 +260,14 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
   .d-bar > i { width: var(--v, 100%); transition: none; }
 }
 
-/* Scroll-Scrubbed Sticky Statement (halus, tanpa celah putih, kedua baris tetap tampil) */
+/* Scroll-Scrubbed Sticky Statement (ringkas, tanpa jeda kosong di HP) */
 .brief-stage {
   position: relative;
-  height: 185vh;
-  background: linear-gradient(180deg, var(--surface, #eeeeee) 0%, #f8f8f8 22%, #0a100c 65%, #0a100c 100%);
+  height: 155vh;
+  background: linear-gradient(180deg, var(--surface, #eeeeee) 0%, #f8f8f8 20%, #0a100c 68%, #0a100c 100%);
+}
+@media (max-width: 767px) {
+  .brief-stage { height: 135vh; }
 }
 .brief-stage__sticky {
   position: sticky;
@@ -339,13 +342,18 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
   .brief-headline { opacity: 1; filter: none; transform: none; }
 }
 
-/* Dark Ambient Glow Footer + Giant Wordmark (gaya tasteskill.dev) */
+/* Dark Ambient Glow Footer + Giant Wordmark (penuh 1 layar seperti tasteskill.dev) */
 .closing-glow {
   position: relative;
   overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: #0a100c;
   color: #f8f8f8;
-  padding-top: clamp(24px, 4vw, 56px);
+  padding-top: clamp(56px, 9vh, 108px);
 }
 .closing-glow::before {
   content: "";
@@ -383,9 +391,9 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
   color: #ffffff;
 }
 .closing-glow__meta {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: var(--s-7);
-  padding-bottom: var(--s-5);
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: var(--s-4);
 }
 .closing-glow__grid {
   display: grid;
@@ -704,13 +712,13 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
       const glowOp = lerp(0.08, 0.92, glowIn) * (1 - glowOut * 0.72);
       const glowScale = lerp(0.94, 1.14, glowIn);
 
-      // "Satu portal madrasah" tetap ada di akhir dengan ukuran identik, hanya beda kontras
-      const eyeShift = inv(0.25, 0.68, p);
-      const eyeR = Math.round(lerp(10, 214, eyeShift));
-      const eyeG = Math.round(lerp(10, 240, eyeShift));
-      const eyeB = Math.round(lerp(10, 224, eyeShift));
-      const eyeOp = lerp(0.95, 0.42, eyeShift);
-      const eyeBlur = Math.sin(clamp01((p - 0.25) / 0.45) * Math.PI) * 1.4;
+      // "Satu portal madrasah" tetap tajam & kontras (hitam di terang -> oranye cerah #fb923c di gelap)
+      const eyeShift = inv(0.24, 0.64, p);
+      const eyeR = Math.round(lerp(10, 251, eyeShift));
+      const eyeG = Math.round(lerp(10, 146, eyeShift));
+      const eyeB = Math.round(lerp(10, 60, eyeShift));
+      const eyeOp = 1;
+      const eyeBlur = 0;
       const eyeY = lerp(8, 0, inv(0.0, 0.35, p));
 
       // "Pantau bacaan & hafalan dengan rapi." muncul lembut dari blur -> tajam putih kontras
