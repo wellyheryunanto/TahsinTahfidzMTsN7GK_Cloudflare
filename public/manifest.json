@@ -2,7 +2,7 @@
   "name": "Tahsin & Tahfidz MTsN 7 Gunungkidul",
   "short_name": "Tahsin MTsN 7",
   "description": "Portal pemantauan setoran Tahsin dan Tahfidz Al-Qur'an MTsN 7 Gunungkidul",
-  "start_url": "/",
+  "start_url": "/app.html",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0F2547",

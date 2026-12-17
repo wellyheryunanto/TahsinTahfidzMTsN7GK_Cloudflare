@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0F2547">
+<title>Tahsin MTsN 7 Gunungkidul</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&display=swap">
+<link rel="stylesheet" href="css/base.css?v=20261217">
+<link rel="stylesheet" href="css/login.css?v=20261217">
+<link rel="stylesheet" href="css/app.css?v=20261217">
+</head>
+<body>
+<div id="loading" role="progressbar" aria-label="Memuat" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- App Shell: sidebar di kiri + konten di kanan -->
+<div class="app-shell">
+  <!-- Sidebar diisi via JS: buatSidebar() -->
+
+  <!-- Area Konten Kanan -->
+  <div class="app-konten">
+
+    <!-- Topbar -->
+    <div class="topbar no-print">
+      <div class="topbar-kiri">
+        <button type="button" id="btn-hamburger" onclick="bukaSidebarMobile()" title="Menu" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <span class="topbar-judul" id="topbar-judul">Pemantauan Tahsin</span>
+      </div>
+      <div class="topbar-kanan">
+        <div class="topbar-sync-status" title="Database Terhubung & Tersinkronisasi">
+          <span class="sync-dot-live"></span>
+          <span class="sync-dot-label">Terhubung</span>
+        </div>
+        <div id="badge-pengguna" class="user-badge" hidden></div>
+        <button type="button" class="tombol garis kecil" id="btn-keluar" hidden>Keluar</button>
+      </div>
+    </div>
+
+    <!-- Header lama tetap ada (disembunyikan via CSS saat app-aktif) -->
+    <header class="atas no-print">
+      <div class="merek"><span class="logo" aria-hidden="true"></span><span>Tahsin MTsN 7 Gunungkidul</span></div>
+    </header>
+
+    <!-- Scroll area konten -->
+    <div class="app-scroll">
+
+<main>
+  <!-- 1. TAMPILAN LOGIN -->
+  <section id="v-login" class="no-print">
+  <!-- Mobile Header: singkat -->
+  <div class="login-mobile-header">
+    <div class="lmh-logo">
+      <img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="40" height="40">
+    </div>
+    <div class="lmh-teks">
+      <p class="lmh-nama">Tahsin Al-Qur'an</p>
+      <p class="lmh-sub">MTsN 7 Gunungkidul</p>
+    </div>
+  </div>
+
+  <!-- Panel Kiri: Branding editorial (desktop) -->
+  <div class="login-panel-kiri">
+    <div class="lk-brand-top">
+      <div class="lk-logo-wrap"><img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="42" height="42"></div>
+      <div class="lk-instansi">MTsN 7 Gunungkidul<br>Kementerian Agama RI</div>
+    </div>
+    <div class="lk-hero-copy">
+      <p class="lk-bismillah" lang="ar" dir="rtl">&#x200F;&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x627;&#x644;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x670;&#x646;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</p>
+      <h1 class="lk-judul">Tahsin Al-Qur'an</h1>
+      <p class="lk-sub">Portal pemantauan setoran, verifikasi bacaan, dan perkembangan hafalan santri MTsN 7 Gunungkidul.</p>
+    </div>
+    <p class="login-footer-kiri">Kemenag RI &middot; Kab. Gunungkidul</p>
+  </div>
+
+  <!-- Panel Kanan: Form Login -->
+  <div class="login-panel-kanan">
+    <div class="login-form-wrap">
+      <p class="login-salam">Masuk</p>
+      <p class="login-sub">Pilih program dan peran Anda untuk melanjutkan.</p>
+
+      <div class="seg-ctrl" id="seg-ctrl-app" style="margin-bottom:10px">
+        <button type="button" id="app-btn-tahsin" class="aktif" onclick="pilihModeAppLogin('tahsin')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Tahsin</span>
+        </button>
+        <button type="button" id="app-btn-tahfidz" onclick="pilihModeAppLogin('tahfidz')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Tahfidz</span>
+        </button>
+      </div>
+
+      <div class="seg-ctrl emerald" id="seg-ctrl-login">
+        <button type="button" id="tab-btn-siswa" class="aktif" onclick="pilihTabLogin('siswa')">Siswa / Wali</button>
+        <button type="button" id="tab-btn-pendidik" onclick="pilihTabLogin('pendidik')">Guru / Kepala</button>
+      </div>
+
+      <form id="f-siswa" autocomplete="off">
+        <div class="input-grup">
+          <label for="nis">NIS</label>
+          <div class="input-wrap emerald">
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 11h2M7 11h2"/></svg>
+            </span>
+            <input type="text" id="nis" inputmode="numeric" placeholder="Nomor Induk Siswa" required>
+          </div>
+        </div>
+        <div class="input-grup">
+          <label for="pin">PIN</label>
+          <div class="input-wrap emerald">
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" id="pin" inputmode="numeric" maxlength="6" placeholder="6 digit" required>
+            <button type="button" class="input-eye" id="lihat-pin" title="Tampilkan PIN" aria-label="Tampilkan PIN">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="tombol-login emerald-btn">Masuk</button>
+        <p class="login-hint">Lupa PIN? Hubungi guru pembimbing.</p>
+      </form>
+
+      <form id="f-pendidik" autocomplete="off" hidden>
+        <div class="input-grup">
+          <label for="id-pendidik">NIP / ID / Nama</label>
+          <div class="input-wrap">
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input type="text" id="id-pendidik" placeholder="NIP, ID, atau nama pengguna" required>
+          </div>
+        </div>
+        <div class="input-grup">
+          <label for="sandi-pendidik">Kata sandi</label>
+          <div class="input-wrap">
+            <span class="input-icon-kiri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" id="sandi-pendidik" placeholder="Kata sandi" required>
+            <button type="button" class="input-eye" id="lihat-sandi-pendidik" title="Tampilkan sandi" aria-label="Tampilkan sandi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="tombol-login">Masuk</button>
+        <p class="login-hint">Lupa sandi? Hubungi admin madrasah.</p>
+      </form>
+
+      <div class="login-err-card" id="login-err" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <span id="login-err-teks"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 2. TAMPILAN SISWA / WALI -->
+  <section id="v-siswa" hidden></section>
+
+  <!-- 3. TAMPILAN GURU PENDAMPING -->
+  <section id="v-guru" hidden></section>
+
+  <!-- 4. TAMPILAN KEPALA MADRASAH / ADMIN -->
+  <section id="v-admin" hidden></section>
+</main>
+    </div><!-- /app-scroll -->
+  </div><!-- /app-konten -->
+</div><!-- /app-shell -->
+
+<div id="modal" role="dialog" aria-modal="true" hidden></div>
+<button id="btn-kembali-atas" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" class="no-print">↑</button>
+
+<script src="js/core.js?v=20261217" defer></script>
+<script src="js/tahsin-siswa.js?v=20261217" defer></script>
+<script src="js/tahsin-guru.js?v=20261217" defer></script>
+<script src="js/tahsin-admin.js?v=20261217" defer></script>
+<script src="js/layout.js?v=20261217" defer></script>
+<script src="js/tahfidz.js?v=20261217" defer></script>
+<script src="js/halaqah.js?v=20261217" defer></script>
+</body>
+</html>

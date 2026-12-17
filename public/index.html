@@ -1,192 +1,262 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0F2547">
-<title>Tahsin MTsN 7 Gunungkidul</title>
-<link rel="manifest" href="manifest.json">
+<title>Tahsin MTsN 7 Gunungkidul: Portal Pemantauan Bacaan &amp; Hafalan</title>
+<meta name="description" content="Portal pemantauan setoran Tahsin Iqro' 1–6 dan Tahfidz Juz 30 untuk santri, wali, guru pembimbing, dan kepala madrasah MTsN 7 Gunungkidul.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tahsin MTsN 7 Gunungkidul: Portal Pemantauan Bacaan &amp; Hafalan">
+<meta property="og:description" content="Setoran harian di rumah, verifikasi guru halaqah, dan rekap kelulusan Iqro' 6 hingga 25 surah Al-Balad.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#f8f8f8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261217">
-<link rel="stylesheet" href="css/login.css?v=20261217">
-<link rel="stylesheet" href="css/app.css?v=20261217">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/layout/demo.css">
+<style>
+:root {
+  --p-bg: #f8f8f8; --p-surface: #eeeeee; --p-ink: #0a0a0a; --p-muted: #6a6a6a;
+  --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
+  --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: .98;
+}
+.brand-logo { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; display: block; }
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+.d-note__line:first-of-type { border-top: 0; }
+.d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 12px; font-weight: 700; }
+.d-note__line i.warn { background: #fdf0dc; color: #8a5300; }
+.d-note__line b { font-weight: 500; color: #16181a; }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+.ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 64px 104px; }
+.ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
+.d-avatar { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: #e7f4ec; color: #1f6b3a; }
+.d-avatar.alt { background: #eff6ff; color: #1d4ed8; }
+.d-avatar.warn { background: #fdf0dc; color: #8a5300; }
+.open-cards .panel { --p-h: 248px; background:
+    radial-gradient(80% 70% at 20% 0%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    var(--ground-bg); }
+.open-cards .d-card { box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .35); }
+.open-cards .d-note__line:first-of-type { border-top: 1px solid rgb(0 0 0 / .06); }
+.open-cards .stage > .at-rise { --ax: 20px; --ay: 28px; --fit-max: 300px; }
+.d-iqro-mini { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 8px; }
+.d-iqro-mini span { height: 22px; border-radius: 4px; display: grid; place-items: center; font-size: 11px; font-weight: 600; background: #f1f5f9; color: #64748b; }
+.d-iqro-mini span.done { background: #e7f4ec; color: #17673f; }
+.d-iqro-mini span.now { background: #1f6b3a; color: #ffffff; }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.open-cards > .card { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .open-cards > .card { grid-column: auto / span 4; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .open-cards > .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
+  .open-cards > .card > :not(.panel) { grid-column: 1; }
+  .open-cards > .card > .panel { grid-column: 2; grid-row: 1 / span 4; --p-h: 208px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
+}
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+@media (max-width: 639px) {
+  .ly-piece--main .d-row { grid-template-columns: 32px minmax(0, 1fr) 96px; }
+  .open-cards .panel { --p-h: 156px; }
+  .stage > .at-rise { --ay-sm: 20px; }
+  .open-cards > .card > .panel { margin-top: var(--s-5); }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
 </head>
 <body>
-<div id="loading" role="progressbar" aria-label="Memuat" hidden></div>
-<div id="toast" role="status" aria-live="polite" hidden></div>
-
-<!-- App Shell: sidebar di kiri + konten di kanan -->
-<div class="app-shell">
-  <!-- Sidebar diisi via JS: buatSidebar() -->
-
-  <!-- Area Konten Kanan -->
-  <div class="app-konten">
-
-    <!-- Topbar -->
-    <div class="topbar no-print">
-      <div class="topbar-kiri">
-        <button type="button" id="btn-hamburger" onclick="bukaSidebarMobile()" title="Menu" aria-label="Buka menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
-        <span class="topbar-judul" id="topbar-judul">Pemantauan Tahsin</span>
-      </div>
-      <div class="topbar-kanan">
-        <div class="topbar-sync-status" title="Database Terhubung & Tersinkronisasi">
-          <span class="sync-dot-live"></span>
-          <span class="sync-dot-label">Terhubung</span>
+<!-- type: software
+     deal: hero collage, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs, buttons pill -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Lewati ke isi utama</a>
+    <a class="nav__logo" href="#top"><img class="brand-logo" src="logo.png" alt="Logo Kemenag" width="24" height="24">Tahsin MTsN 7 GK</a>
+    <nav class="nav__links" aria-label="Utama">
+      <div class="nav__item">
+        <a class="nav__link" href="#fitur">Program <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Pembinaan</p>
+              <a href="#fitur">Tahsin Iqro' 1–6<span>Peta progres 32 halaman per jilid</span></a>
+              <a href="#fitur">Tahfidz Juz 30<span>Target minimal 25 surah Al-Balad</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Akses Portal</p>
+              <a href="#peran">Santri &amp; Wali<span>Setoran mandiri dari rumah</span></a>
+              <a href="#peran">Guru &amp; Kepala Madrasah<span>Verifikasi daring dan cetak laporan</span></a>
+            </div>
+          </div>
         </div>
-        <div id="badge-pengguna" class="user-badge" hidden></div>
-        <button type="button" class="tombol garis kecil" id="btn-keluar" hidden>Keluar</button>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#fitur">Fitur</a></div>
+      <div class="nav__item"><a class="nav__link" href="#peran">Peran</a></div>
+      <div class="nav__item"><a class="nav__link" href="#kontak">Portal</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="app.html">Masuk ke Aplikasi</a>
     </div>
-
-    <!-- Header lama tetap ada (disembunyikan via CSS saat app-aktif) -->
-    <header class="atas no-print">
-      <div class="merek"><span class="logo" aria-hidden="true"></span><span>Tahsin MTsN 7 Gunungkidul</span></div>
-    </header>
-
-    <!-- Scroll area konten -->
-    <div class="app-scroll">
-
-<main>
-  <!-- 1. TAMPILAN LOGIN -->
-  <section id="v-login" class="no-print">
-  <!-- Mobile Header: singkat -->
-  <div class="login-mobile-header">
-    <div class="lmh-logo">
-      <img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="40" height="40">
-    </div>
-    <div class="lmh-teks">
-      <p class="lmh-nama">Tahsin Al-Qur'an</p>
-      <p class="lmh-sub">MTsN 7 Gunungkidul</p>
-    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Buka menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
 
-  <!-- Panel Kiri: Branding editorial (desktop) -->
-  <div class="login-panel-kiri">
-    <div class="lk-brand-top">
-      <div class="lk-logo-wrap"><img class="kemenag-logo-img" src="" alt="Logo Kemenag" width="42" height="42"></div>
-      <div class="lk-instansi">MTsN 7 Gunungkidul<br>Kementerian Agama RI</div>
-    </div>
-    <div class="lk-hero-copy">
-      <p class="lk-bismillah" lang="ar" dir="rtl">&#x200F;&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x627;&#x644;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x670;&#x646;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</p>
-      <h1 class="lk-judul">Tahsin Al-Qur'an</h1>
-      <p class="lk-sub">Portal pemantauan setoran, verifikasi bacaan, dan perkembangan hafalan santri MTsN 7 Gunungkidul.</p>
-    </div>
-    <p class="login-footer-kiri">Kemenag RI &middot; Kab. Gunungkidul</p>
-  </div>
-
-  <!-- Panel Kanan: Form Login -->
-  <div class="login-panel-kanan">
-    <div class="login-form-wrap">
-      <p class="login-salam">Masuk</p>
-      <p class="login-sub">Pilih program dan peran Anda untuk melanjutkan.</p>
-
-      <div class="seg-ctrl" id="seg-ctrl-app" style="margin-bottom:10px">
-        <button type="button" id="app-btn-tahsin" class="aktif" onclick="pilihModeAppLogin('tahsin')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <span>Tahsin</span>
-        </button>
-        <button type="button" id="app-btn-tahfidz" onclick="pilihModeAppLogin('tahfidz')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <span>Tahfidz</span>
-        </button>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Pemantauan Tahsin &amp; Tahfidz Santri</h1>
+        <p class="hero__lead">Satu portal untuk mencatat setoran harian di rumah, verifikasi guru halaqah, dan memantau syarat kelulusan Iqro' 6 hingga 25 surah Al-Balad.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="app.html">Masuk ke Aplikasi</a>
+          <a class="btn btn--secondary" href="#fitur">Lihat Fitur Portal</a>
+        </div>
+        <p class="hero__proof">MTsN 7 Gunungkidul · Kementerian Agama RI</p>
       </div>
-
-      <div class="seg-ctrl emerald" id="seg-ctrl-login">
-        <button type="button" id="tab-btn-siswa" class="aktif" onclick="pilihTabLogin('siswa')">Siswa / Wali</button>
-        <button type="button" id="tab-btn-pendidik" onclick="pilihTabLogin('pendidik')">Guru / Kepala</button>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Tampilan daftar setoran santri dan verifikasi halaqah pada portal Tahsin MTsN 7 Gunungkidul">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Tahsin &amp; Tahfidz · MTsN 7 GK</span></div>
+          <div class="d-win__body">
+            <div class="d-side">
+              <span><i></i>Dashboard</span><span class="is-on"><i></i>Setoran</span><span><i></i>Tahfidz</span><span><i></i>Laporan</span><span><i></i>SKL</span>
+              <span class="d-side__label">Jenjang</span><span><i></i>Kelas VII</span><span><i></i>Kelas VIII</span><span><i></i>Kelas IX</span>
+            </div>
+            <div class="d-main">
+              <div class="d-main__head"><h4>Rekap Binaan</h4><span class="d-btn">Simak Halaqah</span></div>
+              <div class="d-tabs"><span class="is-on">Semua</span><span>Pending 4</span><span>Lulus Al-Balad</span></div>
+              <div class="d-rows">
+                <div class="d-row"><span class="d-avatar">AF</span><div><b>Ahmad Fauzan</b><small>Kelas IX A · Iqro' 6</small></div><span class="num">25/25</span><span class="d-chip">Lulus</span></div>
+                <div class="d-row"><span class="d-avatar alt">SN</span><div><b>Siti Nurhaliza</b><small>Kelas VIII B · Al-Qur'an</small></div><span class="num">37/37</span><span class="d-chip">Khatam Juz 30</span></div>
+                <div class="d-row"><span class="d-avatar warn">MR</span><div><b>Muhammad Rizki</b><small>Kelas VII C · Iqro' 4</small></div><span class="num">Hal 18</span><span class="d-chip d-chip--low">Verifikasi</span></div>
+                <div class="d-row"><span class="d-avatar">ZA</span><div><b>Zahra Aulia</b><small>Kelas IX B · Al-Qur'an</small></div><span class="num">28/37</span><span class="d-chip">Lulus</span></div>
+                <div class="d-row"><span class="d-avatar alt">DK</span><div><b>Dimas Kurniawan</b><small>Kelas VII A · Iqro' 3</small></div><span class="num">Hal 24</span><span class="d-chip">Aktif</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>Verifikasi Halaqah</h5><span class="d-chip" data-step data-step-at="4">Disahkan</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>Iqro' 6 · Hal 32</b> tuntas disimak</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>25 Surah Wajib</b> An-Nas s.d. Al-Balad</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Status kelulusan <b>LULUS</b></span></div>
+        </div>
       </div>
+    </div></div>
+  </section>
 
-      <form id="f-siswa" autocomplete="off">
-        <div class="input-grup">
-          <label for="nis">NIS</label>
-          <div class="input-wrap emerald">
-            <span class="input-icon-kiri" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 11h2M7 11h2"/></svg>
-            </span>
-            <input type="text" id="nis" inputmode="numeric" placeholder="Nomor Induk Siswa" required>
+  <section class="section" id="fitur" aria-labelledby="fitur-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fitur-h">Dari setoran rumah hingga SKL resmi. <span class="muted">Tiga alat utama dalam satu sistem.</span></h2>
+      </div>
+      <div class="grid open-cards">
+        <article class="card card--row">
+          <h3>Peta 32 halaman Iqro'</h3>
+          <p>Setiap halaman per jilid tercatat rapi agar santri dan wali tahu persis posisi bacaan terakhir.</p>
+          <div class="panel panel--inset" role="img" aria-label="Peta progres 32 halaman Iqro' jilid 4">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Iqro' Jilid 4</h5><span class="d-chip">14 / 32</span></div>
+              <div class="d-iqro-mini">
+                <span class="done">1</span><span class="done">2</span><span class="done">3</span><span class="done">4</span><span class="done">5</span><span class="done">6</span><span class="done">7</span><span class="done">8</span>
+                <span class="done">9</span><span class="done">10</span><span class="done">11</span><span class="done">12</span><span class="done">13</span><span class="now">14</span><span>15</span><span>16</span>
+              </div>
+              <div class="d-note__line" style="margin-top:8px"><i>✓</i><span><b>44% tuntas</b> · disahkan guru</span></div>
+            </div></div></div>
           </div>
-        </div>
-        <div class="input-grup">
-          <label for="pin">PIN</label>
-          <div class="input-wrap emerald">
-            <span class="input-icon-kiri" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </span>
-            <input type="password" id="pin" inputmode="numeric" maxlength="6" placeholder="6 digit" required>
-            <button type="button" class="input-eye" id="lihat-pin" title="Tampilkan PIN" aria-label="Tampilkan PIN">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
+        </article>
+        <article class="card card--row">
+          <h3>Target 25 surah Al-Balad</h3>
+          <p>Progres hafalan Juz 30 dipantau per surah dan ayat hingga memenuhi syarat kelulusan madrasah.</p>
+          <div class="panel panel--inset" role="img" aria-label="Progres hafalan 25 surah wajib An-Nas sampai Al-Balad">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Tahfidz Juz 30</h5><span class="d-chip">25 / 25</span></div>
+              <p>An-Nas s.d. Al-Balad tuntas</p>
+              <div class="d-bar" style="--v: 100%; --d-accent: #1f6b3a"><i></i></div>
+              <div class="d-note__line"><i>✓</i><span><b>Juz 1</b> otomatis terbuka saat 37/37</span></div>
+            </div></div></div>
           </div>
-        </div>
-        <button type="submit" class="tombol-login emerald-btn">Masuk</button>
-        <p class="login-hint">Lupa PIN? Hubungi guru pembimbing.</p>
-      </form>
-
-      <form id="f-pendidik" autocomplete="off" hidden>
-        <div class="input-grup">
-          <label for="id-pendidik">NIP / ID / Nama</label>
-          <div class="input-wrap">
-            <span class="input-icon-kiri" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            <input type="text" id="id-pendidik" placeholder="NIP, ID, atau nama pengguna" required>
+        </article>
+        <article class="card card--row">
+          <h3>Verifikasi &amp; laporan resmi</h3>
+          <p>Guru mengesahkan setoran daring, sementara admin mencetak rekap bulanan, statistik jenjang, dan SKL.</p>
+          <div class="panel panel--inset" role="img" aria-label="Daftar laporan resmi dan ekspor CSV">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Laporan Admin</h5><span class="d-chip">CSV &amp; PDF</span></div>
+              <div class="d-note__line"><i>✓</i><span><b>Rekap Bulanan</b> &amp; Semesteran</span></div>
+              <div class="d-note__line"><i>✓</i><span><b>Statistik Jenjang</b> Kelas 7, 8, 9</span></div>
+              <div class="d-note__line"><i>✓</i><span><b>Cetak SKL</b> Kelulusan Resmi</span></div>
+            </div></div></div>
           </div>
-        </div>
-        <div class="input-grup">
-          <label for="sandi-pendidik">Kata sandi</label>
-          <div class="input-wrap">
-            <span class="input-icon-kiri" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </span>
-            <input type="password" id="sandi-pendidik" placeholder="Kata sandi" required>
-            <button type="button" class="input-eye" id="lihat-sandi-pendidik" title="Tampilkan sandi" aria-label="Tampilkan sandi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </div>
-        <button type="submit" class="tombol-login">Masuk</button>
-        <p class="login-hint">Lupa sandi? Hubungi admin madrasah.</p>
-      </form>
-
-      <div class="login-err-card" id="login-err" role="alert" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-        <span id="login-err-teks"></span>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-  <!-- 2. TAMPILAN SISWA / WALI -->
-  <section id="v-siswa" hidden></section>
-
-  <!-- 3. TAMPILAN GURU PENDAMPING -->
-  <section id="v-guru" hidden></section>
-
-  <!-- 4. TAMPILAN KEPALA MADRASAH / ADMIN -->
-  <section id="v-admin" hidden></section>
+  <section class="section surface" id="peran" aria-labelledby="peran-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="peran-h">Tiga peran dalam satu portal. <span class="muted">Setiap pengguna masuk ke ruang kerjanya sendiri.</span></h2>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="app.html">Masuk ke Aplikasi</a></div>
+      </div>
+      <div class="span-6 start-7">
+        <ul class="rows">
+          <li><span class="rows__name">Santri &amp; Wali<small>Setor bacaan mandiri dari rumah, lihat peta 32 halaman, dan pantau catatan pembimbing.</small></span><span class="rows__value">NIS &amp; PIN</span></li>
+          <li><span class="rows__name">Guru Pembimbing<small>Input cepat setoran halaqah serentak, verifikasi antrean daring, dan hubungi wali.</small></span><span class="rows__value">Halaqah</span></li>
+          <li><span class="rows__name">Kepala Madrasah<small>Pantau sebaran capaian per jenjang kelas, kelola plotting bimbingan, dan terbitkan SKL.</small></span><span class="rows__value">Laporan</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
-    </div><!-- /app-scroll -->
-  </div><!-- /app-konten -->
-</div><!-- /app-shell -->
 
-<div id="modal" role="dialog" aria-modal="true" hidden></div>
-<button id="btn-kembali-atas" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" class="no-print">↑</button>
+<footer class="footer closing" id="kontak" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Masuk ke Aplikasi</h2>
+        <p>Gunakan NIS dan PIN santri, atau NIP dan kata sandi guru pembimbing.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="app.html">Masuk ke Aplikasi<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><img class="brand-logo" src="logo.png" alt="Logo Kemenag" width="24" height="24">Tahsin MTsN 7 GK</a>
+          <p class="footer__lede">Blembeman, Natah, Nglipar, Gunungkidul · Kementerian Agama RI</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Program</h4><ul><li><a href="#fitur">Peta Iqro' 1–6</a></li><li><a href="#fitur">Tahfidz Juz 30</a></li><li><a href="#peran">Tiga Peran</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Portal</h4><ul><li><a href="app.html">Masuk ke Aplikasi</a></li><li><a href="#top">Kembali ke atas</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 MTsN 7 Gunungkidul</span>
+        <span class="credits">Portal Pemantauan Tahsin &amp; Tahfidz Al-Qur'an</span>
+      </div>
+    </div>
+  </div>
+</footer>
 
-<script src="js/core.js?v=20261217" defer></script>
-<script src="js/tahsin-siswa.js?v=20261217" defer></script>
-<script src="js/tahsin-guru.js?v=20261217" defer></script>
-<script src="js/tahsin-admin.js?v=20261217" defer></script>
-<script src="js/layout.js?v=20261217" defer></script>
-<script src="js/tahfidz.js?v=20261217" defer></script>
-<script src="js/halaqah.js?v=20261217" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
