@@ -16,7 +16,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -305,27 +305,28 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
   max-width: 1120px;
   width: 100%;
   display: grid;
-  gap: 0.14em;
+  gap: 0.12em;
   justify-items: center;
   font-size: clamp(1.85rem, 6.2vw, 5.2rem);
 }
 .brief-eyebrow,
 .brief-headline {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1em;
-  font-weight: var(--display-weight, 500);
-  letter-spacing: -0.035em;
+  font-family: "Google Sans Flex", var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1.04;
 }
 .brief-eyebrow {
-  color: rgb(var(--eye-r, 10), var(--eye-g, 10), var(--eye-b, 10));
-  opacity: var(--eye-op, 0.92);
+  font-size: 0.84em;
+  color: #0a0a0a;
+  opacity: var(--eye-op, 1);
   filter: blur(var(--eye-blur, 0px));
   transform: translate3d(0, var(--eye-y, 0px), 0);
-  will-change: transform, opacity, filter, color;
+  will-change: transform, opacity, filter;
 }
 .brief-headline {
+  font-size: 1em;
   color: #ffffff;
   opacity: var(--head-op, 0);
   filter: blur(var(--head-blur, 14px));
@@ -439,7 +440,7 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
 .wordmark {
   margin: 0 auto;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: "Google Sans Flex", var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.1rem, 10.6vw, 9.2rem);
   line-height: 0.9;
@@ -712,14 +713,11 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
       const glowOp = lerp(0.08, 0.92, glowIn) * (1 - glowOut * 0.72);
       const glowScale = lerp(0.94, 1.14, glowIn);
 
-      // "Satu portal madrasah" tetap tajam & kontras (hitam di terang -> oranye cerah #fb923c di gelap)
-      const eyeShift = inv(0.24, 0.64, p);
-      const eyeR = Math.round(lerp(10, 251, eyeShift));
-      const eyeG = Math.round(lerp(10, 146, eyeShift));
-      const eyeB = Math.round(lerp(10, 60, eyeShift));
-      const eyeOp = 1;
-      const eyeBlur = 0;
-      const eyeY = lerp(8, 0, inv(0.0, 0.35, p));
+      // "Satu portal madrasah" stabil hitam, lalu memudar hilang di akhir scroll saat latar gelap masuk
+      const eyeOut = inv(0.50, 0.80, p);
+      const eyeOp = 1 - eyeOut;
+      const eyeBlur = eyeOut * 12;
+      const eyeY = lerp(8, 0, inv(0.0, 0.35, p)) - eyeOut * 10;
 
       // "Pantau bacaan & hafalan dengan rapi." muncul lembut dari blur -> tajam putih kontras
       const headIn = inv(0.16, 0.56, p);
@@ -731,9 +729,6 @@ header.nav.is-open .nav__toggle .ico-close { display: block; }
       stage.style.setProperty('--glow-y', glowY.toFixed(2) + '%');
       stage.style.setProperty('--glow-op', glowOp.toFixed(3));
       stage.style.setProperty('--glow-s', glowScale.toFixed(3));
-      stage.style.setProperty('--eye-r', eyeR);
-      stage.style.setProperty('--eye-g', eyeG);
-      stage.style.setProperty('--eye-b', eyeB);
       stage.style.setProperty('--eye-op', eyeOp.toFixed(3));
       stage.style.setProperty('--eye-blur', eyeBlur.toFixed(2) + 'px');
       stage.style.setProperty('--eye-y', eyeY.toFixed(2) + 'px');
